@@ -24,3 +24,9 @@ EXPOSE 3000
 # 8. docker run 할 때 실행할 명령어
 CMD npm run start
 ```
+
+```
+docker build -t my-docker-image ./
+docker run -p 3000:3000 my-docker-image
+docker stop
+```
