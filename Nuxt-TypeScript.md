@@ -12,7 +12,7 @@ TypeScript로 작성된 Nuxt는 `npx`를 통해서 커멘드를 실행하는 게
 [npx](https://www.npmjs.com/package/npx#description)는 `node_modules/.bin`에 설치되는 커멘드를 프로젝트 로컬에서 실행가능하도록 해주는 모듈이다.
 
 ```
-npm i -g npx
+$ npm install -g npx
 ```
 
 #### Nuxt 프로젝트 설치
@@ -20,18 +20,18 @@ npm i -g npx
 
 Nuxt를 설치하는 것은 JS로 개발할 때와 동일하다. 이 명령어를 실행하면 **UI Framework**와 **Server-side Framework** 선택이 나온다. 원하는 Framework를 선택하면 된다.
 ```
-npx create-nuxt-app <project-name>
+$ npx create-nuxt-app <project-name>
 ```
 
 #### Nuxt TypeScript 설치
 컴파일 타임에 타입 체크를 하기 위해서 `devDependencies`에 `@nuxt/typescript`와 `nuxt-property-decorator`를 설치한다.
 ```
-npm i -D @nuxt/typescript nuxt-property-decorator
+$ npm install -D @nuxt/typescript nuxt-property-decorator
 ```
 
 `nuxt.config.ts`와 `serverMiddlewares`에 TypeScript를 런타임에 지원하기 위해서 `dependencies`에 `ts-node`를 설치한다.
 ```
-npm i ts-node
+$ npm install ts-node
 ```
 
 #### 설정 파일 수정
@@ -66,7 +66,7 @@ export default config
 Nuxt에서 TypeScript를 사용하기 위해서는 해당 명령어로 실행해야 한다.
 `npm run dev` 명령어가 기본으로 설정되어 있지만 해당 명령어로는 TypeScript가 동작하지 않는다.
 ```
-npx nuxt
+$ npx nuxt
 ```
 
 #### 빌드하기
@@ -77,11 +77,11 @@ npx nuxt
 ### 빌드 파일 실행하기
 빌드 결과가 있는 `dist` 폴더를 실행하기 위해서는 아래 명령어를 사용한다.
 ```
-npx nuxt start
+$ npx nuxt start
 ```
 
 ### TypeScript로 Vue 코드 작성하기
-#### Vue의 `<script>를 `TypeScript로 설정하기
+#### Vue의 `<script>`를 TypeScript로 설정하기
 먼저 **주의**할 점은 `.vue`파일에 `<script>`는 `<script lang="ts">`로만 작성해야 한다. `lang="ts"`를 추가하면 IDE에서 컴포넌트를 자동으로 `import`가능하다.
 
 #### 컴포넌트 작성하기
