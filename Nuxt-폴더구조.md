@@ -15,6 +15,8 @@ nuxt
 #### assets
 Stylus, Sass 파일들, 이미지, 폰트 처럼 컴파일되지 않은 에셋들을 포함하는 디렉토리이다.
 
+assets에 있는 이미지 파일은 `:src=<image path>` 형태로 작성 시 동작하지 않는 다. assets에 있는 파일은 `src='<image path>'` 형태로 작성되야 이미지 파일명이 변경되어 사용된다.
+
 #### components
 VueJs 컴포넌트를 포함하는 디렉토리이다. 이 컴포넌트들에게는 `asyncData` 또는 `fetch`를 사용해선 안된다.
 
