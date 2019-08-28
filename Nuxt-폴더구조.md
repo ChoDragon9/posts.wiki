@@ -1,3 +1,5 @@
+> https://nuxtjs.org/guide/directory-structure
+
 ```
 nuxt
 ├─ assets
