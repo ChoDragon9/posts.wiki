@@ -13,7 +13,7 @@ nuxt
 └─ test
 ```
 #### assets
-LESS, SASS, JS 같은 컴파일되지 않은 에셋들을 포함하는 디렉토리이다.
+Stylus, Sass 파일들, 이미지, 폰트 처럼 컴파일되지 않은 에셋들을 포함하는 디렉토리이다.
 
 #### components
 VueJs 컴포넌트를 포함하는 디렉토리이다.
