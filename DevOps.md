@@ -1,7 +1,9 @@
 - [Docker](Docker)
 - [Kubernetes](Kubernetes)
   - [Service](Kubernetes-Service)
-  - [k8s 구성 모범 사례](k8s-구성-모범-사례)
+  - 공식 한글 문서
+    - [쿠버네티스란 무엇인가](쿠버네티스란-무엇인가)
+    - [k8s 구성 모범 사례](k8s-구성-모범-사례)
 - 경험 만들기
   - [Docker 배포 해보기](Docker-배포-해보기)
   - [k8s deployment, ingress yaml](k8s-deployment-ingress-yaml)
