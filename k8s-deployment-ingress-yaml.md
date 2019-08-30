@@ -3,22 +3,22 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: demo-deploy
+  name: my-service-deployment
   labels:
-    app: demo
+    app: my-service
 spec:
   selector:
     matchLabels:
-      app: demo
-  replicas: 2
+      app: my-service
+  replicas: 3
   template:
     metadata:
       labels:
-        app: demo
+        app: my-service
     spec:
       containers:
-        - name: demo
-          image: <Repo URL in Dockerhub>
+        - name: my-service
+          image: <Repo Url in Dockerhub>
           imagePullPolicy: Always
           ports:
             - containerPort: 3000
@@ -31,29 +31,29 @@ spec:
 apiVersion: extensions/v1beta1
 kind: Ingress
 metadata:
-  name: demo-ing
+  name: my-service-ingress
 spec:
   rules:
-    - host: <Service Domain Address>
+    - host: <Domain Address>
       http:
         paths:
           - path: /
             backend:
-              serviceName: demo-svc
+              serviceName: my-service-load-balancer
               servicePort: 80
 ---
 apiVersion: v1
 kind: Service
 metadata:
   labels:
-    app: demo
-  name: demo-svc
+    app: my-service
+  name: my-service-load-balancer
 spec:
   ports:
     - port: 80
       protocol: TCP
       targetPort: 3000
   selector:
-    app: demo
+    app: my-service
   type: ClusterIP
 ```
