@@ -1,6 +1,7 @@
 - [Docker](Docker)
 - [Kubernetes](Kubernetes)
   - [Service](Kubernetes-Service)
+  - [k8s 구성 모범 사례](k8s-구성-모범-사례)
 - 경험 만들기
   - [Docker 배포 해보기](Docker-배포-해보기)
   - [k8s deployment, ingress yaml](k8s-deployment-ingress-yaml)
