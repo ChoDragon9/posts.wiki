@@ -1,7 +1,9 @@
 - [Docker](Docker)
 - [Kubernetes](Kubernetes)
   - [Service](Kubernetes-Service)
-- [Docker 배포 해보기](Docker-배포-해보기)
+- 경험 만들기
+  - [Docker 배포 해보기](Docker-배포-해보기)
+  - [k8s deployment, ingress yaml](k8s-deployment-ingress-yaml)
 
 ### 서버 인프라 구성 방식에 따른 비교
 - On-Premises
