@@ -44,3 +44,22 @@ module.exports = {
   }
 }
 ```
+
+#### 4. vue 확장자 타입 추가
+테스트 코드에서 `.vue` 확장자를 해석하지 못한다. 그래서 타입을 추가해줘야 한다.
+```
+$ cd <Project Root>
+$ mkdir types
+$ cd types
+$ touch vue-jest.d.ts
+```
+
+`vue-jest.d.ts` 파일에 아래 코드를 작성한다.
+```ts
+declare module '*.vue' {
+  import Vue from 'vue'
+  export default Vue
+}
+```
+
+### 끝
