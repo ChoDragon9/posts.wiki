@@ -98,7 +98,7 @@ export const mutations = {
 ```
 
 #### static
-정적 파일들을 포함하는 디렉토리이다.
+정적 파일들을 포함하는 디렉토리이다. `/filename.png` 형태로 사용하면 `/static/filename.png`로 연결된다.
 
 #### store
 Vuex Store 파일을 포함하는 디렉토리이다. Vuex Store 옵션은 NuxtJs 프레임워크에 의해 실행되며, `index.js` 파일을 생성하면 프레임워크가 자동으로 옵션을 활성화한다.
