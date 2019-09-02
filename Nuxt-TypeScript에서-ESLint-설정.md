@@ -17,3 +17,5 @@ $ npm i -D @typescript-eslint/eslint-plugin @typescript-eslint/parser
 +   'plugin:@typescript-eslint/recommended',
 +   'prettier/@typescript-eslint',
 ```
+
+parserOptions.parser 옵션을 변경하고 extends에 옵션을 추가한다. extends에는 상위에 추가해야 정상동작한다.
