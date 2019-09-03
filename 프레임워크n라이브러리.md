@@ -8,7 +8,6 @@
   - [Nuxt TypeScript](Nuxt-TypeScript)
   - [Nuxt TypeScript에서 Jest 설정](Nuxt-TypeScript에서-Jest-설정)
   - [Nuxt TypeScript에서 ESLint 설정](Nuxt-TypeScript에서-ESLint-설정)
-  - [커스텀 Nuxt 폴더구조](커스텀-Nuxt-폴더구조)
 
 #### RxJS
 - [RxJS Immutable Object](RxJS-Immutable-Object)
