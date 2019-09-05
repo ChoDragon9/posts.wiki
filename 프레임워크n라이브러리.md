@@ -36,7 +36,7 @@
 #### TypeScript
 - [TypeScript Basic](TypeScript-Basic)
 - [Advanced Type](TypeScript-Advanced-Type)
-- [tsconfig 컴파일 옵셥](https://vomvoru.github.io/blog/tsconfig-compiler-options-kr/)
+- [tsconfig 컴파일 옵션](https://vomvoru.github.io/blog/tsconfig-compiler-options-kr/)
 
 #### Vue
 - [router-link](router-link)
