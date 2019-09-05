@@ -4,7 +4,7 @@
 ### 단점
 - HTML로 Extract하는 API 가 없음
 
-```
+```html
 <!DOCTYPE html>
 <html>
 <head>
