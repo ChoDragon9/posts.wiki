@@ -1,8 +1,4 @@
-### 장점
-- 이미지를 base64로 인코딩된 파일을 사용하기 때문에 서버의 의존성이 없어짐
-
-### 단점
-- HTML로 Extract하는 API 가 없음
+> https://quilljs.com/
 
 ```html
 <!DOCTYPE html>
@@ -51,4 +47,16 @@
 
 </body>
 </html>
+```
+
+### 장점
+- 이미지를 base64로 인코딩된 파일을 사용하기 때문에 서버의 의존성이 없어짐
+
+### 단점
+- HTML로 Extract하는 API 가 없음
+```js
+document.querySelector('#save').addEventListener('click', () => {
+  const delta = JSON.stringify(container.getContents())
+  presentor.setContents(JSON.parse(delta))
+})
 ```
