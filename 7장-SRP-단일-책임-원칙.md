@@ -1,3 +1,4 @@
+### SRP: 단일 책임 원칙 (Single Responsibility Principle)
 역사적으로 SRP는 아래와 같이 기술되어 있다.
 
 > 단일 모듈은 변경의 이유가 하나. 오직 하나 뿐이어야 한다.
