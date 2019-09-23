@@ -49,3 +49,52 @@ class MyPage extends Vue {
 export default MyPage
 ```
 ### Modules
+#### `/store/auth.ts`
+```ts
+interface Auth {
+  isLogin: boolean
+}
+
+export const state = (): Auth => ({
+  isLogin: false
+})
+
+export const mutations = {
+  login(state: Auth) {
+    state.isLogin = true
+  },
+  logout(state: Auth) {
+    state.isLogin = false
+  }
+}
+
+export const actions = {
+  fetchLogin(context) {
+    setTimeout(() => {
+      context.commit('login')
+    }, 1000)
+  }
+}
+```
+#### `/pages/index.vue`
+```html
+<div>
+  <h1 v-if="isLogin">로그인 상태</h1>
+  <h1 v-if="!isLogin">로그아웃 상태</h1>
+  <input type="button" value="Login" @click="fetchLogin()" />
+</div>
+```
+```ts
+import Component from 'vue-class-component'
+import { Vue, namespace } from 'nuxt-property-decorator'
+
+const authStore = namespace('auth')
+
+@Component({})
+class MyComponent extends Vue {
+  @authStore.State('isLogin') isLogin
+  @authStore.Action('fetchLogin') fetchLogin
+}
+
+export default MyComponent
+```
