@@ -4,6 +4,7 @@
 #### Nuxt
 - [Nuxt란](Nuxt란)
 - [Nuxt 폴더구조](Nuxt-폴더구조)
+- [Nuxt Vuex](Nuxt-Vuex)
 - 커스텀
   - [Nuxt TypeScript](Nuxt-TypeScript)
   - [Nuxt TypeScript에서 Jest 설정](Nuxt-TypeScript에서-Jest-설정)
