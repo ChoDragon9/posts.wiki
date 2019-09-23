@@ -1,3 +1,4 @@
+### Classic
 #### `/store/index.ts`
 ```ts
 export const state = () => ({
@@ -47,3 +48,4 @@ class MyPage extends Vue {
 
 export default MyPage
 ```
+### Modules
