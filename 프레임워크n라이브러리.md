@@ -9,6 +9,7 @@
   - [Nuxt TypeScript](Nuxt-TypeScript)
   - [Nuxt TypeScript에서 Jest 설정](Nuxt-TypeScript에서-Jest-설정)
   - [Nuxt TypeScript에서 ESLint 설정](Nuxt-TypeScript에서-ESLint-설정)
+- [Vuex State에 postfix 사용](Vuex-State에-postfix-사용)
 
 #### RxJS
 - [RxJS Immutable Object](RxJS-Immutable-Object)
