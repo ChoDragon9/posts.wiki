@@ -1,7 +1,7 @@
 ### 글의 목적
 Cross-Origin Resource Sharing! 앞 글자만 따서 CORS라고 부른다. 내 경험상 CORS는 서로 다른 도메인을 사용하는 클라이언트와 API 서버가 통신할 때 발생하는 첫번째 현상이다.
 
-최근에는 HTTP Cookie를 사용할 일이 생겼는 데, Cache를 사용하면서 CORS에 대한 지식을 새롭게 알게되었다. 그래서 CORS와 HTTP Cookie를 처리하는 방법에 대한 내용을 정리했다.
+최근에는 HTTP Cookie를 사용할 일이 생겼는 데, Cookie를 사용하면서 CORS에 대한 지식을 새롭게 알게되었다. 그래서 CORS와 HTTP Cookie를 처리하는 방법에 대한 내용을 정리했다.
 
 ### CORS란
 CORS는 다른 도메인을 사용하는 클라이언트가 서버에게 요청할 때 발생하는 보안 매커니즘이다. 클라이언트가 다른 도메인의 서버에 요청하면 **Cross-Origin HTTP 요청**에 의해 요청하게 된다. **Cross-Origin HTTP 요청**에 따른 HTTP 요청과 응답은 CORS 매커니즘으로 구성되야 한다.
@@ -42,3 +42,22 @@ X-Powered-By: Express
 ```
 
 ### HTTP Cookie 사용을 위한 Credentials 설정
+먼저 HTTP Cookie를 사용하게 된 상황은 로그인과 로그인 여부를 판단하기 위해서다. 서비스 구성은 클라이언트 서비스, API 서버, 로그인 서비스가 세가지로 각각 다른 도메인을 사용한다.
+
+로그인 서비스에서 로그인 완료 후 Cookie에 로그인 완료 여부를 담아주고 클라이언트 서비스로 Redirect를 해준다. 클라이언트 서비스에서는 Cookie를 접근할 수 없게 Cookie는 HttpOnly로 설정되어 있다. Cookie가 HttpOnly로 설정되면 Javascript의 `document.cookie`로 접근할 수 없다.
+
+클라이언트 서비스에서는 **로그인 여부를 판단**하기 위해서 API 서버에 요청하게 된다. 이때 API 서버에서 Cookie를 사용하기 위해서 **클라이언트와 서버의 Credentials** 설정이 필요하다.
+
+클라이언트와 서버에서는 모두 Credentials를 활성화 해야 한다.
+
+##### 클라이언트 Credentials 설정
+```js
+fetch('http://localhost:4000', {
+  credentials: 'include'
+})
+```
+
+##### 서버 Credentials 설정
+```js
+res.header("Access-Control-Allow-Credentials", true)
+```
