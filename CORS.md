@@ -1,0 +1,6 @@
+### 글의 목적
+Cross-Origin Resource Sharing! 앞 글자만 따서 CORS라고 부른다. 내 경험상 CORS는 서로 다른 도메인을 사용하는 클라이언트와 API 서버가 통신할 때 발생하는 첫번째 현상이다.
+
+최근에는 HTTP Cache를 사용할 일이 생겼는 데, Cache를 사용하면서 CORS에 대한 지식을 새롭게 알게되었다. 그래서 CORS와 HTTP Cache를 처리하는 방법에 대한 내용을 정리했다.
+
+### CORS란
