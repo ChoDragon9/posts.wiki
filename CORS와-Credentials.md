@@ -40,3 +40,5 @@ Date: Mon, 21 Oct 2019 21:56:47 GMT
 ETag: W/"c-Lve95gjOVATpfV8EL5X4nxwjKHE"
 X-Powered-By: Express
 ```
+
+### HTTP Cache 사용을 위한 Credentials 설정
