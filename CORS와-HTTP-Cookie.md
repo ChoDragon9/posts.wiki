@@ -42,7 +42,8 @@ X-Powered-By: Express
 ```
 
 ### HTTP Cookie 사용을 위한 Credentials 설정
-먼저 HTTP Cookie를 사용하게 된 상황은 로그인과 로그인 여부를 판단하기 위해서다. 서비스 구성은 클라이언트 서비스, API 서버, 로그인 서비스가 세가지로 각각 다른 도메인을 사용한다.
+#### HTTP Cookie를 사용하게된 상황
+먼저 HTTP Cookie를 사용하게 되었던 이유는 로그인과 로그인 여부를 판단하기 위해서다. 서비스 구성은 클라이언트 서비스, API 서버, 로그인 서비스가 세가지로 각각 다른 도메인을 사용하고 있다.
 
 로그인 서비스에서 로그인 완료 후 Cookie에 로그인 완료 여부를 담아주고 클라이언트 서비스로 Redirect를 해준다. 클라이언트 서비스에서는 Cookie를 접근할 수 없게 Cookie는 HttpOnly로 설정되어 있다. Cookie가 HttpOnly로 설정되면 Javascript의 `document.cookie`로 접근할 수 없다.
 
@@ -50,11 +51,21 @@ X-Powered-By: Express
 
 클라이언트와 서버에서는 모두 Credentials를 활성화 해야 한다.
 
+#### Credentials 설정
 ##### 클라이언트 Credentials 설정
+클라이언트에서는 javascript API 에 따라 다르게 설정할 수 있다. 대표적으로 사용하는 fetch, XMLHttpRequest 예시이다.
 ```js
 fetch('http://localhost:4000', {
   credentials: 'include'
 })
+```
+```js
+const xhr = new XMLHttpRequest();
+const url = 'http://localhost:4000';
+
+xhr.open('GET', url, true);
+xhr.withCredentials = true;
+xhr.send();
 ```
 
 ##### 서버 Credentials 설정
