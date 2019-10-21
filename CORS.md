@@ -4,3 +4,4 @@ Cross-Origin Resource Sharing! 앞 글자만 따서 CORS라고 부른다. 내 �
 최근에는 HTTP Cache를 사용할 일이 생겼는 데, Cache를 사용하면서 CORS에 대한 지식을 새롭게 알게되었다. 그래서 CORS와 HTTP Cache를 처리하는 방법에 대한 내용을 정리했다.
 
 ### CORS란
+CORS는 다른 도메인을 사용하는 클라이언트가 서버에게 요청할 때 발생하는 보안 매커니즘이다. 클라이언트가 다른 도메인의 서버에 요청하면 **Cross-Origin HTTP 요청**에 의해 요청하게 된다.
