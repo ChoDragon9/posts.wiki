@@ -45,15 +45,17 @@ X-Powered-By: Express
 #### HTTP Cookie를 사용하게된 상황
 먼저 HTTP Cookie를 사용하게 되었던 이유는 로그인과 로그인 여부를 판단하기 위해서다. 서비스 구성은 클라이언트 서비스, API 서버, 로그인 서비스가 세가지로 각각 다른 도메인을 사용하고 있다.
 
-로그인 서비스에서 로그인 완료 후 Cookie에 로그인 완료 여부를 담아주고 클라이언트 서비스로 Redirect를 해준다. 클라이언트 서비스에서는 Cookie를 접근할 수 없게 Cookie는 HttpOnly로 설정되어 있다. Cookie가 HttpOnly로 설정되면 Javascript의 `document.cookie`로 접근할 수 없다.
+로그인 서비스에서 로그인 완료 후 Cookie에 로그인 완료 여부를 담아주고 클라이언트 서비스로 Redirect를 해준다. Cookie를 클라이언트 서비스에서 접근할 수 없게 Cookie는 HttpOnly로 설정되어 있다.
+
+> Cookie가 HttpOnly로 설정되면 Javascript의 `document.cookie`로 접근할 수 없다.
 
 클라이언트 서비스에서는 **로그인 여부를 판단**하기 위해서 API 서버에 요청하게 된다. 이때 API 서버에서 Cookie를 사용하기 위해서 **클라이언트와 서버의 Credentials** 설정이 필요하다.
 
+#### Credentials 설정
 클라이언트와 서버에서는 모두 Credentials를 활성화 해야 한다.
 
-#### Credentials 설정
 ##### 클라이언트 Credentials 설정
-클라이언트에서는 javascript API 에 따라 다르게 설정할 수 있다. 대표적으로 사용하는 fetch, XMLHttpRequest 예시이다.
+클라이언트에서는 Javascript API 에 따라 다르게 설정할 수 있다. 대표적으로 사용하는 fetch, XMLHttpRequest 예시이다.
 ```js
 fetch('http://localhost:4000', {
   credentials: 'include'
@@ -103,4 +105,4 @@ X-Powered-By: Express
 ```
 
 ### 결론
-클라이언트와 API 서버가 서로 다른 도메인을 사용하는 것은 현업에서 자주 사용되는 패턴이다. CORS에 대한 이슈는 서비스 초기 개발 시 한번쯤은 발생하게 된다. 이 현상은 클라이언트와 서버 담당자 어느 한쪽에서만 숙지하는 게 아니라 모두 이해가 필요하다. CORS 정책을 숙지해서 CORS에 대한 이슈는 매끄럽게 해결하는 게 좋다고 생각한다.
+클라이언트와 API 서버가 서로 다른 도메인을 사용하는 것은 현업에서 자주 사용되는 패턴이다. 이 패턴에서 서비스 초기 개발 시 한번쯤은 발생하게 된다. 단순히 CORS 정책을 따르면 해결 가능하다. CORS에 대한 이슈는 클라이언트와 서버 담당자 어느 한쪽에서만 숙지하는 게 아니라 모두 이해가 필요하다. 이와 같은 이슈는 CORS 정책을 따름으로서 매끄럽게 해결하고 비즈니스 개발에 집중하는 게 좋다고 생각한다.
