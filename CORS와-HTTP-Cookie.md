@@ -69,6 +69,7 @@ xhr.send();
 ```
 
 ##### 서버 Credentials 설정
+서버에서 Credentials은 응답 헤더에 설정한다. **Access-Control-Allow-Credentials** 명의 헤더에 true로 설정하면 된다.
 ```js
 res.header("Access-Control-Allow-Credentials", true)
 ```
@@ -77,4 +78,26 @@ res.header("Access-Control-Allow-Credentials", true)
 
 Access to fetch at 'http://localhost:4000/' from origin 'http://localhost:3000' has been blocked by CORS policy: The value of the 'Access-Control-Allow-Origin' header in the response must not be the wildcard '*' when the request's credentials mode is 'include'.
 
-**Credentials** 활성화 후에는 **Access-Control-Allow-Origin**에 도메인을 작성해줘야 한다.
+**Credentials** 활성화 후에는 **Access-Control-Allow-Origin**에 와일드 카드(*)를 사용할 수 없기 때문이다.
+
+여기서 주의할 점은 Credentials를 활성화하는 것으로 클라이언트와 서버의 상황이 다르다. 서버에서는 Credentials를 활성화하는 것으로 Cookie를 접근할 수 있기 때문에 정상동작처럼 보인다. 하지만 클라이언트에서는 CORS 정책으로 HTTP 응답을 확인할 수 없다.
+
+#### Credentials와 Access-Control-Allow-Origin 설정
+서버 HTTP 응답 헤더 중 **Access-Control-Allow-Origin**에 허용할 클라이언트의 도메인을 작성한다. 설정 후 클라이언트 응답 헤더를 확인하면 정상 동작을 확인 할 수 있다.
+
+##### 서버 HTTP 응답 헤더 설정
+```js
+res.header("Access-Control-Allow-Origin", "http://localhost:3000");
+res.header("Access-Control-Allow-Credentials", true);
+```
+
+##### Chrome 개발자 도구 > Network > Response Headers
+```
+Access-Control-Allow-Credentials: true
+Access-Control-Allow-Origin: http://localhost:3000
+Content-Length: 12
+Content-Type: text/html; charset=utf-8
+Date: Mon, 21 Oct 2019 22:46:47 GMT
+ETag: W/"c-Lve95gjOVATpfV8EL5X4nxwjKHE"
+X-Powered-By: Express
+```
