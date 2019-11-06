@@ -10,6 +10,18 @@
   - [Nuxt TypeScript에서 Jest 설정](Nuxt-TypeScript에서-Jest-설정)
   - [Nuxt TypeScript에서 ESLint 설정](Nuxt-TypeScript에서-ESLint-설정)
 - [Vuex State에 postfix 사용](Vuex-State에-postfix-사용)
+- Smooth Scroll
+```ts
+const SCROLL_TO_OPTION: ScrollToOptions = {
+  top: 0,
+  behavior: 'smooth'
+}
+window.scrollTo(SCROLL_TO_OPTION)
+```
+- Vuex 다른 모듈 Action 사용
+```
+dispatch('auth/action', {...}, { root: true })
+```
 
 #### RxJS
 - [RxJS Immutable Object](RxJS-Immutable-Object)
