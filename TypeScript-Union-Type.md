@@ -43,3 +43,54 @@ const area = (shape: Shape) => {
   }
 }
 ```
+
+#### Union Type 사용 예
+먼저 Union Type을 사용하지 않을 때 상황이다. Rectangle 자료형을 사용하는 Sketchbook 클래스가 있다. clear 메소드를 통해 rectangle를 비운다.
+```ts
+interface Rectangle {
+  width: number
+  height: number
+}
+
+class Sketchbook {
+  private rectangle: Rectangle
+  constructor(rectangle: Rectangle) {
+    this.rectangle = rectangle
+  }
+  clear() {
+    this.rectangle = {
+      width: 0,
+      height: 0
+    }
+  }
+}
+```
+rectangle의 자료형을 비워 할당할 경우 이러한 단점이 있다.
+
+- 자료형에 프로퍼티가 추가 시: clear 메소드에 프로퍼티를 추가
+- 자료형이 비워졌음을 확인: 각 프로퍼티의 값을 확인
+
+이번에는 Union Type으로 비워졌음을 의미하는 타입을 할당한 경우이다. 비워졌을 때 null 타입을 사용한다.
+
+```ts
+interface Rectangle {
+  width: number
+  height: number
+}
+
+type Empty = null
+
+class Sketchbook {
+  private rectangle: Rectangle | Empty
+  constructor(rectangle: Rectangle) {
+    this.rectangle = rectangle
+  }
+  clear() {
+    this.rectangle = null
+  }
+}
+```
+Union Type을 사용하기 전과 비교했을 때 이러한 장점이 있다.
+
+- 자료형에 프로퍼티가 추가 시: null로 할당
+- 자료형이 비워졌음을 확인: null 체크
