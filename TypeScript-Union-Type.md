@@ -9,23 +9,23 @@
 자료형이 있으면,
 ```ts
 interface Square {
-    kind: "square";
-    size: number;
+  kind: 'square'
+  size: number
 }
 interface Rectangle {
-    kind: "rectangle";
-    width: number;
-    height: number;
+  kind: 'rectangle'
+  width: number
+  height: number
 }
 interface Circle {
-    kind: "circle";
-    radius: number;
+  kind: 'circle'
+  radius: number
 }
 ```
 
 Union Type은 이렇게 정의한다.
 ```ts
-type Shape = Square | Rectangle | Circle;
+type Shape = Square | Rectangle | Circle
 ```
 
 대수적 타입을 다루는 언어에서는 [패턴 매칭](https://dev-momo.tistory.com/entry/%ED%8C%A8%ED%84%B4-%EB%A7%A4%EC%B9%ADPattern-Matching-in-JavaScript)을 통해 자료형을 구분한다.
@@ -33,11 +33,11 @@ type Shape = Square | Rectangle | Circle;
 
 하지만 TypeScript는 아직 패턴 매칭을 지원하지 않기 때문에 직접 값을 확인해서 자료형을 구분한다. 이 때 TypeScript는 [타입 추론](https://www.typescriptlang.org/docs/handbook/type-inference.html#contextual-typing)을 통해 각 자료형을 추론하게 된다.
 ```ts
-function area(s: Shape) {
-    switch (s.kind) {
-        case "square": return s.size * s.size;
-        case "rectangle": return s.height * s.width;
-        case "circle": return Math.PI * s.radius ** 2;
-    }
+const area = (shape: Shape) => {
+  switch (shape.kind) {
+    case 'square': return shape.size * shape.size;
+    case 'rectangle': return shape.height * shape.width;
+    case 'circle': return Math.PI * shape.radius ** 2;
+  }
 }
 ```
