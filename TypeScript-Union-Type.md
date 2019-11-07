@@ -31,4 +31,13 @@ type Shape = Square | Rectangle | Circle;
 대수적 타입을 다루는 언어에서는 [패턴 매칭](https://dev-momo.tistory.com/entry/%ED%8C%A8%ED%84%B4-%EB%A7%A4%EC%B9%ADPattern-Matching-in-JavaScript)을 통해 자료형을 구분한다.
 예를 들어 Shape를 사용할 때, Square, Rectangle, Circle 중 어떤 자료형인지 분기 후 사용한다.
 
-하지만 자바스크립트에서는 아직 패턴 매칭을 지원하지 않기 때문에 직접 값을 확인해서 자료형을 구분한다.
+하지만 TypeScript는 아직 패턴 매칭을 지원하지 않기 때문에 직접 값을 확인해서 자료형을 구분한다. 이 때 TypeScript는 [타입 추론](https://www.typescriptlang.org/docs/handbook/type-inference.html#contextual-typing)을 통해 각 자료형을 추론하게 된다.
+```ts
+function area(s: Shape) {
+    switch (s.kind) {
+        case "square": return s.size * s.size;
+        case "rectangle": return s.height * s.width;
+        case "circle": return Math.PI * s.radius ** 2;
+    }
+}
+```
