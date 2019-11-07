@@ -50,6 +50,7 @@ dispatch('auth/action', {...}, { root: true })
 #### TypeScript
 - [TypeScript Basic](TypeScript-Basic)
 - [Advanced Type](TypeScript-Advanced-Type)
+- [Union Type](TypeScript-Union-Type)
 - [tsconfig 컴파일 옵션](https://vomvoru.github.io/blog/tsconfig-compiler-options-kr/)
 - [외부 라이브러리 타입 정의](외부-라이브러리-타입-정의)
 
