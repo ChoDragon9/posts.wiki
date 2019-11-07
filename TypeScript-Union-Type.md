@@ -31,4 +31,4 @@ type Shape = Square | Rectangle | Circle;
 대수적 타입을 다루는 언어에서는 [패턴 매칭](https://dev-momo.tistory.com/entry/%ED%8C%A8%ED%84%B4-%EB%A7%A4%EC%B9%ADPattern-Matching-in-JavaScript)을 통해 자료형을 구분한다.
 예를 들어 Shape를 사용할 때, Square, Rectangle, Circle 중 어떤 자료형인지 분기 후 사용한다.
 
-하지만 자바스크립트에서는 아직 패턴 매칭을 지원하지 않기 때문에 생성자를 판단하여 분기를 한다.
+하지만 자바스크립트에서는 아직 패턴 매칭을 지원하지 않기 때문에 직접 값을 확인해서 자료형을 구분한다.
