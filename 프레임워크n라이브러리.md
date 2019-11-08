@@ -2,6 +2,7 @@
 - [Mobx](http://woowabros.github.io/experience/2019/01/02/kimcj-react-mobx.html)
 
 #### Nuxt
+- [Nuxt Proxy](Nuxt-Proxy)
 - [Nuxt란](Nuxt란)
 - [Nuxt 폴더구조](Nuxt-폴더구조)
 - [Nuxt Vuex](Nuxt-Vuex)
