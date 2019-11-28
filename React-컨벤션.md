@@ -1,3 +1,8 @@
+### 글의 목적
+React로 개발된 서비스의 코드리뷰를 받았는 데, React에 대한 경험이 없었다. Vue, Angular만 실무에 사용해봐서 React의 컨벤션과 개념이 생소했다.
+
+React에서 통용되는 컨벤션인지 개발자가 작성한 코드인지 구분하기 위해 생소한 내용을 정리했다. 단순히 카테고리 형태로 정리하여 개념을 이해하는 데 초점을 뒀다.
+
 ### React 컨벤션
 #### 라이프 사이클
 > https://ko.reactjs.org/docs/state-and-lifecycle.html
