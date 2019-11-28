@@ -3,9 +3,11 @@ React로 개발된 서비스의 코드리뷰를 받았는 데, React에 대한 �
 
 React에서 통용되는 컨벤션인지 개발자가 작성한 코드인지 구분하기 위해 생소한 내용을 정리했다. 단순히 카테고리 형태로 정리하여 개념을 이해하는 데 초점을 뒀다.
 
-### React 컨벤션
+### 네이밍 컨벤션
 #### 라이프 사이클
 > https://ko.reactjs.org/docs/state-and-lifecycle.html
+
+Vue, Angular, React는 라이프 사이클 훅명이 모두 다르다. 그래서 어떤 명을 사용하는 지 알아둘 필요가 있다.
 
 - getDerivedStateFromProps
 - shouldComponentUpdate
@@ -14,6 +16,17 @@ React에서 통용되는 컨벤션인지 개발자가 작성한 코드인지 구
 - componentDidMount
 - componentDidUpdate
 - componentDidUnmount
+
+#### Prefix
+- with~ : 고차 컴포넌트
+- set~ : 값 설정
+- use~ : Hook API
+
+#### Suffix
+- ~Context : Context API
+- ~Reducer : 리듀서
+
+### API 컨벤션
 
 #### Context API
 > https://ko.reactjs.org/docs/context.html
@@ -36,11 +49,4 @@ React에서 통용되는 컨벤션인지 개발자가 작성한 코드인지 구
 
 - produce : 비순수 함수를 콜백으로 사용하여 불변성을 구현해줌
 
-#### Prefix
-- with~ : 고차 컴포넌트
-- set~ : 값 설정
-- use~ : Hook API
-
-#### Suffix
-- ~Context : Context API
-- ~Reducer : 리듀서
+### 끄읕
