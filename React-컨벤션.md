@@ -28,15 +28,20 @@ Vue, Angular, React는 라이프 사이클 훅명이 모두 다르다. 그래서
 - ~Reducer : 리듀서
 
 ### API 컨벤션
+Context, Hook, Immer API에 대한 눈에 띄었던 부분을 작성했다.
 
 #### Context API
 > https://ko.reactjs.org/docs/context.html
 
-- Context.Provider
-- Context.Consumer
+상위 컴포넌트에서 하위 컴포넌트에 상태를 전달하고자 할 때 사용한다. 컴포넌트를 통해 상태를 공유한다.
+
+- Context.Provider : 상위 컴포넌트에서 하위 컴포넌트에 상태를 전달하고자 할 때 사용하는 컴포넌트
+- Context.Consumer : 하위 컴포넌트에서 상태를 사용하고자 할 때 사용하는 컴포넌트
 
 #### Hook API
 > https://ko.reactjs.org/docs/hooks-intro.html
+
+React에 제공하는 기능을 함수 형태로 사용하는 API이다.
 
 - useState : 상태 관리
 - useEffect : 라이프 사이클
