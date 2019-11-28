@@ -1,5 +1,7 @@
 ### React 컨벤션
 #### 라이프 사이클
+> https://ko.reactjs.org/docs/state-and-lifecycle.html
+
 - getDerivedStateFromProps
 - shouldComponentUpdate
 - render
@@ -9,10 +11,14 @@
 - componentDidUnmount
 
 #### Context API
+> https://ko.reactjs.org/docs/context.html
+
 - Context.Provider
 - Context.Consumer
 
 #### Hook API
+> https://ko.reactjs.org/docs/hooks-intro.html
+
 - useState : 상태 관리
 - useEffect : 라이프 사이클
 - useContext : 컨텍스트 사용
