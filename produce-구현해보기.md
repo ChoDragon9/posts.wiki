@@ -50,6 +50,89 @@ GET message
 World!
 ```
 
+#### 감시 취소하기
+`Proxy.revocable`를 사용하면 Proxy와 감시해제를 위한 `revoke`함수를 반환한다. `revoke` 함수 호출 뒤에는 
+Proxy를 사용할 수 없다.
+
+```js
+const createProxy = target => {
+  const handler = {
+    get (target, key) {
+      console.log('GET', key)
+      return target[key]
+    },
+    set (target, key, value) {
+      console.log('SET', key, value)
+      target[key] = value
+    }
+  }
+  return Proxy.revocable(target, handler)
+}
+
+const target = {
+  message: ''
+}
+const {proxy, revoke} = createProxy(target)
+
+proxy.message = 'World!'
+console.log(proxy.message)
+
+revoke()
+
+console.log(proxy.message) // Error
+```
+
+#### 내부 객체 감시하기
+```js
+const createProxy = (state, revokes) => {
+  const handler = {
+    get (target, key) {
+      const value = target[key]
+      if (typeof value === 'object') {
+        const {proxy} = createProxy(value, revokes)
+        return proxy
+      } else {
+        return value
+      }
+    },
+    set (target, key, value) {
+      console.log('SET', target, key, value)
+      target[key] = value
+    }
+  }
+
+  const {proxy, revoke} = Proxy.revocable(state, handler)
+  revokes.push(revoke)
+  return {proxy, revoke, revokes}
+}
+
+const proxyAll = (base, fn) => {
+  const {proxy, revokes} = createProxy(base, [])
+
+  fn(proxy)
+  revokes.forEach(fn => fn())
+
+  return base
+}
+```
+```js
+const baseState = {
+  done: false,
+  inner: {
+    txt: 'World',
+  }
+}
+
+proxyAll(baseState, (draft) => {
+  draft.done = true
+  draft.inner.txt = 'Hello'
+})
+```
+```
+SET done true
+SET txt Hello
+```
+
 ### 영속 자료 구조 만들기
 ### 프록시와 영속 자료 구조 병합하기
 
