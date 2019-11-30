@@ -134,6 +134,120 @@ SET txt Hello
 ```
 
 ### 영속 자료 구조 만들기
+#### 자료 구조 만들기
+```js
+const toLinkedListItem = (base, parent = null, propName = null) => {
+  return {
+    base,
+    parent,
+    propName,
+    copy: null,
+  }
+}
+
+const toLinkedList = (base, parent = null, propName = null, list = []) => {
+  const state = toLinkedListItem(base, parent, propName)
+
+  list.push(state)
+
+  for (const propName in base) {
+    if (typeof base[propName] === 'object') {
+      toLinkedList(base[propName], state, propName, list)
+    }
+  }
+
+  if (parent) {
+    return state
+  } else {
+    return list
+  }
+}
+```
+```js
+const base = {
+  value: 'Hello',
+  inner: {message: 'Hello World'}
+}
+const state = toLinkedList(base)
+
+console.log(state)
+```
+```
+[
+  {
+    base: {value: 'Hello', ...},
+    parent: null,
+    propName: null,
+    copy: null,
+  },
+  {
+    base: {message: 'Hello World'},
+    parent: { // linked
+      base: {value: 'Hello', ...},
+      parent: null,
+      propName: null,
+      copy: null,
+    },
+    propName: 'inner',
+    copy: null,
+  }
+]
+```
+
+#### 자료 변경하기
+```js
+const changeLinkedList = (state, propName, value) => {
+  if (state.copy) {
+    state.copy[propName] = value
+  } else {
+    state.copy = Object.assign({}, state.base, {[propName]: value})
+  }
+
+  if (state.parent) {
+    changeLinkedList(state.parent, state.propName, state.copy)
+  }
+}
+```
+```js
+const base = {
+  value: 'Hello',
+  inner: {message: 'Hello World'}
+}
+const state = toLinkedList(base)
+changeLinkedList(state[1], 'message', 'World')
+console.log(state)
+```
+```
+[
+  {
+    base: {value: 'Hello', ...},
+    copy: {value: 'Hello', ...},
+    parent: null,
+    propName: null,
+  },
+  {
+    base: {message: 'Hello World'},
+    copy: {message: 'World'},
+    parent: { // linked
+      base: {value: 'Hello'},
+      copy: {value: 'Hello', ...},
+      parent: null,
+      propName: null,
+    },
+    propName: 'inner',
+  }
+]
+```
+
+#### 자료 사용하기
+첫번째에 copy가 있으면 상태가 변경됬다는 의미이다. 즉, copy가 있을 때 copy를 반환하고 없으면 base를 반환하면 된다.
+
+```js
+const toBase = (list) => {
+  return list[0].copy ? list[0].copy : list[0].base
+}
+```
+
 ### 프록시와 영속 자료 구조 병합하기
 
 ### 끝
