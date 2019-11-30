@@ -83,6 +83,8 @@ console.log(proxy.message) // Error
 ```
 
 #### 내부 객체 감시하기
+객체 내부에 있는 내부 객체를 접근하면 해당 객체를 Proxy로 감싸주는 기능이다.
+
 ```js
 const createProxy = (state, revokes) => {
   const handler = {
@@ -125,6 +127,7 @@ const baseState = {
 
 proxyAll(baseState, (draft) => {
   draft.done = true
+  // draft.inner 접근 시, Proxy를 반환한다.
   draft.inner.txt = 'Hello'
 })
 ```
@@ -135,6 +138,8 @@ SET txt Hello
 
 ### 영속 자료 구조 만들기
 #### 자료 구조 만들기
+객체의 구조를 LinkedList로 변경하는 로직이다. 
+
 ```js
 const toLinkedListItem = (base, parent = null, propName = null) => {
   return {
@@ -195,6 +200,8 @@ console.log(state)
 ```
 
 #### 자료 변경하기
+아이템 변경 시, parent에 값이 있으면 부모값도 변경한다.
+
 ```js
 const changeLinkedList = (state, propName, value) => {
   if (state.copy) {
@@ -250,6 +257,8 @@ const toBase = (list) => {
 
 ### 프록시와 영속 자료 구조 병합하기
 #### 상태를 자료 구조로 사용
+프록시를 상태를 감지한다. 그리고 상태를 조회나 변경할 때는 LinkedList의 아이템을 사용한다.
+
 ```js
 const toLinkedListItem = (base, parent = null, propName = null) => {
   return {
@@ -321,6 +330,8 @@ console.log(baseState.inner === nextState.inner)
 ```
 
 #### 객체외 타입 사용 가능하도록 수정
+[프리미티브 타입](https://developer.mozilla.org/ko/docs/Glossary/Primitive)은 `produce` 실행 시 바로 반환한다. 배열과 객체는 영속 자료 구조를 구현되도록 한다.
+
 ```js
 const isArray = value => Array.isArray(value)
 const canProduce = value => {
