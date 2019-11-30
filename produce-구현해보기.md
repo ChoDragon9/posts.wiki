@@ -12,7 +12,38 @@ ImmerJs에서는 상태 변경에 필요한 API를 제공하지 않는 다. `pro
 - [프록시와 영속 자료 구조 병합하기](#프록시와-영속-자료-구조-병합하기)
 
 ### ImmerJs의 원리
+ImmerJs의 원리는 이렇다.
+- [Proxy API](https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/Proxy)의 setter로 변경을 감지한다.
+- Proxy API의 getter가 호출될 때, 값이 객체면 Proxy API로 감싸서 반환한다.
+- 상태 변경 시, 해당 객체와 상위 객체를 모두 새로운 객체로 변경한다.
+
 ### 프록시 기반 다지기
+#### 객체 감시하기
+Proxy API의 기본 사용방법은 이렇다.
+
+```js
+const handler = {
+  get (target, key) {
+    console.log('GET', key)
+    return target[key]
+  },
+  set (target, key, value) {
+    console.log('SET', key, value)
+    Object.assign(target, {[key]: value})
+  }
+}
+
+const target = {
+  message: ''
+}
+const targetProxy = new Proxy(target, handler)
+
+targetProxy.message = 'World!'
+console.log(targetProxy.message)
+```
+```
+```
+
 ### 영속 자료 구조 만들기
 ### 프록시와 영속 자료 구조 병합하기
 
