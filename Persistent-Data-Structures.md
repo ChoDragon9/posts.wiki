@@ -27,7 +27,8 @@ console.log(obj.inner === clonedObj.inner) // false
 
 영속 자료 구조를 사용하면 메모리 효율성이 비교적 떨어지는 불변 자료 구조의 단점을 해결할 수 있다.
 
-#### immerJs을 사용한 예시
+#### [immerJs](https://immerjs.github.io/immer/docs/introduction)을 사용한 예시
+
 상태가 변경되어 객체를 새로 만들었지만 `inner`는 변경이 되지 않았기 때문에 기존 상태를 유지한다.
 ```js
 const obj = {
