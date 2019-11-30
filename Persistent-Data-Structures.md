@@ -45,6 +45,39 @@ console.log(obj === clonedObj) // false
 console.log(obj.inner === clonedObj.inner) // true
 ```
 
+### 불변 자료 구조와 영속 자료 구조 비교
+Object.assign을 사용하면 `inner`를 유지할 수 있다.
+```js
+const obj = {
+  message: 'Hello World',
+  inner: { count: 1 }
+}
+const clonedObj = Object.assign({}, obj, {
+  message: 'Hello'
+})
+
+console.log(obj === clonedObj) // false
+console.log(obj.inner === clonedObj.inner) // true
+```
+하지만 **불변 자료 구조**는 최초의 상태와 동일한 값으로 변경하면 다른 상태로 취급한다.
+```js
+const obj = {
+  message: 'Hello World',
+  inner: { count: 1 }
+}
+const clonedObj = Object.assign({}, obj, {
+  message: 'Hello'
+})
+const clonedAgainObj = Object.assign({}, clonedObj, {
+  message: 'Hello World'
+})
+
+console.log(obj === clonedObj) // false
+console.log(obj === clonedAgainObj) // false
+```
+
+영속 자료 구조를 사용하면 동일한 값을 가지면 같은 상태로 바라본다.
+
 #### 참고자료
 - [Immutable Data and React](https://ohgyun.com/585)
 - [Persistent data structure 위키](https://en.wikipedia.org/wiki/Persistent_data_structure)
