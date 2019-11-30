@@ -22,24 +22,27 @@ ImmerJs의 원리는 이렇다.
 Proxy API의 기본 사용방법은 이렇다.
 
 ```js
-const handler = {
-  get (target, key) {
-    console.log('GET', key)
-    return target[key]
-  },
-  set (target, key, value) {
-    console.log('SET', key, value)
-    Object.assign(target, {[key]: value})
+const createProxy = target => {
+  const handler = {
+    get (target, key) {
+      console.log('GET', key)
+      return target[key]
+    },
+    set (target, key, value) {
+      console.log('SET', key, value)
+      target[key] = value
+    }
   }
+  return new Proxy(target, handler)
 }
 
 const target = {
   message: ''
 }
-const targetProxy = new Proxy(target, handler)
+const proxy = createProxy(target)
 
-targetProxy.message = 'World!'
-console.log(targetProxy.message)
+proxy.message = 'World!'
+console.log(proxy.message)
 ```
 ```
 SET message World!
