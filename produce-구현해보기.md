@@ -249,6 +249,170 @@ const toBase = (list) => {
 ```
 
 ### 프록시와 영속 자료 구조 병합하기
+#### 상태를 자료 구조로 사용
+```js
+const toLinkedListItem = (base, parent = null, propName = null) => {
+  return {
+    base,
+    parent,
+    propName,
+    copy: null,
+  }
+}
+
+const changeLinkedList = (state, propName, value) => {
+  if (state.copy) {
+    state.copy[propName] = value
+  } else {
+    state.copy = Object.assign({}, state.base, {[propName]: value})
+  }
+
+  if (state.parent) {
+    changeLinkedList(state.parent, state.propName, state.copy)
+  }
+}
+
+const createProxy = (base, revokes, parentState, propName) => {
+  const state = toLinkedListItem(base, parentState, propName)
+  const handler = {
+    get (target, key) {
+      const value = state.copy ? state.copy[key] : state.base[key]
+      if (typeof value === 'object') {
+        const {proxy} = createProxy(value, revokes, state, key)
+        return proxy
+      } else {
+        return value
+      }
+    },
+    set (target, key, value) {
+      console.log('SET', target, key, value)
+      changeLinkedList(state, key, value)
+    }
+  }
+
+  const {proxy, revoke} = Proxy.revocable(base, handler)
+  revokes.push(revoke)
+  return {proxy, revoke, revokes, state}
+}
+
+const produce = (base, fn) => {
+  const {proxy, revokes, state} = createProxy(base, [])
+
+  fn(proxy)
+  revokes.forEach(fn => fn())
+
+  return state.copy ? state.copy : state.base
+}
+```
+```js
+const baseState = {
+  done: false,
+  inner: { done: false }
+}
+
+const nextState = produce(baseState, (draft) => {
+  draft.done = true
+})
+
+// false
+console.log(baseState.done === nextState.done)
+// true
+console.log(baseState.inner === nextState.inner)
+```
+
+#### 객체외 타입 사용 가능하도록 수정
+```js
+const canProduce = value => {
+  return value === undefined || value === null ?
+    false :
+    Array.isArray(value) || typeof value === 'object'
+}
+
+const assign = (...obj) => Object.assign(...obj)
+
+const shallowCopy = obj => {
+  if (!canProduce(obj)) return obj
+  if (Array.isArray(obj)) return obj.concat()
+  return Object.assign({}, obj)
+}
+
+const toLinkedListItem = (base, parent = null, propName = null) => {
+  return {
+    base,
+    parent,
+    propName,
+    copy: null,
+  }
+}
+
+const toBase = (state) => {
+  return state.copy ? state.copy : state.base
+}
+
+const changeLinkedList = (state, propName, value) => {
+  const nextValue = {[propName]: value}
+
+  state.copy ?
+    assign(state.copy, nextValue) :
+    assign(state, {
+      copy: assign(shallowCopy(state.base), nextValue)
+    })
+
+  if (state.parent) {
+    changeLinkedList(state.parent, state.propName, state.copy)
+  }
+}
+
+const createProxy = (base, revokes, parentState, propName) => {
+  const state = toLinkedListItem(base, parentState, propName)
+  const handler = {
+    get (target, key) {
+      const value = toBase(state)[key]
+      if (canProduce(value)) {
+        const {proxy} = createProxy(value, revokes, state, key)
+        return proxy
+      } else {
+        return value
+      }
+    },
+    set (target, key, value) {
+      changeLinkedList(state, key, value)
+    }
+  }
+
+  const {proxy, revoke} = Proxy.revocable(base, handler)
+  revokes.push(revoke)
+  return {proxy, revoke, revokes, state}
+}
+
+const produceBase = (base, fn) => {
+  const {proxy, revokes, state} = createProxy(base, [])
+
+  fn(proxy)
+  revokes.forEach(fn => fn())
+
+  return toBase(state)
+}
+
+const produce = (fn) => (base) => {
+  return canProduce(base) ? produceBase(base, fn) : base
+}
+```
+```js
+const baseState = [
+  { message: 'Hello' },
+  { message: 'World' }
+]
+
+const nextState = produce((draft) => {
+  draft[0].message = `${draft[0].message} World`
+})(baseState)
+
+// false
+console.log(baseState[0].message === nextState[0].message)
+// true
+console.log(baseState[1] === nextState[1])
+```
 
 ### 끝
 프록시와 연결리스트를 따로 만들고 병합하는 과정 전단계가 있었다. 단순히 ImmerJs의 코드를 분석하고 무작정 따라 만들어본 것이다. 하지만 코드의 이해도는 떨어지고 기능도 원하는 데로 구현되지 않았다.
