@@ -42,6 +42,9 @@ targetProxy.message = 'World!'
 console.log(targetProxy.message)
 ```
 ```
+SET message World!
+GET message
+World!
 ```
 
 ### 영속 자료 구조 만들기
