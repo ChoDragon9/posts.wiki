@@ -1,6 +1,11 @@
 ### 글의 목적
 불변성에 대한 처리를 하면서 상태를 복제하는 기능을 만들어 사용하곤한다. 다양한 방법들이 존재하는 데 경우에 따라 어떤 함수들이 있는 지 정리한 글이다.
 
+### 목차
+- [JSON 복제](#json-복제)
+- [Array-Object 복제](#array-object-복제)
+- [Collection 복제](#collection-복제)
+
 ### JSON 복제
 [JSON](https://www.json.org/json-ko.html)에서 지원하는 타입을 사용할 경우에 사용되는 함수이다. 문자로 변경 후 다시 JSON으로 파싱하는 동작을 한다.
 
@@ -47,3 +52,5 @@ const cloneObject = obj => {
   return cloned
 }
 ```
+
+### Collection 복제
