@@ -58,6 +58,7 @@ dispatch('auth/action', {...}, { root: true })
 - [tsconfig 컴파일 옵션](https://vomvoru.github.io/blog/tsconfig-compiler-options-kr/)
 - [외부 라이브러리 타입 정의](외부-라이브러리-타입-정의)
 - post-fixed: `!:`
+  - https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-7.html#definite-assignment-assertions
 
 #### Vue
 - [자식 컴포넌트 DOM 사이즈 변경 감지](자식-컴포넌트-DOM-사이즈-변경-감지)
