@@ -17,17 +17,15 @@
 ```js
 const foo = num => {
   switch (num) {
-    case 1: return 'A'
-    case 2: return 'BB'
-    case 3: return 'CCC'
-    default: return 'Z'
+    case 0: return 'A'
+    case 1: return 'BB'
+    case 2: return 'CCC'
   }
 }
 
-foo(1) // A
-foo(2) // BB
-foo(3) // CCC
-foo(4) // Z
+foo(0) // A
+foo(1) // BB
+foo(2) // CCC
 ```
 
 판단을 연쇄적으로 하고 싶을 때 예이다. 판단을 연쇄적으로 하여 [책임 연쇄 패턴](https://chodragon9.github.io/blog/design-pattern-behavioral/#%EC%B1%85%EC%9E%84-%EC%97%B0%EC%87%84chain-of-responsibility)과 일치한다.
@@ -50,11 +48,65 @@ switch (true) {
 ```
 
 #### if
-이번에는 `if`이다. `if`는 **옵셔널하게 처리하는 경우**에 많이 사용된다.
+이번에는 `if`이다. `if`는 **옵셔널하게 처리하는 경우**에 많이 사용된다. `if else`를 조합해서 사용할 경우 다른 문법들과 비교했을 때 가독성이 저하된다는 게 주관적인 판단이다. 그래서 옵셔널하게 처리할 때 이외는 사용하지 않는 다.
+
+`if else`를 사용하는 케이스와 `if`만 사용하는 케이스이다.
+```js
+// if else
+const foo = num => {
+  if (num === 0) {
+    return 'A'
+  } else if (num === 1) {
+    return 'BB'
+  } else if (num === 2) {
+    return 'CCC'
+  }
+}
+
+// if
+const foo = num => {
+  if (num === 0) {
+    return 'A'
+  }
+  if (num === 1) {
+    return 'BB'
+  }
+  if (num === 2) {
+    return 'CCC'
+  }
+}
+```
 
 ### 식으로 분기 작성
 #### 리터럴
-분기를 제거하기 위해 분기 만큼 데이터를 확보 가능할 때
+분기를 제거하기 위해 분기 만큼 데이터를 확보 가능할 때 사용한다. 분기가 많을 수록 코드의 난이도를 올라간다. 그래서 분기를 제거하는 방법중에 하나를 사용한다. 리터럴을 사용하면 `switch`를 쉽게 대체할 수 있다.
+
+`switch`로 작성된 코드를 리터럴로 대체한 예제이다.
+```js
+// switch
+const foo = num => {
+  switch (num) {
+    case 0: return 'A'
+    case 1: return 'BB'
+    case 2: return 'CCC'
+  }
+}
+
+// 리터럴
+const arr = ['A', 'BB', 'CCC']
+const obj = {A: 0, BB: 1, CCC: 2}
+
+const foo = num => arr[num]
+const bar = str => obj[str]
+
+foo(0) // A
+foo(1) // BB
+foo(2) // CCC
+
+bar('A') // 0
+bar('BB') // 1
+bar('CCC') // 2
+```
 
 #### 삼항연산자
 참과 거짓의 평가를 강제할 때
