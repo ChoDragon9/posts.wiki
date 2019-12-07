@@ -4,6 +4,32 @@
 이번에 시도 해본 것은 안전하게 체이닝을 하기 위한 함수를 만들어봤다. 옵셔널 체이닝같은 문법을 미지원 하는 환경이나, 기본값 할당이나 분기문으로 가독성과 복잡성이 증가되는 것을 방지하기 위해 만들었다.
 
 #### 사용 방법
+일반적인 상황에서는 정상적인 값을 추출한다.
+```js
+const obj = {a: {b: {c: 'c'}}}
+const dot = safeChain(obj, (obj) => obj.a.b.c)
+const destruct = safeChain(obj, ({a: {b: {c}}}) => c)
+
+console.log(dot) // c
+console.log(destruct) // c
+```
+
+비정상적인 상황에서는 `undefined`를 반환한다.
+```js
+const obj = {a: {b: {c: 'c'}}}
+const dot = safeChain(obj, (obj) => obj.c.b.a)
+const destruct = safeChain(obj, ({c: {b: {a}}}) => a)
+
+console.log(dot) // undefined
+console.log(destruct) // undefined
+```
+
+만약에 기본 문법으로 사용하면 이러한 에러가 발생할 것이다.
+```js
+const obj = {a: {b: {c: 'c'}}}
+const {c: {b: {a}}} = obj
+// Uncaught TypeError: Cannot read property 'b' of undefined
+```
 
 #### 코드
 
