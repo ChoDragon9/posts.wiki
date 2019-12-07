@@ -35,7 +35,8 @@ const {c: {b: {a}}} = obj
 ##### safeChain 메인 함수
 - 인자로 받은 상태를 프록시로 감싼다.
 - 인자로 받은 mapper 함수를 실행한다.
-- mapper 함수의 결과가 감싸있으면(isPack) 풀어서주고(unpack) 그렇지 않으면 바로 반환한다.
+- mapper 함수의 결과가 감싸있으면(isPack) 풀어서(unpack)준다.
+  - 그렇지 않으면 바로 반환한다.
 - 마지막으로 프록시를 모두 취소하고, 결과를 반환한다.
 
 ```js
@@ -50,7 +51,7 @@ const safeChain = (state, mapper) => {
 }
 ```
 
-##### 코어 함수
+##### 헬퍼 코드
 ```js
 const symbol = Symbol('safe')
 
@@ -59,7 +60,16 @@ const isPack = pack => typeof pack === 'object' && symbol in pack
 
 const pack = value => ({ [symbol]: value })
 const unpack = pack => pack[symbol]
+```
 
+##### 코어 함수
+- toProxy에서는 상태를 감싸고(pack) 프록시를 만들어준다.
+- trap에서는 상태를 조회할 때 처리를 한다.
+  - 내부적으로 정의한 키(symbol)이면 값을 반환한다.
+  - 그렇지 않으면
+    - undefined나 null 일 때, undefined를 프록시로 감싼다.
+    - 정상적인 값이면 정상적인 값을 프록시로 감싼다.
+```js
 const toProxy = (state, revokes) => {
   const wrap = pack(state)
   const handler = trap(revokes)
