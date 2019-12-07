@@ -1,5 +1,27 @@
-분기를 작성하는 방법을 다양하다. 기본적으로 문(statement)와 식(expression)이 있다. 문은 대표적으로 switch case, if else가 있다. 식은 삼항연산자, 리터럴이 있다.
+자바스크립트에서 분기를 작성하는 방법을 다양하다. 큰 카테고리로 보면 문(statement)와 식(expression)이 있다. 문은 대표적으로 `switch`, `if`가 있고, 식은 삼항연산자, 리터럴이 있다.
 
-문과 식은 다른점은 값으로 될 수 있냐 없냐에 차이가 있는 데 식은 값으로 되는 반면에 문은 값이 될 수 없다. 이 부분에서 분기처리에서 차이를 보인다.
+문과 식이 대표적으로 다른점은 **값으로 될 수 있나 없나**의 차이다. 식은 값으로 되는 반면에 문은 값이 될 수 없다. 이 부분에서 분기 작성에 차이를 보인다.
 
-문에서는 switch, if else문이 있는 데
+#### 문으로 분기 작성
+문으로 분기를 작성하는 방법은 대표적으로 두가지를 사용하고 있다.
+
+첫번째는 `switch`이다. `switch`는 **같은 값을 다수 케이스로 분기**하고 싶을 때 한다. 그리고 **판단을 연쇄적으로 하고 싶을 때** 사용한다.
+
+같은 값을 다수 케이스로 분기하고 있을 때 예이다.
+```js
+const foo = num => {
+  switch (num) {
+    case 1: return 'A'
+    case 2: return 'BB'
+    case 3: return 'CCC'
+    default: return 'Z'
+  }
+}
+
+foo(1) // A
+foo(2) // BB
+foo(3) // CCC
+foo(4) // Z
+```
+
+판단을 연쇄적으로 하고 싶을 때 예이다. 판단을 연쇄적으로 하여 [책임 연쇄 패턴](https://chodragon9.github.io/blog/design-pattern-behavioral/#%EC%B1%85%EC%9E%84-%EC%97%B0%EC%87%84chain-of-responsibility)과 일치한다.
