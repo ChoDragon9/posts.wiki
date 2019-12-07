@@ -90,6 +90,53 @@ const trap = (revokes) => {
 }
 ```
 
-#### 테스트 케이스
+#### 활용 케이스
+백엔드 API에서 응답을 받은 뒤에 사용할 수 있을 때가 있다. 하지만 getter에 값을 조회하고 vue, angular 컴포넌트에서 사용하면 참조 오류가 발생한다. 이런 경우에 safeChain을 사용하면 오류를 방지할 수 있다.
+
+백엔드 API를 사용을 가정한 코드이다.
+
+```js
+const backendApi = {
+  fetchResponse() {
+    this.response = {
+      result: { message: 'Success' },
+      status: 200,
+      statusCode: 'Ok'
+    }
+  },
+  response: null,
+  get result () {
+    if (this.response && this.response.result) {
+      return this.response.result
+    }
+    return undefined
+  }
+}
+
+console.log(backendApi.result) // undefined
+backendApi.fetchResponse()
+console.log(backendApi.result) // { message: 'Success' }
+```
+
+safeChain 함수를 사용하면 분기문을 제거할 수 있다.
+```js
+const backendApi = {
+  fetchResponse() {
+    this.response = {
+      result: { message: 'Success' },
+      status: 200,
+      statusCode: 'Ok'
+    }
+  },
+  response: null,
+  get result () {
+    return safeChain(this.response, ({result}) => result)
+  }
+}
+
+console.log(backendApi.result) // undefined
+backendApi.fetchResponse()
+console.log(backendApi.result) // { message: 'Success' }
+```
 
 #### 끝
