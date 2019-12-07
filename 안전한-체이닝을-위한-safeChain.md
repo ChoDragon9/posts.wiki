@@ -33,6 +33,11 @@ const {c: {b: {a}}} = obj
 
 #### 코드
 ##### safeChain 메인 함수
+- 인자로 받은 상태를 프록시로 감싼다.
+- 인자로 받은 mapper 함수를 실행한다.
+- mapper 함수의 결과가 감싸있으면(isPack) 풀어서주고(unpack) 그렇지 않으면 바로 반환한다.
+- 마지막으로 프록시를 모두 취소하고, 결과를 반환한다.
+
 ```js
 const safeChain = (state, mapper) => {
   const revokes = []
