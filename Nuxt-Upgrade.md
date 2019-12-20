@@ -21,7 +21,7 @@ nuxt.config.ts에는 TypeScript를 사용하도록 설정하는 파일이 있다
 - const config: NuxtConfiguration = {
 + const config: Configuration = {
 
--  devModules: [
+-   devModules: [
 -     // Doc: https://github.com/nuxt-community/eslint-module
 -     '@nuxtjs/eslint-module'
 -   ],
