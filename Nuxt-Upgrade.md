@@ -7,3 +7,39 @@ nuxt.config.ts를 정상적으로 사용하기 위해서는 `@nuxt/typescript-ru
 nuxt.config.ts에는 TypeScript를 사용하도록 설정하는 파일이 있다. 그렇기 때문에 Runtime 설정도 필요하다.
 
 설치 후에는 `scripts`에 `nuxt`로 사용했던 명령어를 `nuxt-ts`로 변경이 필요하다.
+
+### @nuxt/typescript, nuxt v.2.11.1
+#### nuxt.config.ts
+```diff
+- import NuxtConfiguration from '@nuxt/config'
++ import { Configuration } from '@nuxt/types'
+
+- const config: NuxtConfiguration = {
++ const config: Configuration = {
+```
+
+#### package.json
+```diff
+-    "dev": "nuxt",
+-    "build": "nuxt build",
+-    "generate": "nuxt generate",
+-    "start": "nuxt start",
++    "dev": "nuxt-ts --spa",
++    "build": "nuxt-ts build --spa",
++    "generate": "nuxt-ts generate",
++    "start": "nuxt-ts start",
+"dependencies": {
++    "@nuxt/typescript-runtime": "^0.3.3",
+-    "nuxt": "^2.0.0",
++    "nuxt": "^2.11.0",
+"devDependencies": {
+-    "@nuxt/typescript": "^2.8.1",
++    "@nuxt/typescript-build": "^0.5.2",
+```
+
+#### tsconfig.json
+```diff
+-  "@nuxt/vue-app",
+-  "@nuxt/config"
++  "@nuxt/types"
+```
