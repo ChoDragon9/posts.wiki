@@ -62,3 +62,9 @@ nuxt.config.ts에는 TypeScript를 사용하도록 설정하는 파일이 있다
 -  "@nuxt/config"
 +  "@nuxt/types"
 ```
+
+#### middleware
+```diff
+- import { Middleware } from '@nuxt/vue-app'
++ import { Middleware } from '@nuxt/types'
+```
