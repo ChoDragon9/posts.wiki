@@ -6,6 +6,7 @@
 - [Context API 변경 감지](https://ko.reactjs.org/docs/context.html#contextprovider)
 
 #### Nuxt
+- [Nuxt Upgrade](Nuxt-Upgrade)
 - [Nuxt Proxy](Nuxt-Proxy)
 - [Nuxt란](Nuxt란)
 - [Nuxt 폴더구조](Nuxt-폴더구조)
