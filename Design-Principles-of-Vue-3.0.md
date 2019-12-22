@@ -88,3 +88,11 @@
 
 #### "Progressive" Scope
 - A layered design that allows features to be opted-in in a progressive manner
+- Layer
+  - Declarative Rendering => Component System => Client-Side Routing => Large Scale State Management => Build System => Client-Server Data Persistence
+
+#### In Vue 3
+- The same coherent experience as Vue 2
+  - Router, Vuex & test-utils will receive respective updates to align with this vision
+- Even more lower-level flexibilities
+  - First-class custom renderer and custom compiler APIs
