@@ -13,3 +13,8 @@
 - One-off projects that demands fast turn-around but no long-term maintenance concerns
 - Medium scale projects where complexity cap is predictable
 - Large scale projects expected to last for years, with team movement
+
+#### Design involves Resolving Trade-offs
+- API optimized for "easy-ness" leads to maintainability issues at scale
+- Heavy tooling raises barrier of entry and limits use cases
+- More features leads to more bloat
