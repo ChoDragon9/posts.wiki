@@ -63,3 +63,6 @@
 - Don't pay for features you never use
 
 ### Framework Coherence vs. Low-level Flexibility
+- Libraries vs. Framework
+- Primitives vs. Abstractions
+- Bazaar vs. Cathedral
