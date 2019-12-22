@@ -52,3 +52,14 @@
 - The performance of traditional VDOM is determined by the total size of the template rather than the amount of dynamic content in it.
 - Fully dynamic render logic makes it very difficult to make safe assumptions about user intent for maximum AOT optimization.
 - **With the new strategy**,  update performance is determined by the amount of dynamic content instead of total template size.
+
+### Power vs. Size
+#### The dilemma of Vue 2
+> every new feature increases bundle size of every user
+
+#### In Vue 3
+- Most Global APIs and internal helpers are provided as ES modules exports (tree-shakable)
+- The compiler generates tree-shakable code for your template as well
+- Don't pay for features you never use
+
+### Framework Coherence vs. Low-level Flexibility
