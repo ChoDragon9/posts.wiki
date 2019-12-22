@@ -18,3 +18,5 @@
 - API optimized for "easy-ness" leads to maintainability issues at scale
 - Heavy tooling raises barrier of entry and limits use cases
 - More features leads to more bloat
+
+### Approachability vs. Scalability
