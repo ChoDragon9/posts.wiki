@@ -76,3 +76,15 @@
 - More plumbing work needed when solving inherent complex problems with simple concepts
 - Patterns naturally emerge over time and become semi-required knowledge, but often not officially documented.
 - Ecosystem moving too fast can lead to fragmentation and constant churn
+
+#### Large Scope Pros
+- Most common problems can be solved with built-in abstractions
+- Centralized design process ensures consistent and coherent ecosystem
+
+#### Large Scope Cons
+- Higher upfront learning barrier
+- Inflexible if built-in solution doesn't fit use case
+- Larger maintenance surface makes introducing fundamental new ideas much more costly
+
+#### "Progressive" Scope
+- A layered design that allows features to be opted-in in a progressive manner
