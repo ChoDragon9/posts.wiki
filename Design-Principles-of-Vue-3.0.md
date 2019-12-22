@@ -66,3 +66,13 @@
 - Libraries vs. Framework
 - Primitives vs. Abstractions
 - Bazaar vs. Cathedral
+
+#### Small Scope Pros
+- Fewer concepts to get started with
+- More flexibility and more userland opportunities -> active ecosystem
+- Smaller maintenance surface -> team can focus on exploring new ideas
+
+#### Small Scope Cons
+- More plumbing work needed when solving inherent complex problems with simple concepts
+- Patterns naturally emerge over time and become semi-required knowledge, but often not officially documented.
+- Ecosystem moving too fast can lead to fragmentation and constant churn
