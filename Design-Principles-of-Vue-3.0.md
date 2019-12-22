@@ -46,3 +46,7 @@
 #### In Vue 3
 - TypeScript definitions benefit JavaScript users as well
 - Component code using TypeScript and JavaScript will look largely the same
+
+#### The bottleneck of traditional Virtual DOM
+- Although Vue can ensure minimal updates at the component tree level, it's still a full diff inside each component instance.
+- The performance of traditional VDOM is determined by the total size of the template rather than the amount of dynamic content in it.
