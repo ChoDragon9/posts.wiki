@@ -63,6 +63,7 @@ dispatch('auth/action', {...}, { root: true })
   - https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-7.html#definite-assignment-assertions
 
 #### Vue
+- [Design Principles of Vue 3.0](Design-Principles-of-Vue-3.0)
 - [자식 컴포넌트 DOM 사이즈 변경 감지](자식-컴포넌트-DOM-사이즈-변경-감지)
 - [Vue Tips](https://learn-vuejs.github.io/vue-patterns/patterns/#component-conditional-rendering)
 - [router-link](router-link)
