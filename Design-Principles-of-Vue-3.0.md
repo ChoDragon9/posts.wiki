@@ -90,6 +90,8 @@
 - A layered design that allows features to be opted-in in a progressive manner
 - Layer
   - Declarative Rendering => Component System => Client-Side Routing => Large Scale State Management => Build System => Client-Server Data Persistence
+- Low entry learning barrier
+- Documented solutions for common problems
 
 #### In Vue 3
 - The same coherent experience as Vue 2
