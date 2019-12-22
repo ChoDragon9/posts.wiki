@@ -20,3 +20,29 @@
 - More features leads to more bloat
 
 ### Approachability vs. Scalability
+#### CDN build & Vue CLI
+#### Options API & Composition API
+> Why introduce "another way of doing things?"
+
+##### Options API
+- Intuitive and easy to get started with
+- Scalability issues in large scale applications
+
+##### Composition API
+- Purely additive
+- Can be used alongside Options API
+- Provides more flexible code organization & logic reuse capabilities
+- Provides excellent TypeScript support
+
+#### TypeScript vs. JavaScript
+> Is TypeScript really necessary?
+
+##### Why TypeScript
+- Pro: excellent IDE support for auto-completion and type information
+- Pro: confidence when refactoring old code in large projects
+- Cons: learning cost
+- Cons: slower initial development
+
+#### In Vue 3
+- TypeScript definitions benefit JavaScript users as well
+- Component code using TypeScript and JavaScript will look largely the same
