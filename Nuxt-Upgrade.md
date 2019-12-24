@@ -3,8 +3,11 @@
 - 이슈는 검색이 안될 수 있음. 현상을 보고 해결한다.
 
 ### v2.9.2
-#### Server 종료
+#### Server 종료 되는 현상 해결
 `2.8.0` => `2.9.2` 버전 업그레이드 후 SPA 모드는 커멘드 옵션으로 변경되었다. 개발 단계 서버 실행 시, `nuxt --spa`로 실행해야 한다.
+
+#### scrollBehavior
+nuxt 2.9.x 부터 app/router.scrollBehavior.js로 처리
 
 #### Decorator에러 발생
 nuxt.config.ts를 정상적으로 사용하기 위해서는 `@nuxt/typescript-runtime` 모듈을 설치해야 한다.
