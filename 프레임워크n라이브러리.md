@@ -28,6 +28,21 @@ window.scrollTo(SCROLL_TO_OPTION)
 ```
 dispatch('auth/action', {...}, { root: true })
 ```
+- @nuxt/typescript-build
+  - 경우에 따라 빌드 시 lint 체크 안되도록 처리
+```
+  buildModules: [
+    [
+      '@nuxt/typescript-build',
+      {
+        typeCheck: {
+          eslint: IS_LOCAL
+        },
+        ignoreNotFoundWarnings: true
+      }
+    ]
+  ],
+```
 
 #### RxJS
 - [RxJS Immutable Object](RxJS-Immutable-Object)
