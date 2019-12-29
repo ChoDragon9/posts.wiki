@@ -17,4 +17,12 @@ val numbers = [1, 2, 3]
 val count = List.length numbers (* 3 *)
 ```
 
-#### 리스트 사이즈
+#### 리스트 값 추가
+- 앞으로 추가할 때는 `::` 연산자를 사용한다.
+- 리스트를 병합하고 싶을 때는 `@` 연산자를 사용한다.
+
+```
+val numbers = [1, 2, 3]
+val front_numbers = 0 :: numbers (* [0, 1, 2, 3] *)
+val back_numbers = numbers @ [4]
+```
