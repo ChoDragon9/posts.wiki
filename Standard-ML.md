@@ -1,5 +1,7 @@
 ### 소개
-Standard ML(SML; "Standard Meta Language")는 모듈식, 함수형 프로그래밍 언어이고, 컴파일 타임에 타입 체크와 타입 유추를 한다.
+> Standard ML(SML; "Standard Meta Language")
+
+Standard ML는 모듈식, 함수형 프로그래밍 언어이고, 컴파일 타임에 타입 체크와 타입 유추를 한다.
 
 #### 모듈식 프로그래밍
 > https://en.wikipedia.org/wiki/Modular_programming
