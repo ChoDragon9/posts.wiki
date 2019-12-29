@@ -38,13 +38,22 @@ Standard ML of New Jersey (64-bit) v110.96 [built: Fri Dec 13 14:59:34 2019]
 $ sml
 Standard ML of New Jersey (64-bit) v110.96 [built: Fri Dec 13 14:59:34 2019]
 - ^D
-$
+$ sml
 ```
 
 ### 개발 환경 사용 방법
 > http://www.smlnj.org/doc/interact.html
 
+> http://www.smlnj.org/doc/FAQ/usage.html#loadFile
 
+#### 코드 작성 후 실행
+코드 작성 후 세미 콜론을 작성하면 실행된다. 아래는 `1 + 2;`를 입력한 결과이다.
+
+```bash
+Standard ML of New Jersey (64-bit) v110.96 [built: Fri Dec 13 14:59:34 2019]
+- 1 + 2;
+val it = 3 : int
+```
 
 ### 문법
 #### `::` operator
