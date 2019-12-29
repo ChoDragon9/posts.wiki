@@ -19,3 +19,22 @@ You are blue!
 datatype color = Blue | Green | Red
 val say = fn : color -> string
 ```
+
+### Binary Tree 정의
+- `'a btree * 'a * 'a btree`는 인자를 3개 받는 것을 의미한다. 순서대로 `'a btree`, `'a`, `'a btree` 인자를 받는 다.
+- btree 명의 타입을 정의한다. 'a는 다형성을 의미한다.
+
+```
+datatype 'a btree = Leaf of 'a
+                  | Node of 'a btree * 'a * 'a btree
+
+val myTree = Node (Leaf 9, 8, Node (Leaf 3, 5, Leaf 7))
+
+val strTree = Node (Leaf("B"), "A", Node (Leaf("D"), "C", Leaf("E")))
+```
+
+##### 실행 결과
+```
+val myTree = Node (Leaf 9,8,Node (Leaf #,5,Leaf #)) : int btree
+val strTree = Node (Leaf "B","A",Node (Leaf #,"C",Leaf #)) : string btree
+```
