@@ -140,6 +140,17 @@ val name = "Bobby" : string
 ```
 
 #### 불리언
+- `andalso` 연산자는 and 연산을 한다.
+- `orelse` 연산자는 or 연산을 한다.
+- `not` 함수는 not 연산을 한다.
+
+```
+val got_milk = true
+val got_bread = false
+val has_breakfast = got_milk andalso got_bread
+val has_something = got_milk orelse got_bread
+val is_sad = not(has_something);
+```
 
 ### 참고자료
 - https://learnxinyminutes.com/docs/standard-ml/
