@@ -10,10 +10,10 @@ Standard ML는 모듈식, 함수형 프로그래밍 언어이고, 컴파일 타�
 
 ### 실행 방법
 #### Step 1. 인스톨러 패키지 다운로드
-- [Standard ML of New Jersey](http://www.smlnj.org/)에 접속한다.
-- Downloads 링크를 클릭한다.
-- Software Links 링크를 클릭한다.
-- PC의 OS에 맞게 패키지를 설치한다.
+1. [Standard ML of New Jersey](http://www.smlnj.org/)에 접속한다.
+2. Downloads 링크를 클릭한다.
+3. Software Links 링크를 클릭한다.
+4. PC의 OS에 맞게 패키지를 설치한다.
 
 ### 문법
 #### `::` operator
