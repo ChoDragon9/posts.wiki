@@ -23,6 +23,6 @@ fun toAlpha 0 = "A"
   | toAlpha 2 = "C"
   | toAlpha n = "Z"
 val numbers = [0, 1, 2, 3, 4]
-val result = List.map toAlpha numbers
+val result = List.map(toAlpha)(numbers)
 (* ["A", "B", "C", "Z", "Z"] *)
 ```
