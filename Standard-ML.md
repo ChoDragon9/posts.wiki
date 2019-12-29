@@ -18,6 +18,20 @@ Standard ML는 모듈식, 함수형 프로그래밍 언어이고, 컴파일 타�
 #### Step 2. Mac OS 환경변수 추가
 패키지가 설치되면 `/usr/local/smlnj`로 설치된다. 해당 폴더에 있는 `bin` 폴더를 환경변수에 추가한다.
 
+1. 터미널에서 환경변수를 추가한다. vi를
+
+```bash
+$ vi ~/.bash_profile
+```
+
+2. 환경변수 추가 후 `sml` 명령어로 확인한다.
+
+```bash
+$ sml
+Standard ML of New Jersey (64-bit) v110.96 [built: Fri Dec 13 14:59:34 2019]
+-
+```
+
 ### 문법
 #### `::` operator
 단일 값을 리스트 첫번째에 추가한다. Lisp에서는 **the cons operator**로 불린다.
