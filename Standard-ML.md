@@ -55,12 +55,22 @@ Standard ML of New Jersey (64-bit) v110.96 [built: Fri Dec 13 14:59:34 2019]
 val it = 3 : int
 ```
 
+#### 다중 라인 작성 후 실행
+한 줄 작성한 뒤 `Enter`를 하면 `=`으로 표기된다. 맞찬 가지로 코드 입력 후 세미콜론으로 실행할 수 있다.
+
+> SML의 변수 선언은 `val`로 한다.
+
+```
+- val x = 1
+= val y = 2;
+val x = 1 : int
+val y = 2 : int
+```
+
 #### 파일 실행
 파일은 `use "<Path>"` 형태로 사용된다. 현재 폴더를 기준으로 파일 경로를 찾는다.
 
 ##### sum.sml 파일
-> SML의 변수 선언은 `val`로 한다.
-
 ```
 val x = 1 + 2
 ```
