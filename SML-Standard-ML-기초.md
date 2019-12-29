@@ -152,6 +152,15 @@ val has_something = got_milk orelse got_bread
 val is_sad = not(has_something);
 ```
 
+#### 함수
+함수는 `fun`으로 선언한다. `fun <함수명> <인자> = <반환값>` 형태로 이뤄진다.
+
+```
+fun is_large x = x > 10
+val some_answer = is_large(11) (* true *)
+val some_answer2 = is_large 11; (* true *)
+```
+
 ### 참고자료
 - https://learnxinyminutes.com/docs/standard-ml/
 - https://en.wikipedia.org/wiki/Standard_ML
