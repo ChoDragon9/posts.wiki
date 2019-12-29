@@ -139,6 +139,8 @@ val e = 2.718 : real
 val name = "Bobby" : string
 ```
 
+#### 불리언
+
 ### 참고자료
 - https://learnxinyminutes.com/docs/standard-ml/
 - https://en.wikipedia.org/wiki/Standard_ML
