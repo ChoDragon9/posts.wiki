@@ -38,3 +38,25 @@ val strTree = Node (Leaf("B"), "A", Node (Leaf("D"), "C", Leaf("E")))
 val myTree = Node (Leaf 9,8,Node (Leaf #,5,Leaf #)) : int btree
 val strTree = Node (Leaf "B","A",Node (Leaf #,"C",Leaf #)) : string btree
 ```
+
+#### 숫자값 모두 더하기
+```
+datatype 'a btree = 
+  Leaf of 'a
+  | Node of 'a btree * 'a * 'a btree
+
+val myTree = Node (
+  Leaf(9),
+  8,
+  Node (
+    Leaf(3),
+    5,
+    Leaf(7)
+  )
+)
+
+fun count (Leaf n) = n
+  | count (Node (left, n, right)) = count(left) + n + count(right)
+
+val myTreeCount = count(myTree) (* 32 *)
+```
