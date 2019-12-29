@@ -89,6 +89,14 @@ val it = () : unit
 #### 주석
 SML은 주석의 시작은 `(*`로 하고, 끝은 `*)` 이렇게 한다.
 
+#### 숫자
+```
+val rent = 1200
+val phone_no = 5551337
+val pi = 3.14159
+val negative_number = ~15 (* 음수는 ~를 붙여 사용한다. *)
+```
+
 #### `::` operator
 단일 값을 리스트 첫번째에 추가한다. Lisp에서는 **the cons operator**로 불린다.
 
