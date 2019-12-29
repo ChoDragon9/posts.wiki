@@ -51,7 +51,7 @@ fun fibonacci 0 = 0
 val result = fibonacci(5)
 ```
 
-### 이름있는 튜플를 튜플로 변환하기
+### 이름있는 튜플을 튜플로 변환하기
 ```
 fun rgbToTup ({r, g, b}) = (r, g, b)
 val rgb = { r=0.1, g=0.2, b=0.3 }
