@@ -81,7 +81,7 @@ val it = () : unit
 
 ```
 val numbers = [1, 2, 3]
-val more_numbers = 4 :: numbers;
+val more_numbers = 4 :: numbers; (* [4, 1, 2, 3] *)
 ```
 
 ##### cons operator
