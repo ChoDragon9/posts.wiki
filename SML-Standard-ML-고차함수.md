@@ -26,3 +26,11 @@ val numbers = [0, 1, 2, 3, 4]
 val result = List.map(toAlpha)(numbers)
 (* ["A", "B", "C", "Z", "Z"] *)
 ```
+
+### List.filter
+```
+val isLarge = fn n => n > 2
+val numbers = [0, 1, 2, 3, 4]
+val result = List.filter(isLarge)(numbers)
+(* [3, 4] *)
+```
