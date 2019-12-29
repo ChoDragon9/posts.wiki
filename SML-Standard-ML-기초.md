@@ -152,6 +152,20 @@ val has_something = got_milk orelse got_bread
 val is_sad = not(has_something);
 ```
 
+#### 문자열
+- 문자 하나만 사용할 때는 `#`을 사용한다.
+- 문자를 연결할 때는 `^`를 사용한다.
+- 문자를 출력할 때는 바로 `print <Variable>` 형태로 사용할 수 없다. 항상 `val _ = print <Variable>` 형태로 사용한다.
+
+```
+val foo = "Hello World!\n"
+val one_letter = #"a"
+val combined = "Hello " ^ "World!" ^ "\n"
+
+val _ = print foo
+val _ = print combined;
+```
+
 #### 함수
 함수는 `fun`으로 선언한다. `fun <함수명> <인자> = <반환값>` 형태로 이뤄진다.
 
