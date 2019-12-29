@@ -44,4 +44,11 @@ val result = List.filter(isLarge)(numbers)
 ```
 fun map f [] = []
   | map f (x  :: xs) = f(x) :: map(f)(xs)
+fun toAlpha 0 = "A"
+  | toAlpha 1 = "B"
+  | toAlpha 2 = "C"
+  | toAlpha n = "Z"
+val numbers = [0, 1, 2, 3, 4]
+val result = map(toAlpha)(numbers)
+(* ["A", "B", "C", "Z", "Z"] *)
 ```
