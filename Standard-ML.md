@@ -8,7 +8,7 @@ Standard ML는 모듈식, 함수형 프로그래밍 언어이고, 컴파일 타�
 
 모듈식 프로그래밍은 프로그램 기능을 독립적이고 상호 교환 가능한 모듈로 분리하는 것을 강조하는 소프트웨어 설계 기법이다. 각 모듈에는 원하는 기능의 한 측면만 실행하는 데 필요한 모든 것이 포함된다.
 
-### 실행 방법
+### SML 실행 환경 설치
 #### Step 1. 인스톨러 패키지 다운로드
 1. [Standard ML of New Jersey](http://www.smlnj.org/)에 접속한다.
 2. Downloads 링크를 클릭한다.
@@ -30,6 +30,15 @@ $ vi ~/.bash_profile
 $ sml
 Standard ML of New Jersey (64-bit) v110.96 [built: Fri Dec 13 14:59:34 2019]
 -
+```
+
+3. Control-D 단축키로 종료한다.
+
+```bash
+$ sml
+Standard ML of New Jersey (64-bit) v110.96 [built: Fri Dec 13 14:59:34 2019]
+- ^D
+$
 ```
 
 ### 문법
