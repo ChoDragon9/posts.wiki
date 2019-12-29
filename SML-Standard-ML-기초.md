@@ -97,6 +97,28 @@ val pi = 3.14159
 val negative_number = ~15 (* 음수는 ~를 붙여 사용한다. *)
 ```
 
+#### 숫자 연산
+숫자 연산 시 타입을 명확히 사용해야 한다. 만약에 다른 타입으로 연산하면 에러가 발생한다.
+
+```
+- val pi = 3.14159
+= val tau = 2 * pi;
+stdIn:7.5-7.17 Error: operator and operand do not agree [overload conflict]
+  operator domain: [* ty] * [* ty]
+  operand:         [* ty] * real
+  in expression:
+    2 * pi
+```
+
+정확한 타입을 사용하면 정상적으로 연산 결과를 확인할 수 있다.
+
+```
+- val pi = 3.14159
+= val tau = 2.0 * pi;
+val pi = 3.14159 : real
+val tau = 6.28318 : real
+```
+
 #### 타입 선언
 타입을 추가하고 싶다면 타입을 선언할 수 있다. 하지만 SML은 자동으로 타입을 유추하기 때문에 불필요한 작업이다.
 
