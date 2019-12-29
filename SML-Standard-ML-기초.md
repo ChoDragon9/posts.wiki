@@ -119,6 +119,17 @@ val pi = 3.14159 : real
 val tau = 6.28318 : real
 ```
 
+이외 이러한 연산자를 지원한다.
+
+```
+- val real_division = 14.0 / 4.0 (* 3.5 *)
+= val int_division = 14 div 4 (* 3 *)
+= val int_remainder = 14 mod 4; (* 2 *)
+val real_division = 3.5 : real
+val int_division = 3 : int
+val int_remainder = 2 : int
+```
+
 #### 타입 선언
 타입을 추가하고 싶다면 타입을 선언할 수 있다. 하지만 SML은 자동으로 타입을 유추하기 때문에 불필요한 작업이다.
 
