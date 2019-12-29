@@ -97,6 +97,15 @@ val pi = 3.14159
 val negative_number = ~15 (* 음수는 ~를 붙여 사용한다. *)
 ```
 
+#### 타입 선언
+타입을 추가하고 싶다면 타입을 선언할 수 있다. 하지만 SML은 자동으로 타입을 유추하기 때문에 불필요한 작업이다.
+
+```
+val diameter = 7926 : int
+val e = 2.718 : real
+val name = "Bobby" : string
+```
+
 #### `::` operator
 단일 값을 리스트 첫번째에 추가한다. Lisp에서는 **the cons operator**로 불린다.
 
