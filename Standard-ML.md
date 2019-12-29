@@ -61,7 +61,7 @@ val it = 3 : int
 
 ```
 val numbers = [1, 2, 3]
-var more_numbers = 4 :: numbers (* [1, 2, 3, 4] *)
+val more_numbers = 4 :: numbers (* [1, 2, 3, 4] *)
 ```
 
 ##### cons operator
