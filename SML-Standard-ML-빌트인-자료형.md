@@ -27,13 +27,8 @@ val front_numbers = 0 :: numbers (* [0, 1, 2, 3] *)
 val back_numbers = numbers @ [4]
 ```
 
-### 튜플
-```
-val person = ("Simon", 28, 3.14159)
-```
-
-#### 이름있는 튜플
+### 이름있는 튜플
 ```
 val rgb = { r=0.23, g=0.56, b=0.91 }
-val r = #r rgb
+val r = #r rgb (* 0.23 *)
 ```
