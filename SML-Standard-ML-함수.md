@@ -39,3 +39,21 @@ val x = 1
 
 val result = answer(1) (* 3 *)
 ```
+
+### 패턴 매칭
+if 대신 패턴 매칭을 통해 정의할 수 있다.
+
+```
+fun fibonacci 0 = 0
+  | fibonacci 1 = 1
+  | fibonacci n = fibonacci(n - 1) + fibonacci(n - 2)
+
+val result = fibonacci(5)
+```
+
+### 튜플 사용
+```
+fun rgbToTup ({r, g, b}) = (r, g, b)
+val rgb = { r: 0.1, g: 0.2, b: 0.3 }
+val result = rgbToTup(rgb)
+```
