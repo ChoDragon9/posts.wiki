@@ -19,3 +19,12 @@ val a = toAlpha(0)
 val b = toAlpha(1)
 val c = toAlpha(2)
 ```
+
+### 제귀
+```
+fun factorial (n) =
+  if n = 0
+    then 1
+  else n * factorial(n - 1)
+val result = factorial(3);
+```
