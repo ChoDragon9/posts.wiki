@@ -55,6 +55,24 @@ Standard ML of New Jersey (64-bit) v110.96 [built: Fri Dec 13 14:59:34 2019]
 val it = 3 : int
 ```
 
+#### 파일 실행
+파일은 `use "<Path>"` 형태로 사용된다. 현재 폴더를 기준으로 파일 경로를 찾는다.
+
+##### sum.sml 파일
+```
+val x = 1 + 2
+```
+
+##### sum.sml 실행
+```
+$ sml
+Standard ML of New Jersey (64-bit) v110.96 [built: Fri Dec 13 14:59:34 2019]
+- use "./sum.sml";
+[opening ./sum.sml]
+val x = 3 : int
+val it = () : unit
+```
+
 ### 문법
 #### `::` operator
 단일 값을 리스트 첫번째에 추가한다. Lisp에서는 **the cons operator**로 불린다.
