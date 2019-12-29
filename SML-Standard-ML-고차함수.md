@@ -41,7 +41,6 @@ val result = List.filter(isLarge)(numbers)
 - 리스트가 비어있지 않으면 리스트(xs)에서 앞에 있는 값(x)을 꺼낸다.
   - x를 인자로 받은 함수(f)에 인자로 사용한다.
   - map 함수에 f, xs를 재귀적으로 호출한다.
-  - f(x)
 ```
 fun map f [] = []
   | map f (x  :: xs) = f(x) :: map(f)(xs)
