@@ -54,6 +54,6 @@ val result = fibonacci(5)
 ### 튜플 사용
 ```
 fun rgbToTup ({r, g, b}) = (r, g, b)
-val rgb = { r: 0.1, g: 0.2, b: 0.3 }
+val rgb = { r=0.1, g=0.2, b=0.3 }
 val result = rgbToTup(rgb)
 ```
