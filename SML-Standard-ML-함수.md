@@ -28,3 +28,14 @@ fun factorial (n) =
   else n * factorial(n - 1)
 val result = factorial(3);
 ```
+
+### 함수내 변수 접근
+함수내에서는 변수를 변경할 수 없다. 그리고 함수 선언 뒤에 선언된 변수가 있더라도 이전에 할당된 변수를 사용한다. 함수를 선언할 때 해당 변수를 복사해두기 때문이다.
+
+```
+val x = 2
+fun answer n = n + x
+val x = 1
+
+val result = answer(1) (* 3 *)
+```
