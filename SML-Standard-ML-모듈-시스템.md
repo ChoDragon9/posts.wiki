@@ -27,6 +27,17 @@ sig
 end
 ```
 
+#### anonymous signature
+```
+structure Rat :
+  sig
+    type rat
+    exception DivisionByZero
+    val makeRat : int * int -> rat
+  end
+= struct (* implementation here *) end
+```
+
 ### Structure
 `structure`는 Class와 유사하게 구현을 정의한다. 다른점은 내부적으로 `type`을 정의할 수 있고, `signature`와 함께 정의하여 모든 것을 접근할 수 있다.
 
@@ -54,6 +65,11 @@ signature 없이 structure는 정의할 수 있다. structure에 정의한 모�
 
 ```
 structure Rat = struct end
+```
+
+#### anonymous structure
+```
+structure Calc = Calculator (struct (* implementation here *) end)
 ```
 
 #### 참고자료
