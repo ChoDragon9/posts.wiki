@@ -72,6 +72,24 @@ structure Rat = struct end
 structure Calc = Calculator (struct (* implementation here *) end)
 ```
 
+### 예제코드
+#### 예 1
+```
+signature S =
+sig
+  type t
+  val f : t -> t
+  val x : t
+end
+
+structure S1: S =
+struct
+  type t = int
+  val x = 0
+  fun f (x) = x + 1
+end
+```
+
 #### 참고자료
 - https://piazza.com/class_profile/get_resource/hpo8fqgcnhr585/hulvgokntfk6my
 - http://homepages.inf.ed.ac.uk/mfourman/teaching/mlCourse/notes/sml-modules.html
