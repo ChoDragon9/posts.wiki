@@ -90,15 +90,21 @@ struct
   fun f (x) = x + 1
 end
 ```
-##### 실행
-```
-- use "example-1.sml";
-- S1.f(5);
-```
 
 ##### 실행결과
 ```
-
+- use "example-1.sml";
+[opening example-1.sml]
+signature S =
+  sig
+    type t
+    val f : t -> t
+    val x : t
+  end
+structure S1 : S
+val it = () : unit
+- S1.f(5);
+val it = 6 : S1.t
 ```
 
 #### 참고자료
