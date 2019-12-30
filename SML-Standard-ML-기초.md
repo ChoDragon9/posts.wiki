@@ -38,7 +38,7 @@ Standard ML of New Jersey (64-bit) v110.96 [built: Fri Dec 13 14:59:34 2019]
 $ sml
 Standard ML of New Jersey (64-bit) v110.96 [built: Fri Dec 13 14:59:34 2019]
 - ^D
-$ sml
+$
 ```
 
 ### 개발 환경 사용 방법
