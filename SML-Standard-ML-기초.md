@@ -115,9 +115,14 @@ val negative_number = ~15 : int
 #### 숫자 연산
 숫자 연산 시 타입을 명확히 사용해야 한다. 만약에 다른 타입으로 연산하면 에러가 발생한다.
 
+##### 예제코드
 ```
 - val pi = 3.14159
 = val tau = 2 * pi;
+```
+
+##### 실행결과
+```
 stdIn:7.5-7.17 Error: operator and operand do not agree [overload conflict]
   operator domain: [* ty] * [* ty]
   operand:         [* ty] * real
@@ -127,19 +132,29 @@ stdIn:7.5-7.17 Error: operator and operand do not agree [overload conflict]
 
 정확한 타입을 사용하면 정상적으로 연산 결과를 확인할 수 있다.
 
+##### 예제코드
 ```
 - val pi = 3.14159
 = val tau = 2.0 * pi;
+```
+
+##### 실행결과
+```
 val pi = 3.14159 : real
 val tau = 6.28318 : real
 ```
 
 이외 이러한 연산자를 지원한다.
 
+##### 예제코드
 ```
 - val real_division = 14.0 / 4.0 (* 3.5 *)
 = val int_division = 14 div 4 (* 3 *)
 = val int_remainder = 14 mod 4; (* 2 *)
+```
+
+##### 실행결과
+```
 val real_division = 3.5 : real
 val int_division = 3 : int
 val int_remainder = 2 : int
@@ -172,6 +187,7 @@ val is_sad = not(has_something);
 - 문자를 연결할 때는 `^`를 사용한다.
 - 문자를 출력할 때는 바로 `print <Variable>` 형태로 사용할 수 없다. 항상 `val _ = print <Variable>` 형태로 사용한다.
 
+##### 예제코드
 ```
 val foo = "Hello World!\n"
 val one_letter = #"a"
@@ -179,6 +195,15 @@ val combined = "Hello " ^ "World!" ^ "\n"
 
 val _ = print foo
 val _ = print combined;
+```
+
+##### 실행결과
+```
+Hello World!
+Hello World!
+val foo = "Hello World!\n" : string
+val one_letter = #"a" : char
+val combined = "Hello World!\n" : string
 ```
 
 #### 함수
