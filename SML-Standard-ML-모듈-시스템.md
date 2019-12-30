@@ -49,6 +49,13 @@ fun plus ((x, y), (z, t)) = makeRat (x*t+z*y, y*t)
 end
 ```
 
+#### signature없이 structure 정의
+signature 없이 structure는 정의할 수 있다. structure에 정의한 모든 것은 외부에서 접근할 수 있다.
+
+```
+structure Rat = struct end
+```
+
 #### 참고자료
 - https://piazza.com/class_profile/get_resource/hpo8fqgcnhr585/hulvgokntfk6my
 - http://homepages.inf.ed.ac.uk/mfourman/teaching/mlCourse/notes/sml-modules.html
