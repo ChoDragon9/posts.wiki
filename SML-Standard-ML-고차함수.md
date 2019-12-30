@@ -1,15 +1,24 @@
 ### 고차 함수
-값 처럼 사용할 수 있는 함수를 고차 함수라고 한다. 익명함수, 람다식, 클로저가 있다.
+값 처럼 사용할 수 있는 함수를 고차 함수라고 한다. 익명함수를 정의하여 변수에 할당할 수 있다. 익명함수는 `fn`을 사용한다.
 
+##### 예제코드
 ```
 val is_large = (fn x => x > 37)
-val add_them = fn (a, b) => a + b
+val add = fn (a, b) => a + b
 
 val check = is_large(38)
-val added = add_them(2, 3)
+val added = add(2, 3)
 ```
 
-클로저를 정의할 수 있다.
+##### 실행예제
+```
+val is_large = fn : int -> bool
+val add = fn : int * int -> int
+val check = true : bool
+val added = 5 : int
+```
+
+고차 함수를 사용 가능하기 때문에 클로저를 정의할 수 있다.
 ```
 val cache_num = (fn (x) => (fn (y) => x * y))
 val numFn = cache_num(1)
