@@ -184,10 +184,31 @@ val _ = print combined;
 #### 함수
 함수는 `fun`으로 선언한다. `fun <함수명> <인자> = <반환값>` 형태로 이뤄진다.
 
+##### 예제코드
 ```
 fun is_large x = x > 10
 val some_answer = is_large(11) (* true *)
 val some_answer2 = is_large 11; (* true *)
+```
+
+##### 실행결과
+```
+val is_large = fn : int -> bool
+val some_answer = true : bool
+```
+
+인자를 괄호(`()`)로 묶어서 사용하는 것도 가능하다.
+
+##### 예제코드
+```
+- fun is_large (x) = x > 10
+= val some_answer = is_large(11);
+```
+
+##### 실행결과
+```
+val is_large = fn : int -> bool
+val some_answer = true : bool
 ```
 
 ### 참고자료
