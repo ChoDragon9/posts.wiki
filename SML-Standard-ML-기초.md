@@ -4,8 +4,6 @@
 Standard ML는 모듈식, 함수형 프로그래밍 언어이다. 컴파일 타임에 타입 체크와 타입 추론을 한다. 타입에 대한 설명은 아래에서 자세히 다룬다.
 
 #### 모듈식 프로그래밍
-> https://en.wikipedia.org/wiki/Modular_programming
-
 모듈식 프로그래밍은 프로그램 기능을 독립적이고 상호 교환 가능한 모듈로 분리하는 것을 강조하는 소프트웨어 설계 기법이다. 각 모듈에는 원하는 기능의 한 측면만 실행하는 데 필요한 모든 것이 포함된다.
 
 ### 개발 환경 설치
@@ -42,10 +40,6 @@ $
 ```
 
 ### 개발 환경 사용 방법
-> http://www.smlnj.org/doc/interact.html
-
-> http://www.smlnj.org/doc/FAQ/usage.html#loadFile
-
 #### 코드 작성 후 실행
 코드 작성 후 세미 콜론을 작성하면 실행된다. 아래는 `1 + 2;`를 입력한 결과이다.
 
@@ -237,5 +231,8 @@ val some_answer = true : bool
 ```
 
 ### 참고자료
+- https://en.wikipedia.org/wiki/Modular_programming
 - https://learnxinyminutes.com/docs/standard-ml/
 - https://en.wikipedia.org/wiki/Standard_ML
+- http://www.smlnj.org/doc/interact.html
+- http://www.smlnj.org/doc/FAQ/usage.html#loadFile
