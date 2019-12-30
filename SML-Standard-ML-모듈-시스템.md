@@ -74,6 +74,7 @@ structure Calc = Calculator (struct (* implementation here *) end)
 
 ### 예제코드
 #### 예 1
+##### example-1.sml
 ```
 signature S =
 sig
@@ -88,9 +89,13 @@ struct
   val x = 0
   fun f (x) = x + 1
 end
-
-S1.f(5)
 ```
+##### 실행
+```
+- use "example-1.sml";
+- S1.f(5);
+```
+
 ##### 실행결과
 ```
 
