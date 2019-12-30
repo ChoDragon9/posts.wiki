@@ -1,7 +1,7 @@
 ### 소개
 > Standard ML(SML; "Standard Meta Language")
 
-Standard ML는 모듈식, 함수형 프로그래밍 언어이다. 컴파일 타임에 타입 체크와 타입 추론을 한다.
+Standard ML는 모듈식, 함수형 프로그래밍 언어이다. 컴파일 타임에 타입 체크와 타입 추론을 한다. 타입에 대한 설명은 아래에서 자세히 다룬다.
 
 #### 모듈식 프로그래밍
 > https://en.wikipedia.org/wiki/Modular_programming
@@ -51,7 +51,6 @@ $
 
 ##### 예제코드
 ```bash
-Standard ML of New Jersey (64-bit) v110.96 [built: Fri Dec 13 14:59:34 2019]
 - 1 + 2;
 ```
 ##### 실행결과
@@ -86,8 +85,6 @@ val x = 1 + 2
 
 ##### sum.sml 실행
 ```
-$ sml
-Standard ML of New Jersey (64-bit) v110.96 [built: Fri Dec 13 14:59:34 2019]
 - use "./sum.sml";
 [opening ./sum.sml]
 val x = 3 : int
@@ -149,12 +146,12 @@ val int_remainder = 2 : int
 ```
 
 #### 타입 선언
-타입을 추가하고 싶다면 타입을 선언할 수 있다. 하지만 SML은 자동으로 타입을 유추하기 때문에 불필요한 작업이다.
+타입을 추가하고 싶다면 타입을 선언할 수 있다. 하지만 SML은 자동으로 타입을 추론하기 때문에 불필요한 작업이다.
 
 ```
-val diameter = 7926 : int
-val e = 2.718 : real
-val name = "Bobby" : string
+- val diameter = 7926 : int
+= val e = 2.718 : real
+= val name = "Bobby" : string;
 ```
 
 #### 불리언
