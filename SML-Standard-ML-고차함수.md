@@ -19,13 +19,23 @@ val added = 5 : int
 ```
 
 고차 함수를 사용 가능하기 때문에 클로저를 정의할 수 있다.
+
+##### 예제코드
 ```
-val cache_num = (fn (x) => (fn (y) => x * y))
+val cache_num = fn (x) => fn (y) => x * y
 val numFn = cache_num(1)
 val result = numFn(2)
 ```
 
+##### 실행결과
+```
+val cache_num = fn : int -> int -> int
+val numFn = fn : int -> int
+val result = 2 : int
+```
+
 ### List.map
+##### 예제코드
 ```
 fun toAlpha 0 = "A"
   | toAlpha 1 = "B"
@@ -33,15 +43,28 @@ fun toAlpha 0 = "A"
   | toAlpha n = "Z"
 val numbers = [0, 1, 2, 3, 4]
 val result = List.map(toAlpha)(numbers)
-(* ["A", "B", "C", "Z", "Z"] *)
+```
+
+##### 실행결과
+```
+val toAlpha = fn : int -> string
+val numbers = [0,1,2,3,4] : int list
+val result = ["A","B","C","Z","Z"] : string list
 ```
 
 ### List.filter
+##### 예제코드
 ```
 val isLarge = fn n => n > 2
 val numbers = [0, 1, 2, 3, 4]
 val result = List.filter(isLarge)(numbers)
-(* [3, 4] *)
+```
+
+##### 실행결과
+```
+val isLarge = fn : int -> bool
+val numbers = [0,1,2,3,4] : int list
+val result = [3,4] : int list
 ```
 
 ### 커스텀 `map` 함수 정의
@@ -52,6 +75,7 @@ val result = List.filter(isLarge)(numbers)
   - map 함수에 f, xs를 재귀적으로 호출한다.
    - map(f)(xs) 실행 결과의 리스트 앞에 f(x)의 값이 추가된다.
 
+##### 예제코드
 ```
 fun map f [] = []
   | map f (x  :: xs) = f(x) :: map(f)(xs)
@@ -61,5 +85,12 @@ fun toAlpha 0 = "A"
   | toAlpha n = "Z"
 val numbers = [0, 1, 2, 3, 4]
 val result = map(toAlpha)(numbers)
-(* ["A", "B", "C", "Z", "Z"] *)
+```
+
+##### 실행결과
+```
+val map = fn : ('a -> 'b) -> 'a list -> 'b list
+val toAlpha = fn : int -> string
+val numbers = [0,1,2,3,4] : int list
+val result = ["A","B","C","Z","Z"] : string list
 ```
