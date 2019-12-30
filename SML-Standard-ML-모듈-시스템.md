@@ -72,6 +72,12 @@ structure Rat = struct end
 structure Calc = Calculator (struct (* implementation here *) end)
 ```
 
+#### unique structure
+`:` 대신 `:>`사용하여 unique한 structure를 정의할 수 있다.
+```
+structure Rat :> RAT = struct ... end
+```
+
 ### 예제코드
 #### 예 1
 ##### example-1.sml
