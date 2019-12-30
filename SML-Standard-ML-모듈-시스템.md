@@ -10,6 +10,24 @@ SML 모듈 시스템은 세 가지 주요 구문 구조로 이뤄진다.
 
 `functor`는 `structure`에서 `structure`로의 **함수**입니다. 즉, `functor`는 일반적으로 주어진 `signature`의 `structure`인 하나 이상의 인수를 받아들이고 그 결과로 `structure`를 생성합니다. `functor`는 일반적인 데이터 구조와 알고리즘을 구현하는데 사용된다.
 
+### Signature
+`signature`는 TypeScript의 `interface`와 유사하다. `type`을 정의하지 않거나 1개 이상 정의 가능하다. signature 내부에 정의된 모든 것은 밖에서 접근할 수 없다.
+
+```
+signature RAT =
+sig
+  type rat
+  exception DivisionByZero
+  val makeRat : int * int -> rat
+  val plus : rat * rat -> rat
+  val minus : rat * rat -> rat
+  val times : rat * rat -> rat
+  val inverse : rat -> rat
+  val toString : rat -> string
+end
+```
+
+### Structure
 
 #### 참고자료
 - https://piazza.com/class_profile/get_resource/hpo8fqgcnhr585/hulvgokntfk6my
