@@ -12,9 +12,22 @@ val groups = [ [ "Alice", "Bob" ],
 ```
 
 #### 리스트 사이즈
+내장 함수인 `List.length` 를 통해 리스트의 길이를 구할 수 있다.
+
+##### 예제코드
 ```
 val numbers = [1, 2, 3]
 val count = List.length numbers (* 3 *)
+```
+
+##### 실행결과
+```
+[autoloading]
+[library $SMLNJ-BASIS/basis.cm is stable]
+[library $SMLNJ-BASIS/(basis.cm):basis-common.cm is stable]
+[autoloading done]
+val numbers = [1,2,3] : int list
+val count = 3 : int
 ```
 
 #### 리스트 값 추가
