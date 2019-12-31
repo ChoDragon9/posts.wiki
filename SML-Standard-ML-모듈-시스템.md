@@ -30,6 +30,8 @@ end
 ```
 
 #### anonymous signature
+`signature`를 정의하지 않고 `sig ... end`를 정의하여, `structure`에 사용할 수 있다. 이를 익명 시그니처(anonymous signature)라고 부른다.
+
 ```
 structure Rat :
   sig
