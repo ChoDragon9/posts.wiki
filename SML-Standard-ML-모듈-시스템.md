@@ -169,9 +169,10 @@ struct
     fun run (x, y) = x + y
 end
 
-functor toTwice(structure Oper: MySig): MySig =
+functor toTwice(val run : int * int -> int): MySig =
 struct
-    fun run (x, y) = Oper.run(x, y) * 2
+    val argRun = run
+    fun run (x, y) = argRun(x, y) * 2
 end
 
 structure Div = toTwice(Sum)
