@@ -15,6 +15,8 @@ SML의 모듈 시스템은 세 가지 주요 구문 구조로 이뤄진다.
 ### Signature
 `signature`는 [TypeScript의 interface](https://www.typescriptlang.org/docs/handbook/interfaces.html)과 유사하게 인터페이스를 정의한다. 약간의 다른 점은 `namespace`처럼 내부에서 `type`을 정의할 수 있고, 내부에 정의된 모든 것은 밖에서 접근할 수 없다.
 
+`signature <Name> = sig <Interface> end` 형태로 정의한다.
+
 ```
 signature RAT =
 sig
@@ -45,23 +47,25 @@ structure Rat :
 ### Structure
 `structure`는 Class와 유사하게 구현을 정의한다. 다른점은 내부적으로 `type`을 정의할 수 있고, `signature`와 함께 정의하여 모든 것을 접근할 수 있다.
 
+`structure <Name>: <Signature Name> = struct <Implementation> end` 형태로 정의한다.
+
 ```
-structure Rat : RAT = struct
+structure Rat : RAT =
+  struct
+    type rat = int * int
+    exception DivisionByZero
 
-type rat = int * int
-exception DivisionByZero
-
-fun gcd(0, m) = m
-  | gcd(n, m) = gcd(m mod n, n)
-fun makeRat (_, 0) = raise DivisionByZero
-  | makeRat (x, y) = 
-    if y < 0 then makeRat (~x, ~y)
-    else let val g = gcd(y,x) in
-      (x div g, y div g)
-    end
-fun plus ((x, y), (z, t)) = makeRat (x*t+z*y, y*t)
+    fun gcd(0, m) = m
+      | gcd(n, m) = gcd(m mod n, n)
+    fun makeRat (_, 0) = raise DivisionByZero
+      | makeRat (x, y) = 
+        if y < 0 then makeRat (~x, ~y)
+        else let val g = gcd(y,x) in
+          (x div g, y div g)
+        end
+    fun plus ((x, y), (z, t)) = makeRat (x*t+z*y, y*t)
 (* remaining functions ... *)
-end
+  end
 ```
 
 #### signature없이 structure 정의
