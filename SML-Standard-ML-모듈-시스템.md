@@ -164,18 +164,18 @@ sig
     val run : int * int -> int
 end
   
-structure Sum: MySig =  
+structure Add: MySig =  
 struct
     fun run (x, y) = x + y
 end
 
-functor toTwice(val run : int * int -> int): MySig =
+functor toTwice(Something: MySig): MySig =
 struct
-    val argRun = run
+    val argRun = Something.run
     fun run (x, y) = argRun(x, y) * 2
 end
 
-structure Div = toTwice(Sum)
+structure Mul = toTwice(Add)
 ```
 
 #### 참고자료
