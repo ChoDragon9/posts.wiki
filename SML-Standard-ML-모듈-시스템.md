@@ -123,7 +123,7 @@ structure IntPQ = PQUEUE(type Item = int
 ```
 
 ### 예제코드
-#### 예 1
+#### 예제 1
 ##### example-1.sml
 ```
 signature S =
@@ -155,6 +155,48 @@ structure S1 : S
 val it = () : unit
 - S1.f(5);
 val it = 6 : S1.t
+```
+
+#### 예제 1
+```
+signature OrdSig =  
+sig  
+    type Item  
+    val > : Item * Item -> bool  
+end;
+
+infix 4 ==  
+structure IntItem =  
+struct  
+    type Item = int  
+    val op == = (op = : int * int -> bool)  
+    val op >  = (op > : int * int -> bool)  
+end;
+
+functor PQUEUE(type Item  
+               val > : Item * Item -> bool  
+              ):QueueSig =  
+struct  
+    type Item = Item  
+    exception Deq  
+    fun insert e [] = [e]:Item list  
+      | insert e (h :: t) =  
+        if e > h then e :: h :: t  
+                 else h :: insert e t  
+ 
+    abstype Queue = Q of Item list  
+    with  
+        val empty          = Q []  
+        fun isEmpty (Q []) = true  
+          | isEmpty _      = false  
+ 
+        fun enq(Q q, e)    = Q(insert e q)  
+        fun deq(Q(h :: t)) = (Q t, h)  
+          | deq _          = raise Deq  
+    end  
+end;
+
+structure IntPQ = PQUEUE(IntItem)
 ```
 
 #### 참고자료
