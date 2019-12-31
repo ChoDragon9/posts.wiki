@@ -177,6 +177,13 @@ end
 
 structure Mul = toTwice(Add)
 ```
+##### 실행결과
+```
+- Add.run(2, 3);
+val it = 5 : int
+- Mul.run(2, 3);
+val it = 10 : int
+```
 
 #### 참고자료
 - https://piazza.com/class_profile/get_resource/hpo8fqgcnhr585/hulvgokntfk6my
