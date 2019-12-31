@@ -1,14 +1,14 @@
 ### 모듈 시스템
-SML은 고급 모듈 시스템이 있어 프로그램을 계층적으로 조직된 구조로 분해할 수 있다. 논리적으로 관련된 유형 그리고 값 선언 요소들이 있다. SML 모듈은 네임스페이스 뿐 아니라 추상 자료형을 정의할 수 있는 추상화를 제공한다.
+SML은 모듈 시스템으로 계층적이고 조직화된 구조를 구축할 수 있다. 논리적으로 관련딘 유형 그리고 값 선언 요소들을 정의할 수 있다. SML의 모듈 시스템은 네임스페이스, 추상 자료형, 구현을 정의할 수 있는 모듈을 제공한다.
 
-SML 모듈 시스템은 세 가지 주요 구문 구조로 이뤄진다.
+SML의 모듈 시스템은 세 가지 주요 구문 구조로 이뤄진다.
 `structure`, `signature` 그리고 `functor`이다.
 
-`structure`는 타입, 예외, 값, 서브 `structure`로 구성된 **모듈**이다.
+`structure`는 타입, 예외, 값, 서브 `structure`로 구성된 **구현**을 정의하는 모듈이다.
 
-`signature`는 `structure`의 타입으로 생각되는 **인터페이스**이다. `structure`에서 제공하는 기능을 모두 정의한다.
+`signature`는 `structure`의 추상 자료형을 정의한다. `structure`에서 제공하는 기능을 모두 `signature`에 정의한다.
 
-`functor`는 `structure`에서 `structure`로의 **함수**입니다. 즉, `functor`는 일반적으로 주어진 `signature`의 `structure`인 하나 이상의 인수를 받아들이고 그 결과로 `structure`를 생성합니다. `functor`는 일반적인 데이터 구조와 알고리즘을 구현하는데 사용된다.
+`functor`는 **구현**을 정의하는 **함수**이다. 즉, `functor`는 `signature`의 `structure`인 하나 이상의 인수를 받아들이고 그 결과로 `structure`를 생성한다. `functor`는 일반적인 데이터 구조와 알고리즘을 구현하는데 사용된다.
 
 ### Signature
 `signature`는 [TypeScript의 interface](https://www.typescriptlang.org/docs/handbook/interfaces.html)과 유사하게 인터페이스를 정의한다. 약간의 다른 점은 `namespace`처럼 내부에서 `type`을 정의할 수 있고, 내부에 정의된 모든 것은 밖에서 접근할 수 없다.
