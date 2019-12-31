@@ -69,13 +69,15 @@ structure Rat : RAT =
 ```
 
 #### signature없이 structure 정의
-signature 없이 structure는 정의할 수 있다. structure에 정의한 모든 것은 외부에서 접근할 수 있다.
+`signature` 없이 `structure`는 정의할 수 있다. `structure`에 정의한 모든 것은 외부에서 접근할 수 있다.
 
 ```
-structure Rat = struct end
+structure Rat = struct (* implementation *) end
 ```
 
 #### anonymous structure
+`structure`은 `struct <구현> end` 형태로 익명으로 정의할 수 있다.
+
 ```
 structure Calc = Calculator (struct (* implementation here *) end)
 ```
