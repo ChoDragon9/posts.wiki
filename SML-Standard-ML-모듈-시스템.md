@@ -6,9 +6,9 @@ SML의 모듈 시스템은 세 가지 주요 구문 구조로 이뤄진다.
 
 `structure`는 타입, 예외, 값, 서브 `structure`로 구성된 **구현**을 정의하는 모듈이다.
 
-`signature`는 `structure`의 추상 자료형을 정의한다. `structure`에서 제공하는 기능을 모두 `signature`에 정의한다.
+`signature`는 `structure`의 **타입**을 정의한다. `structure`에서 제공하는 기능을 모두 `signature`에 정의한다.
 
-`functor`는 **구현**을 정의하는 **함수**이다. 즉, `functor`는 `signature`의 `structure`인 하나 이상의 인수를 받아들이고 그 결과로 `structure`를 생성한다. `functor`는 일반적인 데이터 구조와 알고리즘을 구현하는데 사용된다.
+`functor`는 **구현**을 정의하는 **함수**이다. `functor`는 `signature`의 `structure`인 하나 이상의 인수를 받아들이고 그 결과로 `structure`를 생성한다. `functor`는 일반적인 데이터 구조와 알고리즘을 구현하는데 사용된다.
 
 아래에서 예제를 통해 자세히 알아보자.
 
