@@ -169,12 +169,14 @@ struct
     fun run (x, y) = x + y
 end
 
-functor toDiv(): MySig =
+functor toTwice(
+  val run : int * int -> int
+): MySig =
 struct
-    fun run (x, y) = x * y
+    fun run (x, y) = run(x, y) * 2
 end
 
-structure Div = toDiv()
+structure Div = toTwice(Sum)
 ```
 
 #### 참고자료
