@@ -88,6 +88,40 @@ structure Calc = Calculator (struct (* implementation here *) end)
 structure Rat :> RAT = struct ... end
 ```
 
+### Functor
+`functor`는 `structure`을 인자로 받아 새로운 `structure`를 반환한다. `functor`는 반환 타입은 `signature`로 정의되고 `struct ... end` 형태로 `structure`를 정의한다.
+
+```
+functor PQUEUE(type Item  
+               val > : Item * Item -> bool  
+              ):QueueSig =  
+struct  
+    type Item = Item  
+    exception Deq  
+    fun insert e [] = [e]:Item list  
+      | insert e (h :: t) =  
+        if e > h then e :: h :: t  
+                 else h :: insert e t  
+ 
+    abstype Queue = Q of Item list  
+    with  
+        val empty          = Q []  
+        fun isEmpty (Q []) = true  
+          | isEmpty _      = false  
+ 
+        fun enq(Q q, e)    = Q(insert e q)  
+        fun deq(Q(h :: t)) = (Q t, h)  
+          | deq _          = raise Deq  
+    end  
+end;
+```
+
+##### 사용예제
+```
+structure IntPQ = PQUEUE(type Item = int  
+                         val op >  = op > : int * int -> bool)
+```
+
 ### 예제코드
 #### 예 1
 ##### example-1.sml
