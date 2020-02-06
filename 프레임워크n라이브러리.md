@@ -43,6 +43,7 @@ dispatch('auth/action', {...}, { root: true })
     ]
   ],
 ```
+- `error.vue`, `default.vue` CSS 순서 확인
 
 #### RxJS
 - [RxJS Immutable Object](RxJS-Immutable-Object)
