@@ -79,6 +79,7 @@ dispatch('auth/action', {...}, { root: true })
   - https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-7.html#definite-assignment-assertions
 
 #### Vue
+- [Vue Connect Tech 2019](Vue-Connect-Tech-2019)
 - [Vue Functional Component](https://kr.vuejs.org/v2/guide/render-function.html#%ED%95%A8%EC%88%98%ED%98%95-%EC%BB%B4%ED%8F%AC%EB%84%8C%ED%8A%B8)
 - [Design Principles of Vue 3.0](Design-Principles-of-Vue-3.0)
 - [자식 컴포넌트 DOM 사이즈 변경 감지](자식-컴포넌트-DOM-사이즈-변경-감지)
