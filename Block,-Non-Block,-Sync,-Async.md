@@ -39,7 +39,7 @@ const looper = (n, f)=>{
 };
 ```
 1. 타임 슬라이스 메뉴얼
-```
+```js
 const looper = (n, f, slice = 3) => {
     let limit = 0,
         i = 0;
