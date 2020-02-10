@@ -19,10 +19,12 @@
 - Generic
 - interface, extends
 - key 선언
-  - [key: <Type>]: <Type>
-  - [key in <Enum>]: <Type>
+  - `[key: <Type>]: <Type>`
+  - `[key in <Enum>]: <Type>`
 - declare
 - namespace
 
 ### 커스텀
 - PickValue
+```ts
+type PickValue<T, K extends keyof T> = T[K]
