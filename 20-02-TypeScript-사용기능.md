@@ -7,3 +7,8 @@
 - Tuple
 - Optional Chaining
 - as
+- Pick
+- type
+- |
+- void, string[], number, string, boolean
+  - void: 명령-쿼리 분리 원칙에서 명령을 식별하기 좋음
