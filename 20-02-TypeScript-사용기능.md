@@ -6,3 +6,4 @@
 - enum
 - Tuple
 - Optional Chaining
+- as
