@@ -3,3 +3,78 @@
 
 프로젝트를 셋업하는 당시는 공식적인 가이드를 제공하지 않았는 데, 프로젝트 셋업 후 공식 버전이 릴리즈 되었다. 프로젝트 중간에 2.11.0으로 마이그레이션 한 내용에 대한 정리이다.
 
+### 목차
+- [파일별 업그레이드 내역](#파일별-업그레이드-내역)
+- [마이그레이션 시 발생한 이슈](#마이그레이션-시-발생한-이슈)
+
+### 파일별 업그레이드 내역
+#### nuxt.config.ts
+```diff
+- import NuxtConfiguration from '@nuxt/config'
++ import { Configuration } from '@nuxt/types'
+
+- const config: NuxtConfiguration = {
++ const config: Configuration = {
+
+-   devModules: [
+-     // Doc: https://github.com/nuxt-community/eslint-module
+-     '@nuxtjs/eslint-module'
+-   ],
+
++   buildModules: [
++     [
++       '@nuxt/typescript-build',
++       {
++         typeCheck: true,
++         ignoreNotFoundWarnings: true
++       }
++     ]
++   ],
+```
+
+#### package.json
+```diff
+-    "dev": "nuxt",
+-    "build": "nuxt build",
+-    "generate": "nuxt generate",
+-    "start": "nuxt start",
++    "dev": "nuxt-ts --spa",
++    "build": "nuxt-ts build --spa",
++    "generate": "nuxt-ts generate",
++    "start": "nuxt-ts start",
+"dependencies": {
++    "@nuxt/typescript-runtime": "^0.3.3",
+-    "nuxt": "^2.0.0",
++    "nuxt": "^2.11.0",
+"devDependencies": {
+-    "@nuxt/typescript": "^2.8.1",
++    "@nuxt/typescript-build": "^0.5.2",
+```
+
+#### tsconfig.json
+```diff
+-  "@nuxt/vue-app",
+-  "@nuxt/config"
++  "@nuxt/types"
+```
+
+#### middleware
+```diff
+- import { Middleware } from '@nuxt/vue-app'
++ import { Middleware } from '@nuxt/types'
+```
+
+### 마이그레이션 시 발생한 이슈
+#### Server 종료 되는 현상 해결
+`2.8.0` => `2.9.2` 버전 업그레이드 후 SPA 모드는 커멘드 옵션으로 변경되었다. 개발 단계 서버 실행 시, `nuxt --spa`로 실행해야 한다.
+
+#### scrollBehavior
+nuxt 2.9.x 부터 app/router.scrollBehavior.js로 처리
+
+#### Decorator에러 발생
+nuxt.config.ts를 정상적으로 사용하기 위해서는 `@nuxt/typescript-runtime` 모듈을 설치해야 한다.
+nuxt.config.ts에는 TypeScript를 사용하도록 설정하는 파일이 있다. 그렇기 때문에 Runtime 설정도 필요하다.
+
+설치 후에는 `scripts`에 `nuxt`로 사용했던 명령어를 `nuxt-ts`로 변경이 필요하다.
+
+### 끄읕
