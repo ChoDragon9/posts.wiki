@@ -105,3 +105,9 @@ v1.5 부터 지원 시작
 
 #### New unknown top type
 > https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-0.html#new-unknown-top-type
+
+#### Nullish Coalescing
+> https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html#nullish-coalescing
+
+#### Assertion Functions
+> https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html#assertion-functions
