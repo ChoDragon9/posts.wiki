@@ -61,7 +61,7 @@
 type PickValue<T, K extends keyof T> = T[K]
 ```
 
-### 논외. 타입스크립트 히스토리
+### 논외
 #### ES6 Modules
 > https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-5.html#es6-modules
 
@@ -75,3 +75,6 @@ v1.5 부터 지원 시작
 
 #### Experimental support for async functions
 > https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-6.html#experimental-support-for-async-functions
+
+#### ES7 exponentiation operator
+> https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-7.html#es7-exponentiation-operator
