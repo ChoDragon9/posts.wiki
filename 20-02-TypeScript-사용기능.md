@@ -84,12 +84,6 @@
 
 - `?`
 
-### 커스텀
-- PickValue
-```ts
-type PickValue<T, K extends keyof T> = T[K]
-```
-
 ### 논외
 #### ES6 Modules
 > https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-5.html#es6-modules
