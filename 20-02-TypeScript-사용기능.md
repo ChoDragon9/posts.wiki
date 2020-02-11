@@ -175,37 +175,18 @@ declare namespace GetNoticeList {
 - `?`
 
 ### 논외
-#### ES6 Modules
-> https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-5.html#es6-modules
+TypeScript 버전에 따른 추가된 문법 정리.
 
-v1.5 부터 지원 시작
+- [v3.7 Nullish Coalescing](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html#nullish-coalescing)
+- [v3.7 Assertion Functions](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html#assertion-functions)
+- [v3.0 New unknown top type](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-0.html#new-unknown-top-type)
+- [v2.8 Conditional Types](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-8.html#conditional-types)
+- [v2.3 Async Iteration](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-3.html#async-iteration)
+- [v2.1 Object Spread and Rest](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-1.html#object-spread-and-rest)
+- [v1.7 ES7 exponentiation operator](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-7.html#es7-exponentiation-operator)
+- [v1.6 ES6 Generators](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-6.html#es6-generators)
+- [v1.6 Experimental support for async functions](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-6.html#experimental-support-for-async-functions)
+- [v1.5 ES6 Modules](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-5.html#es6-modules)
+- [v1.5 let end const support](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-5.html#let-and-const-support)
 
-#### let end const support
-> https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-5.html#let-and-const-support
-
-#### ES6 Generators
-> https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-6.html#es6-generators
-
-#### Experimental support for async functions
-> https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-6.html#experimental-support-for-async-functions
-
-#### ES7 exponentiation operator
-> https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-7.html#es7-exponentiation-operator
-
-#### Object Spread and Rest
-> https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-1.html#object-spread-and-rest
-
-#### Async Iteration
-> https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-3.html#async-iteration
-
-#### Conditional Types
-> https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-8.html#conditional-types
-
-#### New unknown top type
-> https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-0.html#new-unknown-top-type
-
-#### Nullish Coalescing
-> https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html#nullish-coalescing
-
-#### Assertion Functions
-> https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html#assertion-functions
+### 끄읕
