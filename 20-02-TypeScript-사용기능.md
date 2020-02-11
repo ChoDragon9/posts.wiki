@@ -32,9 +32,10 @@
 
 > https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-0.html#tagged-union-types
 
+#### keyof
+> https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-1.html#keyof-and-lookup-types
 
 - &
-- keyof
 - key 선언
   - `[key: <Type>]: <Type>`
   - `[key in <Enum>]: <Type>`
