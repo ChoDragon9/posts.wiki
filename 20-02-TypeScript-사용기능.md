@@ -5,17 +5,33 @@
 > http://www.typescriptlang.org/docs/handbook/basic-types.html
 
 ```ts
-boolean
-number
-string
-array
-tuple
-enum
-any
-void
-null and undefined
-object
-type assertions
+const canDelete: boolean = false
+const num: number = 0
+const str: string = 'string'
+const strArr: string[] = ['string', 'string']
+const tuple: [string, number] = ['string', 0]
+const nullType: null = null
+const undefinedType: undefined = undefined
+const obj: object = {key: 'value'}
+```
+```ts
+enum Phase {
+  Sandbox = 'sandbox',
+  Beta = 'beta',
+  Production = 'production'
+}
+```
+```ts
+let anyType: any = 0 // anything
+anyType = 'string' // Ok
+anyType = ['string'] // Ok
+```
+
+> [Type assertions](http://www.typescriptlang.org/docs/handbook/basic-types.html#type-assertions)는 특정 DOM을 사용할 때 유용하다.
+
+```ts
+const str: any = 'this is a string'
+const length = (str as string).length
 ```
 
 ### 사용자 타입 정의
