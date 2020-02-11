@@ -170,10 +170,49 @@ option = {
 #### keyof
 > https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-1.html#keyof-and-lookup-types
 
+```ts
+type DateOptionKey = keyof DateOption
 
-- key 선언
-  - `[key: <Type>]: <Type>`
-  - `[key in <Enum>]: <Type>`
+const keys: DateOptionKey[] = [
+  'year', 'month', 'day'
+]
+const keys2: DateOptionKey[] = [
+  'seconds' // Wrong
+]
+```
+
+#### key 선언
+```ts
+interface ReadonlyDictionary {
+  readonly [key: string]: any
+}
+
+const API_CONFIG: ReadonlyDictionary = {
+  PROTOCOL: 'https',
+  HOST: 'my.api.com',
+  PORT: '443',
+}
+
+API_CONFIG.PROTOCOL = 'http' // Wrong!
+```
+```ts
+enum Phase {
+  Sandbox = 'sandbox',
+  Beta = 'beta',
+  Production = 'production'
+}
+
+type PhaseHost = {
+  readonly [key in Phase]: string
+}
+
+const PHASE_CONFIG: PhaseHost = {
+  [Phase.Sandbox]: 'my-sandbox.api.com',
+  [Phase.Beta]: 'my-beta.api.com',
+  [Phase.Production]: 'my.api.com',
+  'cbt': 'my-cbt.api.com' // Wrong
+}
+```
 
 ### TC39 Proposal
 #### Decorator
