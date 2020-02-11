@@ -47,10 +47,13 @@
 
 > https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-0.html#tagged-union-types
 
+#### Intersection Types
+> http://www.typescriptlang.org/docs/handbook/advanced-types.html#intersection-types
+
 #### keyof
 > https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-1.html#keyof-and-lookup-types
 
-- &
+
 - key 선언
   - `[key: <Type>]: <Type>`
   - `[key in <Enum>]: <Type>`
