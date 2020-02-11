@@ -38,8 +38,18 @@ const len: number = (str as string).length
 #### function
 > http://www.typescriptlang.org/docs/handbook/functions.html#function-types
 
+```ts
+const add: (x: number, y: number) => number = (x, y) => x + y
+```
+
 #### type
 > https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-4.html#type-aliases
+
+```ts
+type Callback = () => void
+type SingleNoticeKey = NoticeKey<number>
+type MultiNoticeKey = NoticeKey<number[]>
+```
 
 #### namespace
 > https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-5.html#namespace-keyword
