@@ -29,9 +29,17 @@
 #### readonly
 > https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-0.html#read-only-properties-and-index-signatures
 
-- Generic
-- interface, extends
-- declare
+#### Our First Interface
+> http://www.typescriptlang.org/docs/handbook/interfaces.html#our-first-interface
+
+#### Extending Interfaces
+> http://www.typescriptlang.org/docs/handbook/interfaces.html#extending-interfaces
+
+#### Generic
+> http://www.typescriptlang.org/docs/handbook/generics.html#introduction
+
+#### declare
+> http://www.typescriptlang.org/docs/handbook/declaration-files/by-example.html#reusable-types-interfaces
 
 ### 타입 조합하기
 #### Union Types
