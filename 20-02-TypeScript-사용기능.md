@@ -95,3 +95,6 @@ v1.5 부터 지원 시작
 
 #### Object Spread and Rest
 > https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-1.html#object-spread-and-rest
+
+#### Async Iteration
+> https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-3.html#async-iteration
