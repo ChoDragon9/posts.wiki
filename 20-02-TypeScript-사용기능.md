@@ -72,3 +72,6 @@ v1.5 부터 지원 시작
 
 #### ES6 Generators
 > https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-6.html#es6-generators
+
+#### Experimental support for async functions
+> https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-6.html#experimental-support-for-async-functions
