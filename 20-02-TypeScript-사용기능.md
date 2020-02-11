@@ -4,7 +4,7 @@
 ### 기본 타입
 > http://www.typescriptlang.org/docs/handbook/basic-types.html
 
-```
+```ts
 boolean
 number
 string
@@ -18,19 +18,10 @@ object
 type assertions
 ```
 
-#### object
-> https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-2.html#object-type
-
-#### Enum
-> http://www.typescriptlang.org/docs/handbook/basic-types.html#enum
-
-- void, string[], number, string, boolean, any
-  - void: 명령-쿼리 분리 원칙에서 명령을 식별하기 좋음
-- () => void
-- Tuple
-- as
-
 ### 사용자 타입 정의
+#### function
+> http://www.typescriptlang.org/docs/handbook/functions.html#function-types
+
 #### type
 > https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-4.html#type-aliases
 
