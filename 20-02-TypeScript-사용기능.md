@@ -33,9 +33,11 @@
   - `[key: <Type>]: <Type>`
   - `[key in <Enum>]: <Type>`
 
-### TC39
-- Decorator
-- Optional Chaining
+### TC39 Proposal
+#### Decorator
+> https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-5.html#decorators
+
+#### Optional Chaining
 
 ### 유틸 타입
 - Pick
