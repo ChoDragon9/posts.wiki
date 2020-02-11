@@ -29,6 +29,8 @@
 #### Union Types
 > https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-4.html#union-types
 
+> https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-0.html#tagged-union-types
+
 
 - &
 - keyof
@@ -52,7 +54,7 @@
 - https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-7.html#definite-assignment-assertions
 - http://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-0.html#non-null-assertion-operator
 
-#### Optional
+#### Optional parameters and properties
 > https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-0.html#optional-parameters-and-properties
 
 - `?`
