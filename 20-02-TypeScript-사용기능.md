@@ -49,6 +49,7 @@
 > https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-5.html#decorators
 
 #### Optional Chaining
+> https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html#optional-chaining
 
 ### Mapped Types
 > https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-1.html#mapped-types
