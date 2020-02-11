@@ -31,7 +31,7 @@ anyType = ['string'] // Ok
 
 ```ts
 const str: any = 'this is a string'
-const length = (str as string).length
+const len: number = (str as string).length
 ```
 
 ### 사용자 타입 정의
