@@ -245,7 +245,7 @@ const selectedDay: DateOptionPartial = {
 
 > http://www.typescriptlang.org/docs/handbook/utility-types.html#picktk
 
-```
+```ts
 interface DateOption {
   year: number
   month: number
@@ -278,7 +278,8 @@ init()
 const y = x.num + x.num // Wrong
 function init() {
   x = {num: 1}
-}```
+}
+```
 
 #### Optional parameters and properties
 > https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-0.html#optional-parameters-and-properties
