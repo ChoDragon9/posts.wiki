@@ -98,3 +98,6 @@ v1.5 부터 지원 시작
 
 #### Async Iteration
 > https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-3.html#async-iteration
+
+#### Conditional Types
+> https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-8.html#conditional-types
