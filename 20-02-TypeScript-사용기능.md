@@ -54,3 +54,9 @@
 ```ts
 type PickValue<T, K extends keyof T> = T[K]
 ```
+
+### 논외. 타입스크립트 히스토리
+#### ES6 Modules
+> https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-5.html#es6-modules
+
+v1.5 부터 지원 시작
