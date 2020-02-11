@@ -18,8 +18,9 @@
 
 #### class
 > https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-6.html#class-expressions
-  - readonly
 
+#### readonly
+> https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-0.html#read-only-properties-and-index-signatures
 
 - Generic
 - interface, extends
