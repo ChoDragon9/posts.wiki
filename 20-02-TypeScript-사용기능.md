@@ -13,13 +13,14 @@
 #### type
 > https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-4.html#type-aliases
 
+#### namespace
+> https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-5.html#namespace-keyword
 
 - class
   - readonly
 - Generic
 - interface, extends
 - declare
-- namespace
 
 ### 타입 조합하기
 #### Union Types
@@ -60,3 +61,6 @@ type PickValue<T, K extends keyof T> = T[K]
 > https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-5.html#es6-modules
 
 v1.5 부터 지원 시작
+
+#### let end const support
+> https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-5.html#let-and-const-support
