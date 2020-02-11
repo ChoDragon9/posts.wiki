@@ -42,22 +42,17 @@ const len: number = (str as string).length
 const add: (x: number, y: number) => number = (x, y) => x + y
 ```
 
-#### type
-> https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-4.html#type-aliases
-
-```ts
-type Callback = () => void
-type SingleNoticeKey = NoticeKey<number>
-type MultiNoticeKey = NoticeKey<number[]>
-```
-
-#### namespace
-> https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-5.html#namespace-keyword
+#### Interface
+> http://www.typescriptlang.org/docs/handbook/interfaces.html
 
 ```ts
 interface DateOption {
-  year: number
+  readonly year: number
   month: number
+}
+
+interface CalendarOption extends DateOption {
+  day: number
 }
 ```
 
@@ -91,20 +86,50 @@ class ToggleHelper {
 ToggleHelper.create() // Ok
 ```
 
-#### readonly
-> https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-0.html#read-only-properties-and-index-signatures
+#### namespace
+> https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-5.html#namespace-keyword
 
-#### Our First Interface
-> http://www.typescriptlang.org/docs/handbook/interfaces.html#our-first-interface
-
-#### Extending Interfaces
-> http://www.typescriptlang.org/docs/handbook/interfaces.html#extending-interfaces
+```ts
+namespace MyBackendApi {
+  interface Request {}
+  interface Response {}
+}
+```
 
 #### Generic
 > http://www.typescriptlang.org/docs/handbook/generics.html#introduction
 
+```ts
+type NoticeKey<T> = {
+  notice_key: T
+}
+
+type SingleNoticeKey = NoticeKey<number>
+type MultiNoticeKey = NoticeKey<number[]>
+```
+
+#### type
+> https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-4.html#type-aliases
+
+```ts
+type Callback = () => void
+type SingleNoticeKey = NoticeKey<number>
+type MultiNoticeKey = NoticeKey<number[]>
+```
+
 #### declare
 > http://www.typescriptlang.org/docs/handbook/declaration-files/by-example.html#reusable-types-interfaces
+
+```ts
+declare namespace GetNotice {
+  interface Request {}
+  interface Response {}
+}
+declare namespace GetNoticeList {
+  interface Request {}
+  interface Response {}
+}
+```
 
 ### 타입 조합하기
 #### Union Types
