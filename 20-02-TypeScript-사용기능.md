@@ -88,3 +88,6 @@ v1.5 부터 지원 시작
 
 #### ES7 exponentiation operator
 > https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-7.html#es7-exponentiation-operator
+
+#### Object Spread and Rest
+> https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-1.html#object-spread-and-rest
