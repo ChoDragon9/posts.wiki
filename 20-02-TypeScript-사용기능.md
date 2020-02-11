@@ -46,7 +46,11 @@
 
 #### Optional Chaining
 
-### 유틸 타입
+### Mapped Types
+> https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-1.html#mapped-types
+
+> https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-1.html#partial-readonly-record-and-pick
+
 - Pick
 - Partial
 
