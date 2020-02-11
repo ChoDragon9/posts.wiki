@@ -101,3 +101,6 @@ v1.5 부터 지원 시작
 
 #### Conditional Types
 > https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-8.html#conditional-types
+
+#### New unknown top type
+> https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-0.html#new-unknown-top-type
