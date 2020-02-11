@@ -7,6 +7,7 @@
 - () => void
 - enum
 - Tuple
+- as
 
 ### 사용자 타입 정의
 - class
@@ -17,6 +18,13 @@
 - declare
 - namespace
 
+### 타입 조합하기
+- |, &
+- keyof
+- key 선언
+  - `[key: <Type>]: <Type>`
+  - `[key in <Enum>]: <Type>`
+
 ### TC39
 - Decorator
 - Optional Chaining
@@ -25,16 +33,14 @@
 - Pick
 - Partial
 
-- post-fixed: `!:`
-  - https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-7.html#definite-assignment-assertions
-- ?:
-- as
-- |, &
-- keyof
-- key 선언
-  - `[key: <Type>]: <Type>`
-  - `[key in <Enum>]: <Type>`
+### Postfix
+#### Definite Assignment Assertions
+- `!`
+- https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-7.html#definite-assignment-assertions
+- http://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-0.html#non-null-assertion-operator
 
+#### Optional
+- `?`
 
 ### 커스텀
 - PickValue
