@@ -69,3 +69,6 @@ v1.5 부터 지원 시작
 
 #### let end const support
 > https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-5.html#let-and-const-support
+
+#### ES6 Generators
+> https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-6.html#es6-generators
