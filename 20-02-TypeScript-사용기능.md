@@ -16,8 +16,11 @@
 #### namespace
 > https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-5.html#namespace-keyword
 
-- class
+#### class
+> https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-6.html#class-expressions
   - readonly
+
+
 - Generic
 - interface, extends
 - declare
