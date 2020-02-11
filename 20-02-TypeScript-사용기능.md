@@ -54,8 +54,42 @@ type MultiNoticeKey = NoticeKey<number[]>
 #### namespace
 > https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-5.html#namespace-keyword
 
+```ts
+interface DateOption {
+  year: number
+  month: number
+}
+```
+
 #### class
 > https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-6.html#class-expressions
+
+```ts
+class ToggleHelper {
+  private state: boolean
+  private constructor(state: boolean) {
+    this.state = state
+  }
+  static create(state = false): ToggleHelper {
+    return new ToggleHelper(state)
+  }
+  on(): void {
+    this.state = true
+  }
+  off(): void {
+    this.state = false
+  }
+  toggle(): void {
+    this.state = !this.state
+  }
+  get isOn(): boolean {
+    return this.state
+  }
+}
+
+// new ToggleHelper() Error!
+ToggleHelper.create() // Ok
+```
 
 #### readonly
 > https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-0.html#read-only-properties-and-index-signatures
