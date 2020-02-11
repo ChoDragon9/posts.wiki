@@ -132,13 +132,40 @@ declare namespace GetNoticeList {
 ```
 
 ### 타입 조합하기
-#### Union Types
-> https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-4.html#union-types
-
-> https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-0.html#tagged-union-types
-
 #### Intersection Types
 > http://www.typescriptlang.org/docs/handbook/advanced-types.html#intersection-types
+
+```ts
+interface YearField {
+  year: number
+}
+interface MonthField {
+  month: number
+}
+interface DayField {
+  day: number
+}
+
+type DateOption = YearField & MonthField & DayField
+
+const option: DateOption = {
+  year: 2020,
+  month: 2,
+  day: 10,
+}
+```
+
+#### Union Types
+> http://www.typescriptlang.org/docs/handbook/advanced-types.html#union-types
+
+```ts
+let option: DateOption | null = null
+option = {
+  year: 2020,
+  month: 2,
+  day: 10,
+}
+```
 
 #### keyof
 > https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-1.html#keyof-and-lookup-types
