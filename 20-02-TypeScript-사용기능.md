@@ -10,16 +10,23 @@
 - as
 
 ### 사용자 타입 정의
+#### type
+> https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-4.html#type-aliases
+
+
 - class
   - readonly
-- type
 - Generic
 - interface, extends
 - declare
 - namespace
 
 ### 타입 조합하기
-- |, &
+#### Union Types
+> https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-4.html#union-types
+
+
+- &
 - keyof
 - key 선언
   - `[key: <Type>]: <Type>`
