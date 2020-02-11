@@ -53,6 +53,8 @@
 - http://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-0.html#non-null-assertion-operator
 
 #### Optional
+> https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-0.html#optional-parameters-and-properties
+
 - `?`
 
 ### 커스텀
