@@ -4,6 +4,20 @@
 ### 기본 타입
 > http://www.typescriptlang.org/docs/handbook/basic-types.html
 
+```
+boolean
+number
+string
+array
+tuple
+enum
+any
+void
+null and undefined
+object
+type assertions
+```
+
 #### object
 > https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-2.html#object-type
 
