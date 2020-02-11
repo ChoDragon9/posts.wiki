@@ -261,14 +261,39 @@ const calendarTitle: Pick<DateOption, 'year' | 'month'> = {
 
 ### Postfix
 #### Definite Assignment Assertions
-- `!`
 - https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-7.html#definite-assignment-assertions
-- http://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-0.html#non-null-assertion-operator
+
+```ts
+// Wrong
+let x: {num: number}
+init()
+const y = x.num + x.num
+function init() {
+  x = {num: 1}
+}
+
+// Ok
+let x!: {num: number}
+init()
+const y = x.num + x.num // Wrong
+function init() {
+  x = {num: 1}
+}```
 
 #### Optional parameters and properties
 > https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-0.html#optional-parameters-and-properties
 
-- `?`
+```ts
+interface DateOption {year: number, month: number}
+
+function toTitle(dateOption?: DateOption): string {
+  return  dateOption ? `${dateOption.year}.${dateOption.month}` : ''
+}
+
+const option: DateOption = {year: 2020, month: 2}
+toTitle(option) // '2020.2'
+toTitle() // ''
+```
 
 ### 논외
 TypeScript 버전에 따른 추가된 문법 정리.
