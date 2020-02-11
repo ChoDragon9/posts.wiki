@@ -214,20 +214,50 @@ const PHASE_CONFIG: PhaseHost = {
 }
 ```
 
-### TC39 Proposal
-#### Decorator
-> https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-5.html#decorators
-
-#### Optional Chaining
-> https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html#optional-chaining
-
 ### Mapped Types
-> https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-1.html#mapped-types
+> http://www.typescriptlang.org/docs/handbook/utility-types.html#partialt
 
-> https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-1.html#partial-readonly-record-and-pick
+```ts
+interface DateOption {
+  year: number
+  month: number
+  day: number
+}
 
-- Pick
-- Partial
+type DateOptionPartial = Partial<DateOption>
+
+const yearKey: DateOptionPartial = {
+  year: 2020
+}
+const monthKey: DateOptionPartial = {
+  month: 2
+}
+const calendarOption: DateOptionPartial = {
+  year: 2020,
+  month: 2
+}
+const selectedDay: DateOptionPartial = {
+  year: 2020,
+  month: 2,
+  day: 10
+}
+```
+
+> http://www.typescriptlang.org/docs/handbook/utility-types.html#picktk
+
+```
+interface DateOption {
+  year: number
+  month: number
+  day: number
+}
+
+const calendarTitle: Pick<DateOption, 'year' | 'month'> = {
+  year: 2020,
+  month: 2,
+  day: 10 // Wrong
+}
+```
 
 ### Postfix
 #### Definite Assignment Assertions
