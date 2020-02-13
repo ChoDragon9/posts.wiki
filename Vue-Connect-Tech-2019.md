@@ -1,6 +1,19 @@
-#### 상태관리
+### 상태관리
+> https://www.vuemastery.com/conferences/connect-tech-2019/managing-state-in-vuejs
+
+#### What is Vuex?
+- Store Model for State
+- Reduces the paths where data is mutated
+- Introduces more concepts (complexity)
+
+#### Flow
+```
+Vue Components =[Dispatch]=> Actions =[Commit]=> 
+Mutations =[Mutate]=> State =[Render]=> Vue Components
+```
+
 Vue 컴포넌트의 상태관리는 Vuex를 통해서 한다.
-https://www.vuemastery.com/conferences/connect-tech-2019/managing-state-in-vuejs
+
 
 #### 컴포넌트 디자인 패턴
 Props를 통한 컴포넌트 디자인은 복잡하다. Slot을 통해 해결할 수 있다.
