@@ -1,3 +1,12 @@
+### Composing functionality With the New Vue Apis
+#### What is the goal of the composition API?
+- Portable functionality
+- Composable abstractions
+
+#### The Main Benefits
+- Explicit extraction of logic, including stateful logic
+- Feature based organization vs. Option-based organization
+
 ### 상태관리
 > https://www.vuemastery.com/conferences/connect-tech-2019/managing-state-in-vuejs
 
