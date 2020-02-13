@@ -41,13 +41,17 @@ Vue 컴포넌트의 상태관리는 Vuex를 통해서 한다.
 - Slots: With composition, you're less restricted by what you are building at first.
 - Props: With configuration, you have to document everything and new requirements means new configuration
 
-#### Container
+#### Container (What is it doing?)
+> Examples: UserProfile, Product, TheShoppingCart, Login
+
 - Application logic
 - Application state
 - Use Vuex
 - Usually Router views
 
-#### Presentational
+#### Presentational (How does it look?)
+> Examples: AppButton, AppModal, TheSidebar, ProductCard
+
 - Application UI and styles
 - UI-related state only
 - Receive data from props
