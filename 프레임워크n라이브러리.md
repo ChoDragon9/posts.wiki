@@ -83,6 +83,7 @@ dispatch('auth/action', {...}, { root: true })
 - [Vue Functional Component](https://kr.vuejs.org/v2/guide/render-function.html#%ED%95%A8%EC%88%98%ED%98%95-%EC%BB%B4%ED%8F%AC%EB%84%8C%ED%8A%B8)
 - [Design Principles of Vue 3.0](Design-Principles-of-Vue-3.0)
 - [자식 컴포넌트 DOM 사이즈 변경 감지](자식-컴포넌트-DOM-사이즈-변경-감지)
+- `props: ['value']` 사용시, 커스텀 컴포넌트에서 `v-model` 사용 가능함
 - [Vue Tips](https://learn-vuejs.github.io/vue-patterns/patterns/#component-conditional-rendering)
 - [router-link](router-link)
 - [axios 응답 데이터 SSR에 포함하기](axios-%EC%9D%91%EB%8B%B5-%EB%8D%B0%EC%9D%B4%ED%84%B0-SSR%EC%97%90-%ED%8F%AC%ED%95%A8%ED%95%98%EA%B8%B0)
