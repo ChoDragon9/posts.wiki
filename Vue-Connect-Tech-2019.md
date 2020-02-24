@@ -1,4 +1,6 @@
 ### Composing functionality With the New Vue Apis
+> https://www.vuemastery.com/conferences/connect-tech-2019/composing-functionality-with-the-new-vue-apis
+
 #### What is the goal of the composition API?
 - Portable functionality
 - Composable abstractions
