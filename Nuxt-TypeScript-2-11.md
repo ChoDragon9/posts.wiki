@@ -80,3 +80,10 @@ declare module "*.vue" {
   export default Vue
 }
 ```
+
+#### Runtime 설치
+> [공식 가이드 문서](https://typescript.nuxtjs.org/guide/runtime.html)
+
+```
+$ npm install @nuxt/typescript-runtime
+```
