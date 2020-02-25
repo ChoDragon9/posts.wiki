@@ -37,7 +37,7 @@ buildModules: [
 
 `tsconfig.json` 파일 생성 및 설정 코드 추가
 
-```json
+```js
 {
   "compilerOptions": {
     "target": "es2018",
