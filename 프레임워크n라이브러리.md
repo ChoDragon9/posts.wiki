@@ -12,9 +12,12 @@
 - [Nuxt 폴더구조](Nuxt-폴더구조)
 - [Nuxt Vuex](Nuxt-Vuex)
 - 커스텀
-  - [Nuxt TypeScript](Nuxt-TypeScript)
-  - [Nuxt TypeScript에서 Jest 설정](Nuxt-TypeScript에서-Jest-설정)
-  - [Nuxt TypeScript에서 ESLint 설정](Nuxt-TypeScript에서-ESLint-설정)
+  - nuxt v2.11 기준
+    - [Nuxt TypeScript 2.11](Nuxt-TypeScript-2-11)
+  - nuxt v2.0 기준
+    - [Nuxt TypeScript](Nuxt-TypeScript)
+    - [Nuxt TypeScript에서 Jest 설정](Nuxt-TypeScript에서-Jest-설정)
+    - [Nuxt TypeScript에서 ESLint 설정](Nuxt-TypeScript에서-ESLint-설정)
 - [Vuex State에 postfix 사용](Vuex-State에-postfix-사용)
 - Smooth Scroll
 ```ts
