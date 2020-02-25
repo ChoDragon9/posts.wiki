@@ -18,7 +18,5 @@ Nuxt를 설치하는 것은 JS로 개발할 때와 동일하다. 이 명령어�
 $ npx create-nuxt-app <project-name>
 ```
 
-#### Nuxt 최신 버전 설치
-> [공식 가이드 문서](https://nuxtjs.org/guide/upgrading#npm)
-
-`create-nuxt-app`으로 설치시 `nuxt@2.0.0`가 설치된다. 최신 버전으로 설치하기 위해서는 다음과 같이 해야 한다.
+##### nuxt 버전
+`package-lock.json`을 확인해보면 `nuxt@2.11.0`이 설치된것을 확인할 수 있다. 하지만 `package.json`에는 `nuxt@^2.0.0`으로 되어 있다.
