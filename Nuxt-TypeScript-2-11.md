@@ -20,3 +20,63 @@ $ npx create-nuxt-app <project-name>
 
 ##### nuxt 버전
 `package-lock.json`을 확인해보면 `nuxt@2.11.0`이 설치된것을 확인할 수 있다. 하지만 `package.json`에는 `nuxt@^2.0.0`으로 되어 있다.
+
+#### build 설치
+> [공식 가이드 문서](https://typescript.nuxtjs.org/guide/setup.html)
+
+```
+$ npm install --save-dev @nuxt/typescript-build
+```
+
+`nuxt.config.js`에 `buildModules` 추가
+```diff
+buildModules: [
++  '@nuxt/typescript-build'
+],
+```
+
+`tsconfig.json` 파일 생성 및 설정 코드 추가
+
+```json
+{
+  "compilerOptions": {
+    "target": "es2018",
+    "module": "esnext",
+    "moduleResolution": "node",
+    "lib": [
+      "esnext",
+      "esnext.asynciterable",
+      "dom"
+    ],
+    "esModuleInterop": true,
+    "allowJs": true,
+    "sourceMap": true,
+    "strict": true,
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+      "~/*": [
+        "./*"
+      ],
+      "@/*": [
+        "./*"
+      ]
+    },
+    "types": [
+      "@types/node",
+      "@nuxt/types"
+    ]
+  },
+  "exclude": [
+    "node_modules"
+  ]
+}
+```
+
+`types` 폴더 생성 후 `types/vue-shim.d.ts`에 Vue 타입 추가
+```ts
+declare module "*.vue" {
+  import Vue from 'vue'
+  export default Vue
+}
+```
