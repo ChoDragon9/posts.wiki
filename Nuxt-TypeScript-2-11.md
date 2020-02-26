@@ -1,3 +1,6 @@
+### 글의 목적
+`nuxt@2.11.0`을 기준으로 [nuxt/typescript](https://typescript.nuxtjs.org/) 설정 가이드이다. 공식 가이드 문서에는 nuxt 설치와 nuxt/typescript 설치가 별도로 작성되어 있다. 그래서 설치 순서에 맞게 정리한 포스트이다.
+
 ### 설치 및 설정
 먼저 개발환경을 잡기 위해서 필요할 모듈 설치와 환경설정이 필요하다.
 
