@@ -3,11 +3,11 @@
 
 ### 설치 순서
 설치 순서는 다음과 같다.
-```
-1. npx 설치
-2. nuxt 설치
-3. @nuxt/typescript-build 설치 및 세팅
-4. @nuxt/typescript-runtime 설치 및 세팅
+```bash
+$ npm install -g npx # npx 설치
+$ npx create-nuxt-app <project-name> # nuxt 설치
+# @nuxt/typescript-build 설치 및 세팅
+# @nuxt/typescript-runtime 설치 및 세팅
 ```
 
 #### 1. npx 설치
