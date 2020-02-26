@@ -6,7 +6,8 @@
 ```bash
 $ npm install -g npx # npx 설치
 $ npx create-nuxt-app <project-name> # nuxt 설치
-# @nuxt/typescript-build 설치 및 세팅
+$ cd <project-name>
+$ npm install --save-dev @nuxt/typescript-build
 # @nuxt/typescript-runtime 설치 및 세팅
 ```
 
