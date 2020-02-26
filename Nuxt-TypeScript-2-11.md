@@ -16,7 +16,7 @@ $ npm install --save-dev @nuxt/typescript-build
 설치가 완료되면 몇가지 환경설정이 필요하다.
 
 #### 1. TypeScript의 빌드 옵션 설정
-`tsconfig.json` 파일을 추가한뒤 아래 코드를 작성한다.
+`tsconfig.json` 파일을 추가한뒤 아래 코드를 작성한다. 아래 코드는 공식 가이드 문서에서 가져왔다.
 
 ```js
 {
