@@ -87,3 +87,14 @@ declare module "*.vue" {
 ```
 $ npm install @nuxt/typescript-runtime
 ```
+
+`package.json` 파일에 `scripts` 수정
+
+```diff
+"scripts": {
+  "dev": "nuxt-ts",
+  "build": "nuxt-ts build",
+  "start": "nuxt-ts start",
+  "generate": "nuxt-ts generate",
+}
+```
