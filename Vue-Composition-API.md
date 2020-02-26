@@ -2,4 +2,6 @@
 
 ### [Design Principles of Vue 3.0](https://www.youtube.com/watch?v=WLpLYhnGqPA&feature=youtu.be)
 
+### [Why the Composition API](https://www.vuemastery.com/courses/vue-3-essentials/why-the-composition-api)
+
 ### [Composition API RFC](https://vue-composition-api-rfc.netlify.com/)
