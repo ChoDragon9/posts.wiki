@@ -1,5 +1,5 @@
 ### 글의 목적
-`nuxt@2.11.0`을 기준으로 [nuxt/typescript](https://typescript.nuxtjs.org/) 설정 가이드이다. 공식 가이드 문서에는 nuxt 설치와 nuxt/typescript 설치가 별도로 작성되어 있다. 그래서 설치 순서에 맞게 정리한 포스트이다.
+2019년 8월에 nuxt 2.0.0 기반으로 nuxt/typescript를 사용하여 프로젝트 설정을 진행했다. nuxt 버전업과 nuxt/typescript 공식가이드가 오픈되어 어떤 변경이 있었는 지 그리고 어떤 부분을 잘못사용하고 있었는 지 알아보기 위해 다시 프로젝트를 설정해봤다.
 
 ### 설치 순서 및 환경설정
 설치 순서는 다음과 같다.
