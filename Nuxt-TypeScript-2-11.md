@@ -98,3 +98,8 @@ $ npm install @nuxt/typescript-runtime
   "generate": "nuxt-ts generate",
 }
 ```
+
+#### @typescript-eslint/parser 추가
+```
+$ npm install --save-dev @typescript-eslint/parser
+```
