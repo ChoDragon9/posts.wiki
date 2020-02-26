@@ -1,7 +1,7 @@
 ### 글의 목적
 `nuxt@2.11.0`을 기준으로 [nuxt/typescript](https://typescript.nuxtjs.org/) 설정 가이드이다. 공식 가이드 문서에는 nuxt 설치와 nuxt/typescript 설치가 별도로 작성되어 있다. 그래서 설치 순서에 맞게 정리한 포스트이다.
 
-### 설치 순서
+### 설치 순서 및 세팅
 설치 순서는 다음과 같다.
 ```bash
 $ npm install -g npx # npx 설치
@@ -11,6 +11,7 @@ $ npm install --save-dev @nuxt/typescript-build
 # @nuxt/typescript-runtime 설치 및 세팅
 ```
 
+### 상세 설명
 #### 1. npx 설치
 TypeScript로 작성된 Nuxt는 `npx`를 통해서 커멘드를 실행하는 게 좋다. 기본으로 제공하는 `dev` 명령어는 TypeScript를 기반으로 실행해주지 않기 때문에 `npx` 설치는 필수이다.
 
