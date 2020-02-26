@@ -73,3 +73,4 @@ buildModules: [
 ```
 
 ### 동작확인
+`pages/index.vue` 파일에서 TypeScript 코드를 작성하여 확인해보자.
