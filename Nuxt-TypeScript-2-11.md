@@ -103,3 +103,12 @@ $ npm install @nuxt/typescript-runtime
 ```
 $ npm install --save-dev @typescript-eslint/parser
 ```
+
+.eslintrc.js 수정
+
+```diff
+parserOptions: {
+- parser: 'babel-eslint'
++ parser: '@typescript-eslint/parser'
+},
+```
