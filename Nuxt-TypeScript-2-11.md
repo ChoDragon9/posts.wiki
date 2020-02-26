@@ -73,6 +73,11 @@ buildModules: [
 ```
 
 ### 동작확인
+먼저 로컬 서버를 띄운다.
+```bash
+$ npm run dev
+```
+
 `pages/index.vue` 파일에서 TypeScript 코드를 작성하여 확인해보자.
 
 ```html
