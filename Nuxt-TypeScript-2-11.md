@@ -15,15 +15,8 @@ $ npm install --save-dev @nuxt/typescript-build
 ### 환경설정
 설치가 완료되면 몇가지 환경설정이 필요하다.
 
-먼저 TypeScript를 빌드하기 위한 설정이다. `nuxt.config.js`의 `buildModules`에 `@nuxt/typescript-build`를 추가한다.
-
-```diff
-buildModules: [
-+  '@nuxt/typescript-build'
-],
-```
-
-그리고 TypeScript의 빌드 옵션을 설정한다. `tsconfig.json` 파일을 추가한뒤 아래 코드를 작성한다.
+#### 1. TypeScript의 빌드 옵션 설정
+`tsconfig.json` 파일을 추가한뒤 아래 코드를 작성한다.
 
 ```js
 {
@@ -61,10 +54,22 @@ buildModules: [
 }
 ```
 
-마지막으로 TypeScript에서 `*.vue` 확장자 파일을 사용하기 위한 설정이다. `vue-shim.d.ts` 파일을 추가한뒤 아래 코드를 작성한다.
+#### 2. `*.vue` 확장자 파일 설정
+TypeScript에서 `*.vue` 확장자 파일을 사용하기 위한 설정이다. `vue-shim.d.ts` 파일을 추가한뒤 아래 코드를 작성한다.
 ```ts
 declare module "*.vue" {
   import Vue from 'vue'
   export default Vue
 }
 ```
+
+#### 3. Nuxt에 TypeScript 빌드 설정
+`nuxt.config.js`의 `buildModules`에 `@nuxt/typescript-build`를 추가한다.
+
+```diff
+buildModules: [
++  '@nuxt/typescript-build'
+],
+```
+
+### 동작확인
