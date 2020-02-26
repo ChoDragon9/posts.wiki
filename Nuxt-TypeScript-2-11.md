@@ -4,7 +4,7 @@
 ### 설치 순서 및 환경설정
 설치 순서는 다음과 같다.
 ```bash
-$ npm install -g npx # npx 설치
+$ npm install -g npx # npx 설치. create-nuxt-app을 설치하기 위함.
 $ npx create-nuxt-app <project-name> # nuxt 설치
 $ cd <project-name>
 $ npm install --save-dev @nuxt/typescript-build
