@@ -53,6 +53,7 @@ function useSorting() {}
     - [Bad] Increase indentation
     - [Bad] Lots of configuration
     - [Bad] Less flexible
+    - [Bad] Less performant
 
 ### [Composition API RFC](https://vue-composition-api-rfc.netlify.com/)
 
