@@ -32,6 +32,18 @@
 
 ### [Why the Composition API](https://www.vuemastery.com/courses/vue-3-essentials/why-the-composition-api)
 
+#### Why the Composition API?
+- Limitations of Vue 2
+- The Vue 3 solution
+
+#### Vue 2
+- Readability as components grow
+- Code reuse patterns have drawbacks
+- Limited TypeScript Support
+
+#### The first limitation with Vue 2
+- Large components can become hard to read & maintain
+
 ### [Composition API RFC](https://vue-composition-api-rfc.netlify.com/)
 
 ### [Vue 3 Cheat Sheet](https://www.vuemastery.com/vue-3-cheat-sheet)
