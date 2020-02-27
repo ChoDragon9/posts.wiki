@@ -1,3 +1,7 @@
+### [Composition API RFC](https://vue-composition-api-rfc.netlify.com/)
+
+### [Vue 3 Cheat Sheet](https://www.vuemastery.com/vue-3-cheat-sheet)
+
 ### [Why the Composition API](https://www.vuemastery.com/courses/vue-3-essentials/why-the-composition-api)
 
 #### Why the Composition API?
@@ -61,10 +65,6 @@ function useSorting() {}
 - [Good] Extremely flexible
 - [Good] Tooling friendly
 - [Bad] Advanced syntax
-
-### [Composition API RFC](https://vue-composition-api-rfc.netlify.com/)
-
-### [Vue 3 Cheat Sheet](https://www.vuemastery.com/vue-3-cheat-sheet)
 
 ### [Composing Functionality With The New Vue APIs](https://www.vuemastery.com/conferences/connect-tech-2019/composing-functionality-with-the-new-vue-apis/)
 > Composition API 목적, 라이브 코딩, Composition API 장점 순서로 설명
