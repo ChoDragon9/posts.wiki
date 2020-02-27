@@ -5,3 +5,5 @@
 ### [Why the Composition API](https://www.vuemastery.com/courses/vue-3-essentials/why-the-composition-api)
 
 ### [Composition API RFC](https://vue-composition-api-rfc.netlify.com/)
+
+### [Vue 3 Cheat Sheet](https://www.vuemastery.com/vue-3-cheat-sheet)
