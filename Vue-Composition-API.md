@@ -49,6 +49,45 @@ function updatePosition(e) {
 
 However, the problem with going `reactive`-only is that the consumer of a composition function must keep the reference to the returned object at all times in order to retain reactivity. The object cannot be destructured or spread:
 
+```js
+// composition function
+function useMousePosition() {
+  const pos = reactive({
+    x: 0,
+    y: 0
+  })
+
+  // ...
+  return pos
+}
+
+// consuming component
+export default {
+  setup() {
+    // reactivity lost!
+    const { x, y } = useMousePosition()
+    return {
+      x,
+      y
+    }
+
+    // reactivity lost!
+    return {
+      ...useMousePosition()
+    }
+
+    // this is the only way to retain reactivity.
+    // you must return `pos` as-is and reference x and y as `pos.x` and `pos.y`
+    // in the template.
+    return {
+      pos: useMousePosition()
+    }
+  }
+}
+```
+
+The `toRefs` API is provided to deal with this constraint - it converts each property on a reactive object to a corresponding ref:
+
 ---
 
 ### [Vue 3 Cheat Sheet](https://www.vuemastery.com/vue-3-cheat-sheet)
