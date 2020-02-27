@@ -37,7 +37,22 @@ function useSorting() {}
 - No perfect way to reuse logic between components
 - How would we extract functionality? (Three ways in Vue 2)
   - Mixins
-  
+    - [Good] Organized by feature
+    - [Bad] Conflict prone
+    - [Bad] Unclear relationships
+    - [Bad] Not easily reusable
+  - Mixin Factories
+    - [Desc] Functions that return a customized version of a mixin
+    - [Good] Easily Reusable
+    - [Good] Clearer Relationships
+    - [Bad] Weak Namespacing
+    - [Bad] Implicit property additions
+    - [Bad] No instance access at runtime
+  - Scoped Slots
+    - [Good] Solves Mixin Problems
+    - [Bad] Increase indentation
+    - [Bad] Lots of configuration
+    - [Bad] Less flexible
 
 ### [Composition API RFC](https://vue-composition-api-rfc.netlify.com/)
 
