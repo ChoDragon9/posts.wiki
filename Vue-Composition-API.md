@@ -43,6 +43,15 @@
 
 #### The first limitation with Vue 2
 - Large components can become hard to read & maintain
+- Eventually we might want to add search filters and pagination.
+  - Logical concerns (features) are organized by component option.
+  - Options are:
+    - components
+    - props
+    - data
+    - computed
+    - methods
+    - lifecycle methods
 
 ### [Composition API RFC](https://vue-composition-api-rfc.netlify.com/)
 
