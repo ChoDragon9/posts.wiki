@@ -53,6 +53,18 @@
     - methods
     - lifecycle methods
 
+#### Writing Composition Functions
+```js
+export default {
+  setup() {
+    return { ...useSearch(), ...useSorting() }
+  }
+}
+function useSearch() {}
+function useSorting() {}
+```
+- Composition Functions: `useSearch`, `useSorting`
+
 ### [Composition API RFC](https://vue-composition-api-rfc.netlify.com/)
 
 ### [Vue 3 Cheat Sheet](https://www.vuemastery.com/vue-3-cheat-sheet)
