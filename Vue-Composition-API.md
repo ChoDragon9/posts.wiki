@@ -1,4 +1,5 @@
 ### [Composing Functionality With The New Vue APIs](https://www.vuemastery.com/conferences/connect-tech-2019/composing-functionality-with-the-new-vue-apis/)
+> Composition API 목적, 라이브 코딩, Composition API 장점 순서로 설명
 
 #### What is the goal of composition API?
 - [Main] Composing Functionality
