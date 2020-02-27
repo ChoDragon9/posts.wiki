@@ -15,7 +15,7 @@
   - Properties can conflict, and namespacing is messy
   - Managing logic within template is sketchy
 
-### [Design Principles of Vue 3.0](https://www.youtube.com/watch?v=WLpLYhnGqPA&feature=youtu.be)
+### [Design Principles of Vue 3.0](https://youtu.be/WLpLYhnGqPA?t=710)
 
 ### [Why the Composition API](https://www.vuemastery.com/courses/vue-3-essentials/why-the-composition-api)
 
