@@ -55,6 +55,13 @@ function useSorting() {}
     - [Bad] Less flexible
     - [Bad] Less performant
 
+#### Composition Functions
+- [Good] Less code
+- [Good] Familiar functions
+- [Good] Extremely flexible
+- [Good] Tooling friendly
+- [Bad] Advanced syntax
+
 ### [Composition API RFC](https://vue-composition-api-rfc.netlify.com/)
 
 ### [Vue 3 Cheat Sheet](https://www.vuemastery.com/vue-3-cheat-sheet)
