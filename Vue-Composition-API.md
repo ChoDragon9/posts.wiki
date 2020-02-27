@@ -88,6 +88,50 @@ export default {
 
 The `toRefs` API is provided to deal with this constraint - it converts each property on a reactive object to a corresponding ref:
 
+```js
+function useMousePosition() {
+  const pos = reactive({
+    x: 0,
+    y: 0
+  })
+
+  // ...
+  return toRefs(pos)
+}
+
+// x & y are now refs!
+const { x, y } = useMousePosition()
+```
+
+To sum up, there are two viable styles:
+
+1. Use `ref` and `reactive` just like how you'd declare primitive type variables and object variables in normal JavaScript. It is recommended to use a type system with IDE support when using this style.
+2. Use `reactive` whenever you can, and remember to use `toRefs` when returning reactive objects from composition functions. This reduces the mental overhead of refs but does not eliminate the need to be familiar with the concept.
+
+At this stage, we believe it is too early to mandate a best practice on `ref` vs. `reactive`. We recommend you to go with the style that aligns with your mental model better from the two options above. We will be collecting real world user feedback and eventually provide more definitive guidance on this topic.
+
+#### Verbosity of the Return Statement
+Some users have raised concerns about the return statement in `setup()` being verbose and feeling like boilerplate.
+
+We believe an explicit return statement is beneficial for maintainability. It gives us the ability to explicitly control what gets exposed to the template, and serves as the starting point when tracing where a template property is defined in a component.
+
+There were suggestions to automatically expose variables declared in `setup()`, making the return statement optional. Again, we don't think this should be the default since it would go against the intuition of standard JavaScript. However, there are possible ways to make it less of a chore in userland:
+
+- IDE extension that automatically generates the return statement based on variables declared in `setup()`
+- Babel plugin that implicitly generates and inserts the return statement
+
+#### More Flexibility Requires More Discipline
+Many users have pointed out that while the Composition API provides more flexibility in code organization, it also requires more discipline from the developer to "do it right". Some worry that the API will lead to spaghetti code in inexperienced hands. In other words, while the Composition API raises the upper bound of code quality, it also lowers the lower bound.
+
+We agree with that to a certain extent. However, we believe that:
+
+1. The gain in the upper bound far outweighs the loss in the lower bound.
+2. We can effectively address the code organization problem with proper documentation and community guidance.
+
+Some users used Angular 1 controllers as examples of how the design could lead to poorly written code. The biggest difference between the Composition API and Angular 1 controllers is that it doesn't rely on a shared scope context. This makes it significantly easier to split out logic into separate functions, which is the core mechanism of JavaScript code organization.
+
+Any JavaScript program starts with an entry file (think of it as the `setup()` for a program). We organize the program by splitting it into functions and modules based on logical concerns. The Composition API enables us to do the same for Vue component code. In other words, skills in writing well-organized JavaScript code translates directly into skills of writing well-organized Vue code when using the Composition API.
+
 ---
 
 ### [Vue 3 Cheat Sheet](https://www.vuemastery.com/vue-3-cheat-sheet)
