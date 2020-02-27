@@ -1,4 +1,55 @@
-### [Composition API RFC](https://vue-composition-api-rfc.netlify.com/)
+## [Composition API RFC](https://vue-composition-api-rfc.netlify.com/)
+
+### Drawbacks
+
+#### Overhead of Introducing Refs
+Ref is technically the only "new" concept introduced in this proposal. It is introduced in order to pass reactive values around as variables without relying on access to `this`. The drawbacks are:
+
+1. When using the Composition API, we will need to constantly distinguish refs from plain values and objects, increasing the mental burden when working with the API. <br><br> The mental burden can be greatly reduced by using a naming convention (e.g. suffixing all ref variables as xxxRef), or by using a type system. On the other hand, due to the improved flexibility in code organization, component logic will more often be isolated into small functions where the local context is simple and the overhead of refs are easily manageable.
+
+2. Reading and mutating refs are more verbose than working with plain values due to the need for `.value`. <br><br>
+Some have suggested compile-time syntax sugar (similar to Svelte 3) to solve this. While it is technically feasible, we do not believe it would make sense as the default for Vue (as discussed in Comparison with Svelte). That said, this is technically feasible in userland as a Babel plugin.
+
+We have discussed whether it is possible to completely avoid the Ref concept and use only reactive objects, however:
+
+- Computed getters can return primitive types, so a Ref-like container is unavoidable.
+- Composition functions expecting or returning only primitive types also need to wrap the value in an object just for reactivity's sake. It's very likely that users will end up inventing their own Ref like patterns (and causing ecosystem fragmentation) if there is not a standard implementation provided by the framework.
+
+#### Ref vs. Reactive
+Understandably, users may get confused regarding which to use between ref and reactive. First thing to know is that you will need to understand both to efficiently make use of the Composition API. Using one exclusively will most likely lead to esoteric workarounds or reinvented wheels.
+
+The difference between using ref and reactive can be somewhat compared to how you would write standard JavaScript logic:
+
+```js
+// style 1: separate variables
+let x = 0
+let y = 0
+
+function updatePosition(e) {
+  x = e.pageX
+  y = e.pageY
+}
+
+// --- compared to ---
+
+// style 2: single object
+const pos = {
+  x: 0,
+  y: 0
+}
+
+function updatePosition(e) {
+  pos.x = e.pageX
+  pos.y = e.pageY
+}
+```
+
+- If using `ref`, we are largely translating style (1) to a more verbose equivalent using refs (in order to make the primitive values reactive).
+- Using `reactive` is nearly identical to style (2). We only need to create the object with `reactive` and that's it.
+
+However, the problem with going `reactive`-only is that the consumer of a composition function must keep the reference to the returned object at all times in order to retain reactivity. The object cannot be destructured or spread:
+
+---
 
 ### [Vue 3 Cheat Sheet](https://www.vuemastery.com/vue-3-cheat-sheet)
 
