@@ -17,6 +17,19 @@
 
 ### [Design Principles of Vue 3.0](https://youtu.be/WLpLYhnGqPA?t=710)
 
+#### Options API & Composition API
+> Why introduce "another way of doing things"
+
+##### Options API
+- Intuitive and easy to get started with
+- Scalability issues in large scale applications
+
+##### Composition API
+- Purely additive
+- Can be used alongside Options API
+- Provides more flexible code organization & logic reuse capabilities
+- Provides excellent TypeScript support
+
 ### [Why the Composition API](https://www.vuemastery.com/courses/vue-3-essentials/why-the-composition-api)
 
 ### [Composition API RFC](https://vue-composition-api-rfc.netlify.com/)
