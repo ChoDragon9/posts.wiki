@@ -1,3 +1,48 @@
+### [Why the Composition API](https://www.vuemastery.com/courses/vue-3-essentials/why-the-composition-api)
+
+#### Why the Composition API?
+- Limitations of Vue 2
+- The Vue 3 solution
+
+#### Vue 2
+- Readability as components grow
+- Code reuse patterns have drawbacks
+- Limited TypeScript Support
+
+#### The first limitation with Vue 2
+- Large components can become hard to read & maintain
+- Eventually we might want to add search filters and pagination.
+  - Logical concerns (features) are organized by component option.
+  - Options are:
+    - components
+    - props
+    - data
+    - computed
+    - methods
+    - lifecycle methods
+
+##### Writing Composition Functions
+```js
+export default {
+  setup() {
+    return { ...useSearch(), ...useSorting() }
+  }
+}
+function useSearch() {}
+function useSorting() {}
+```
+- Composition Functions: `useSearch`, `useSorting`
+
+#### The second limitation with Vue 2
+- No perfect way to reuse logic between components
+- How would we extract functionality? (Three ways in Vue 2)
+  - Mixins
+  
+
+### [Composition API RFC](https://vue-composition-api-rfc.netlify.com/)
+
+### [Vue 3 Cheat Sheet](https://www.vuemastery.com/vue-3-cheat-sheet)
+
 ### [Composing Functionality With The New Vue APIs](https://www.vuemastery.com/conferences/connect-tech-2019/composing-functionality-with-the-new-vue-apis/)
 > Composition API 목적, 라이브 코딩, Composition API 장점 순서로 설명
 
@@ -29,42 +74,3 @@
 - Can be used alongside Options API
 - Provides more flexible code organization & logic reuse capabilities
 - Provides excellent TypeScript support
-
-### [Why the Composition API](https://www.vuemastery.com/courses/vue-3-essentials/why-the-composition-api)
-
-#### Why the Composition API?
-- Limitations of Vue 2
-- The Vue 3 solution
-
-#### Vue 2
-- Readability as components grow
-- Code reuse patterns have drawbacks
-- Limited TypeScript Support
-
-#### The first limitation with Vue 2
-- Large components can become hard to read & maintain
-- Eventually we might want to add search filters and pagination.
-  - Logical concerns (features) are organized by component option.
-  - Options are:
-    - components
-    - props
-    - data
-    - computed
-    - methods
-    - lifecycle methods
-
-#### Writing Composition Functions
-```js
-export default {
-  setup() {
-    return { ...useSearch(), ...useSorting() }
-  }
-}
-function useSearch() {}
-function useSorting() {}
-```
-- Composition Functions: `useSearch`, `useSorting`
-
-### [Composition API RFC](https://vue-composition-api-rfc.netlify.com/)
-
-### [Vue 3 Cheat Sheet](https://www.vuemastery.com/vue-3-cheat-sheet)
