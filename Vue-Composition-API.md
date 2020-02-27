@@ -13,7 +13,10 @@ Ref는 기술적으로 이 제안에서 소개된 유일한 새로운 개념이�
 
 > 1. When using the Composition API, we will need to constantly distinguish refs from plain values and objects, increasing the mental burden when working with the API. <br><br> The mental burden can be greatly reduced by using a naming convention (e.g. suffixing all ref variables as xxxRef), or by using a type system. On the other hand, due to the improved flexibility in code organization, component logic will more often be isolated into small functions where the local context is simple and the overhead of refs are easily manageable.
 
-2. Reading and mutating refs are more verbose than working with plain values due to the need for `.value`. <br><br>
+2. `refs`를 읽고 변경하는 것은 `.value`가 필요하기 때문에 일반값으로 작업하는 것보다 더 장황합니다. <br><br>
+Some have suggested compile-time syntax sugar (similar to Svelte 3) to solve this. While it is technically feasible, we do not believe it would make sense as the default for Vue (as discussed in Comparison with Svelte). That said, this is technically feasible in userland as a Babel plugin.
+
+> 2. Reading and mutating refs are more verbose than working with plain values due to the need for `.value`. <br><br>
 Some have suggested compile-time syntax sugar (similar to Svelte 3) to solve this. While it is technically feasible, we do not believe it would make sense as the default for Vue (as discussed in Comparison with Svelte). That said, this is technically feasible in userland as a Babel plugin.
 
 We have discussed whether it is possible to completely avoid the Ref concept and use only reactive objects, however:
