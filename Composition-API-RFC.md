@@ -2,12 +2,12 @@
 Composition API 학습을 위해 [Composition API RFC](https://vue-composition-api-rfc.netlify.com/)을 번역한 포스트입니다. 공식 문서가 아님을 밝힙니다.
 :::
 
-### 요약(Summary)
+## 요약(Summary)
 > Introducing the Composition API: a set of additive, function-based APIs that allow flexible composition of component logic.
 
 컴포지션 API 소개: 컴포넌트 로직을 유연하게 구성할 수 있는 부가적인 함수기반 API 세트입니다.
 
-### 기초 예제(Basic example)
+## 기초 예제(Basic example)
 ```html
 <template>
   <button @click="increment">
@@ -38,15 +38,15 @@ export default {
 </script>
 ```
 
-### [Motivation](https://vue-composition-api-rfc.netlify.com/#motivation)
+## [Motivation](https://vue-composition-api-rfc.netlify.com/#motivation)
 > 번역중
 
-### [Detailed Design](https://vue-composition-api-rfc.netlify.com/#detailed-design)
+## [Detailed Design](https://vue-composition-api-rfc.netlify.com/#detailed-design)
 > 번역중
 
-### 문제점(Drawbacks)
+## 문제점(Drawbacks)
 
-#### Refs 도입의 오버헤드(Overhead of Introducing Refs)
+### Refs 도입의 오버헤드(Overhead of Introducing Refs)
 
 > Ref is technically the only "new" concept introduced in this proposal. It is introduced in order to pass reactive values around as variables without relying on access to `this`. The drawbacks are:
 
@@ -74,7 +74,7 @@ Ref는 기술적으로 이 제안에서 소개된 유일한 새로운 개념입�
 - 계산된 게터는 기본 유형을 반환 할 수 있으므로 Ref와 유사한 컨테이너는 피할수 없습니다.
 - 프리미티브 타입만 예상하거나 반환하는 컴포지션 함수는 반응성을 위해 객체의 값을 랩핑해야 합니다.
 
-#### Ref vs. Reactive
+### Ref vs. Reactive
 
 > Understandably, users may get confused regarding which to use between ref and reactive. First thing to know is that you will need to understand both to efficiently make use of the Composition API. Using one exclusively will most likely lead to esoteric workarounds or reinvented wheels.
 
@@ -189,7 +189,7 @@ const { x, y } = useMousePosition()
 
 이 단계에서는 `refs`와 `reactive` 에 대한 모범 사례를 요구하기에는 너무 이르다고 생각합니다. 위의 두 가지 옵션 중에서 멘탈 모델에 더 잘 맞는 스타일을 사용하는 것이 좋습니다. 우리는 실제 사용자 피드백을 수집하고 결국이 주제에 대한 보다 명확한 지침을 제공 할 것입니다.
 
-#### 반환문의 정확성(Verbosity of the Return Statement)
+### 반환문의 정확성(Verbosity of the Return Statement)
 
 >  Some users have raised concerns about the return statement in `setup()` being verbose and feeling like boilerplate.
 
@@ -209,7 +209,7 @@ const { x, y } = useMousePosition()
 -  `setup()` 에 선언된 변수를 기반으로 반환문을 자동으로 생성하는 IDE 확장
 - 암시적으로 반환문을 생성하고 삽입하는 Babel 플러그인
 
-#### 유연성이 높을수록 더 많은 훈련이 필요합니다(More Flexibility Requires More Discipline)
+### 유연성이 높을수록 더 많은 훈련이 필요합니다(More Flexibility Requires More Discipline)
 
 > Many users have pointed out that while the Composition API provides more flexibility in code organization, it also requires more discipline from the developer to "do it right". Some worry that the API will lead to spaghetti code in inexperienced hands. In other words, while the Composition API raises the upper bound of code quality, it also lowers the lower bound.
 
@@ -233,8 +233,8 @@ const { x, y } = useMousePosition()
 
 모든 JavaScript 프로그램은 엔트리 파일로 시작합니다(프로그램의 경우 `setup()` 이라고 생각하십시오). 논리적인 관심사에 따라 프로그램을 기능과 모듈로 분할하여 프로그램을 구성합니다. Composition API를 사용하면 Vue 구성 요소 코드에 대해서도 동일한 작업을 수행 할 수 있습니다. 다시 말해, 잘 구성된 JavaScript 코드 작성 기술은 Composition API를 사용할 때 잘 구성된 Vue 코드 작성 기술로 직접 변환됩니다.
 
-### [Adoption strategy](https://vue-composition-api-rfc.netlify.com/#adoption-strategy)
+## [Adoption strategy](https://vue-composition-api-rfc.netlify.com/#adoption-strategy)
 > 번역중
 
-### [Appendix](https://vue-composition-api-rfc.netlify.com/#appendix)
+## [Appendix](https://vue-composition-api-rfc.netlify.com/#appendix)
 > 번역중
