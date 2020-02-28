@@ -1,4 +1,4 @@
-> [Composition API RFC](https://vue-composition-api-rfc.netlify.com/) 번역 문서입니다.
+> [Composition API RFC](https://vue-composition-api-rfc.netlify.com/)을 번역한 포스트입니다.
 
 ### 기초 예제(Basic example)
 ```html
