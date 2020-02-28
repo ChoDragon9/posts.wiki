@@ -206,7 +206,7 @@ const { x, y } = useMousePosition()
 
 > There were suggestions to automatically expose variables declared in `setup()`, making the return statement optional. Again, we don't think this should be the default since it would go against the intuition of standard JavaScript. However, there are possible ways to make it less of a chore in userland:
 
-`setup()` 에 선언된 변수를 자동으로 노출하여 반환문을 선택적으로 제안하는 제안이 있었습니다. 다시 말하지만, 이것이 표준 JavaScript의 직관에 어긋날 것이기 때문에 이것이 기본값이라고 생각하지 않습니다. 그러나 사용자 영역에서 덜 번거롭게 만드는 방법이 있습니다.
+`setup()` 에 선언된 변수를 자동으로 노출하여 반환문을 선택적으로 만들자는 제안이 있었습니다. 다시 말하지만, 이것이 표준 JavaScript의 직관에 어긋날 것이기 때문에 이것이 기본값이라고 생각하지 않습니다. 그러나 사용자 영역에서 덜 번거롭게 만드는 방법이 있습니다.
 
 > - IDE extension that automatically generates the return statement based on variables declared in `setup()`
 > - Babel plugin that implicitly generates and inserts the return statement
