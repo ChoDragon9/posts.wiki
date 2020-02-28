@@ -146,15 +146,15 @@ const { x, y } = useMousePosition()
 
 이 단계에서는 `refs`와 `reactive` 에 대한 모범 사례를 요구하기에는 너무 이르다고 생각합니다. 위의 두 가지 옵션 중에서 멘탈 모델에 더 잘 맞는 스타일을 사용하는 것이 좋습니다. 우리는 실제 사용자 피드백을 수집하고 결국이 주제에 대한 보다 명확한 지침을 제공 할 것입니다.
 
-#### 반환 명세의 정확성(Verbosity of the Return Statement)
+#### 반환문의 정확성(Verbosity of the Return Statement)
 
 >  Some users have raised concerns about the return statement in `setup()` being verbose and feeling like boilerplate.
 
-일부 사용자들은 `setup()` 의 반환 명세가 장황하고 보일럿 플레이트와 같은 느낌을 주는 것 아니냐는 우려를 제기하고 있다.
+일부 사용자들은 `setup()` 의 반환문이 장황하고 보일럿 플레이트와 같은 느낌을 주는 것 아니냐는 우려를 제기하고 있습니다.
 
 >  We believe an explicit return statement is beneficial for maintainability. It gives us the ability to explicitly control what gets exposed to the template, and serves as the starting point when tracing where a template property is defined in a component.
 
-우리는 명시적인 반환 명세가 유지보수에 도움이 된다고 생각한다. 이를 통해 템플릿에 노출되는 대상을 명시적으로 제어할 수 있으며 구성 요소에서 템플릿 속성이 정의된 위치를 추적할 때 시작 시점으로 사용됩니다.
+우리는 명시적인 반환문이 유지보수에 도움이 된다고 생각합니다. 이를 통해 템플릿에 노출되는 대상을 명시적으로 제어할 수 있으며 구성 요소에서 템플릿 속성이 정의된 위치를 추적할 때 시작 시점으로 사용됩니다.
 
 > There were suggestions to automatically expose variables declared in `setup()`, making the return statement optional. Again, we don't think this should be the default since it would go against the intuition of standard JavaScript. However, there are possible ways to make it less of a chore in userland:
 
