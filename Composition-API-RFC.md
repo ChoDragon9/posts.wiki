@@ -244,7 +244,7 @@ state.count++ // -> 2
 
 > In addition to computed refs, we can also directly create plain mutable refs using the `ref` API:
 
-계단된 refs외에, `ref` API를 사용하여 일반 가변 참조를 직접 만들 수도 있습니다.
+계산된 refs외에, `ref` API를 사용하여 일반 가변 참조를 직접 만들 수도 있습니다.
 
 ```js
 const count = ref(0)
@@ -347,7 +347,7 @@ watchEffect(() => {
 
 > Now if we leave the tasks of calling `setup()`, creating the watcher, and rendering the template to the framework, we can define a component with just the `setup()` function and the template:
 
-이제 `setup()` 호출, 감시자 생성 및 템플릿을 프레임워크로 렌더링 하는 작업을 마지면 `setup()` 함수와 템플릿만으로 컴포넌트를 정의 할 수 있습니다.
+이제 `setup()` 호출, 감시자 생성 및 템플릿을 프레임워크로 렌더링 하는 작업을 마치면 `setup()` 함수와 템플릿만으로 컴포넌트를 정의 할 수 있습니다.
 
 ```html
 <template>
@@ -645,7 +645,7 @@ export default {
 
 > In the Composition API version of the file explorer example, we have extracted some utility code (such as `usePathUtils` and `useCwdUtils`) into external files because we found them useful to other components.
 
-파일 탐색기 예제의 Composition API 버전에서는 일부 유틸리티 코드(예:  `usePathUtils` 및 `useCwdUtils`)를 다른 컴포넌트에 유용하기 땜누에 외부 파일로 추출했습니다.
+파일 탐색기 예제의 Composition API 버전에서는 일부 유틸리티 코드(예:  `usePathUtils` 및 `useCwdUtils`)를 다른 컴포넌트에 유용하기 때문에 외부 파일로 추출했습니다.
 
 > Similar logic reuse can also be achieved using existing patterns such as mixins, higher-order components or renderless components (via scoped slots). There are plenty of information explaining these patterns on the internet, so we shall not repeat them in full details here. The high level idea is that each of these patterns has respective drawbacks when compared to composition functions:
 
@@ -690,7 +690,7 @@ Composition API는 기존 옵션 기반 API와 함께 사용할 수 있습니다
 
 > Many Vue plugins today inject properties onto `this`. For example, Vue Router injects `this.$route` and `this.$router`, and Vuex injects `this.$store`. This has made type inference tricky since each plugin requires the user to augment the Vue typing for injected properties.
 
-오늘날 많은 Vue 플러그인은 `this` 에 속성을 주입합니다. 예를 들어 Vue Router는 `this.$route`와 `this.$router` 를 주입하고 Vuex는 `this.$store`를 주입합니다. 각 플러그인은 사용자가 주입된 속성에 대한 Vue 타이핑을 강화해야 하기 때문에 타입 추런이 까다로워졌습니다.
+오늘날 많은 Vue 플러그인은 `this` 에 속성을 주입합니다. 예를 들어 Vue Router는 `this.$route`와 `this.$router` 를 주입하고 Vuex는 `this.$store`를 주입합니다. 각 플러그인은 사용자가 주입된 속성에 대한 Vue 타이핑을 강화해야 하기 때문에 타입 추론이 까다로워졌습니다.
 
 > When using the Composition API, there is no `this`. Instead, plugins will leverage [`provide` and `inject`](https://vue-composition-api-rfc.netlify.com/api.html#provide-inject) internally and expose a composition function. The following is hypothetical code for a plugin:
 
@@ -766,7 +766,7 @@ Ref는 기술적으로 이 제안에서 소개된 유일한 새로운 개념입�
 > - Computed getters can return primitive types, so a Ref-like container is unavoidable.
 > - Composition functions expecting or returning only primitive types also need to wrap the value in an object just for reactivity's sake. It's very likely that users will end up inventing their own Ref like patterns (and causing ecosystem fragmentation) if there is not a standard implementation provided by the framework.
 
-- 계산된 게터는 기본 유형을 반환 할 수 있으므로 Ref와 유사한 컨테이너는 피할수 없습니다.
+- 계산된 게터는 프리미티브 타입을 반환 할 수 있으므로 Ref와 유사한 컨테이너는 피할수 없습니다.
 - 프리미티브 타입만 예상하거나 반환하는 컴포지션 함수는 반응성을 위해 객체의 값을 랩핑해야 합니다. 프레임워크에서 제공하는 표준 구현이 없는 경우 사용자는 자신만의 Ref와 유사한 패턴(그리고 에코시스템 파편화)을 개발하게 될 가능성이 큽니다.
 
 ### Ref vs. Reactive
@@ -912,7 +912,7 @@ const { x, y } = useMousePosition()
 
 >  We agree with that to a certain extent. However, we believe that:
 
-우리는 어느 정보 동의합니다. 그러나 우리는 다음을 믿습니다:
+우리는 어느 정도 동의합니다. 그러나 우리는 다음을 믿습니다:
 
 > 1. The gain in the upper bound far outweighs the loss in the lower bound.
 > 2. We can effectively address the code organization problem with proper documentation and community guidance.
