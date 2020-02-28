@@ -39,10 +39,10 @@ Ref는 기술적으로 이 제안에서 소개된 유일한 새로운 개념입�
 
 > The difference between using ref and reactive can be somewhat compared to how you would write standard JavaScript logic:
 
-`refs`와 `reactive`의 차이점은 표준 JavaScript 로직을 작성하는 방법과 다소 비교 될 수 있다.
+`refs`와 `reactive`의 차이점은 표준 JavaScript 로직을 작성하는 방법과 다소 비교 될 수 있습니다.
 
 ```js
-// style 1: separate variables
+// 첫번째 스타일: 별도의 변수
 let x = 0
 let y = 0
 
@@ -51,9 +51,9 @@ function updatePosition(e) {
   y = e.pageY
 }
 
-// --- compared to ---
+// --- 비교해서 ---
 
-// style 2: single object
+// 두번째 스타일: 단일 오브젝트
 const pos = {
   x: 0,
   y: 0
@@ -68,12 +68,12 @@ function updatePosition(e) {
 > - If using `ref`, we are largely translating style (1) to a more verbose equivalent using refs (in order to make the primitive values reactive).
 > - Using `reactive` is nearly identical to style (2). We only need to create the object with `reactive` and that's it.
 
-- `ref`를 사용한다면, 우리는 (1) 스타일을 `refs`를 사용하여 보다 기본적으로 동등한 표현으로 변환하고 있습니다(원시값을 반응적으로 만들기 위해).
-- 반응성을 사용하는 것은 (2) 스타일과 거의 동일합니다. 우리는 `reactive`로만 객체를 생성하면 됩니다.
+- `ref`를 사용한다면, 우리는 첫번째 스타일을 `refs`를 사용하여 보다 기본적으로 동등한 표현으로 변환하고 있습니다(원시값을 반응적으로 만들기 위해).
+- 반응성을 사용하는 것은 두번째 스타일과 거의 동일합니다. 우리는 `reactive`로만 객체를 생성하면 됩니다.
 
 > However, the problem with going `reactive`-only is that the consumer of a composition function must keep the reference to the returned object at all times in order to retain reactivity. The object cannot be destructured or spread:
 
-하지만 `reactive`만 사용하는 문제는 컴포지션 함수의 소비자가 반응성을 유지하기 위해 항상 반환된 객체에 대한 참조를 유지해야 한다는 것입니다. 오브젝트를 구조화하거나 펼칠 수 없습니다.
+하지만 `reactive`만 사용하는 문제는 컴포지션 함수의 사용측에서 반응성을 유지하기 위해 항상 반환된 객체에 대한 참조를 유지해야 한다는 것입니다. 오브젝트를 구조화하거나 펼칠 수 없습니다.
 
 ```js
 // composition function
