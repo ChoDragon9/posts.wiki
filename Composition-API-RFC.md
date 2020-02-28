@@ -593,11 +593,15 @@ export default {
 
 동일한 기능이 주어지면 옵션을 통해 정의된 컴포넌트와 컴포지션 함수를 통해 정의된 컴포넌트는 동일한 기본 논리를 표현하는 두 가지 다른 방법을 나타냅니다. 옵션 기반 API를 사용하면 *옵션 타입* 을 기반으로 코드를 구성해야하지만 Composition API를 사용하면 *논리적 문제* 를 기반으로 코드를 구성할 수 있습니다.
 
-### Logic Extraction and Reuse
+### 논리 추출 및 재사용(Logic Extraction and Reuse)
 
-The Composition API is extremely flexible when it comes to extracting and reusing logic across components. Instead of relying on the magical `this` context, a composition function relies only on its arguments and globally imported Vue APIs. You can reuse any part of your component logic by simply exporting it as a function. You can even achieve the equivalent of `extends` by exporting the entire `setup` function of a component.
+> The Composition API is extremely flexible when it comes to extracting and reusing logic across components. Instead of relying on the magical `this` context, a composition function relies only on its arguments and globally imported Vue APIs. You can reuse any part of your component logic by simply exporting it as a function. You can even achieve the equivalent of `extends` by exporting the entire `setup` function of a component.
 
-Let's check out an example: tracking the mouse position.
+Composition API는 컴포넌트에서 로직을 추출하고 재사용할 때 매우 유연합니다. 컴포지션 함수는 마법의 `this` 컨텍스트에 의존하는 대신 인수와 전 세계적으로 가져온 Vue API에만 의존합니다. 단순히 컴포넌트 로직을 함수로 내보내서 컴포넌트 로직의 일부를 재사용할 수 있습니다. 컴포넌트의 전체 `setup` 함수를 내보내서  `extends` 와 동일한 기능을 수행할 수도 있습니다.
+
+> Let's check out an example: tracking the mouse position.
+
+예를 살펴 보겠습니다: 마우스 위치 추적.
 
 ```js
 import { ref, onMounted, onUnmounted } from 'vue'
@@ -623,7 +627,9 @@ export function useMousePosition() {
 }
 ```
 
-This is how a component can make use of the function:
+> This is how a component can make use of the function:
+
+다음은 컴포넌트가 함수를 사용하는 방법입니다.
 
 ```js
 import { useMousePosition } from './mouse'
@@ -637,32 +643,58 @@ export default {
 }
 ```
 
-In the Composition API version of the file explorer example, we have extracted some utility code (such as `usePathUtils` and `useCwdUtils`) into external files because we found them useful to other components.
+> In the Composition API version of the file explorer example, we have extracted some utility code (such as `usePathUtils` and `useCwdUtils`) into external files because we found them useful to other components.
 
-Similar logic reuse can also be achieved using existing patterns such as mixins, higher-order components or renderless components (via scoped slots). There are plenty of information explaining these patterns on the internet, so we shall not repeat them in full details here. The high level idea is that each of these patterns has respective drawbacks when compared to composition functions:
+파일 탐색기 예제의 Composition API 버전에서는 일부 유틸리티 코드(예:  `usePathUtils` 및 `useCwdUtils`)를 다른 컴포넌트에 유용하기 땜누에 외부 파일로 추출했습니다.
 
-- Unclear sources for properties exposed on the render context. For example, when reading the template of a component using multiple mixins, it can be difficult to tell from which mixin a specific property was injected from.
-- Namespace clashing. Mixins can potentially clash on property and method names, while HOCs can clash on expected prop names.
-- Performance. HOCs and renderless components require extra stateful component instances that come at a performance cost.
+> Similar logic reuse can also be achieved using existing patterns such as mixins, higher-order components or renderless components (via scoped slots). There are plenty of information explaining these patterns on the internet, so we shall not repeat them in full details here. The high level idea is that each of these patterns has respective drawbacks when compared to composition functions:
 
-In comparison, with Composition API:
+믹스인, 고차 컴포넌트 또는 렌더리스 컴포넌트(스코프 슬롯을 통한)와 같은 기본 패턴을 사용하여 유사한 로직 재사용을 달성 할 수도 있습니다. 인터넷에는 이러한 패턴을 설명하는 많은 정보가 있으므로 여기에서 자세한 설명하지는 않겠습니다. 높은 수준의 아이디어는 이러한 각 패턴이 컴포지션 함수와 비교할 때 각각의 단점이 있다는 것입니다.
 
-- Properties exposed to the template have clear sources since they are values returned from composition functions.
-- Returned values from composition functions can be arbitrarily named so there is no namespace collision.
-- There are no unnecessary component instances created just for logic reuse.
+> - Unclear sources for properties exposed on the render context. For example, when reading the template of a component using multiple mixins, it can be difficult to tell from which mixin a specific property was injected from.
+> - Namespace clashing. Mixins can potentially clash on property and method names, while HOCs can clash on expected prop names.
+> - Performance. HOCs and renderless components require extra stateful component instances that come at a performance cost.
+>
 
-### Usage Alongside Existing API
+- 렌더링 컨텍스트에 노출된 속성의 소스가 명확하지 않습니다. 예를 들어 여러 믹스인을 사용하여 컴포넌트의 템플릿을 읽을 때 특정 속성을 주입한 믹스인을 구분하기가 어려울 수 있습니다.
+- 네임 스페이스 충돌. 믹스인은 속성 및 메서드 이름과 충돌할 가능성이 있는 반면 HOC는 prop 이름과 충돌 할 수 있습니다.
+- 성능. HOC 및 렌더리스 컴포넌트에는 성능 비용이 드는 추가 상태 저장 컴포넌트 인스턴스가 필요합니다.
 
-The Composition API can be used alongside the existing options-based API.
+> In comparison, with Composition API:
 
-- The Composition API is resolved before 2.x options (`data`, `computed` & `methods`) and will have no access to the properties defined by those options.
-- Properties returned from `setup()` will be exposed on `this` and will be accessible inside 2.x options.
+Composition API와 비교하면 다음과 같습니다.
 
-### Plugin Development
+> - Properties exposed to the template have clear sources since they are values returned from composition functions.
+> - Returned values from composition functions can be arbitrarily named so there is no namespace collision.
+> - There are no unnecessary component instances created just for logic reuse.
+>
 
-Many Vue plugins today inject properties onto `this`. For example, Vue Router injects `this.$route` and `this.$router`, and Vuex injects `this.$store`. This has made type inference tricky since each plugin requires the user to augment the Vue typing for injected properties.
+- 템플릿에 노출된 속성은 컴포지션 함수에서 반환된 값이므로 명확한 소스를 갖습니다.
+- 컴포지션 함수에서 반환된 값의 이름을 임의로 지정할 수 있으므로 네임 스페이스 충돌이 없습니다.
+- 로직 재사용을 위해 생성된 불필요한 컴포넌트 인스턴스가 없습니다.
 
-When using the Composition API, there is no `this`. Instead, plugins will leverage [`provide` and `inject`](https://vue-composition-api-rfc.netlify.com/api.html#provide-inject) internally and expose a composition function. The following is hypothetical code for a plugin:
+### 기존 API와 함께 사용(Usage Alongside Existing API)
+
+> The Composition API can be used alongside the existing options-based API.
+
+Composition API는 기존 옵션 기반 API와 함께 사용할 수 있습니다.
+
+> - The Composition API is resolved before 2.x options (`data`, `computed` & `methods`) and will have no access to the properties defined by those options.
+> - Properties returned from `setup()` will be exposed on `this` and will be accessible inside 2.x options.
+>
+
+- Composition API는 2.x 옵션 (`data`, `computed` & `methods`) 이전에 해결되었으며 해당 옵션으로 정의된 속성에 접근할 수 없습니다.
+- `setup()` 에서 반환된 속성은 `this`에 노출되며 2.x 옵션 내에서 접근할 수 있습니다.
+
+### 플러그인 개발(Plugin Development)
+
+> Many Vue plugins today inject properties onto `this`. For example, Vue Router injects `this.$route` and `this.$router`, and Vuex injects `this.$store`. This has made type inference tricky since each plugin requires the user to augment the Vue typing for injected properties.
+
+오늘날 많은 Vue 플러그인은 `this` 에 속성을 주입합니다. 예를 들어 Vue Router는 `this.$route`와 `this.$router` 를 주입하고 Vuex는 `this.$store`를 주입합니다. 각 플러그인은 사용자가 주입된 속성에 대한 Vue 타이핑을 강화해야 하기 때문에 타입 추런이 까다로워졌습니다.
+
+> When using the Composition API, there is no `this`. Instead, plugins will leverage [`provide` and `inject`](https://vue-composition-api-rfc.netlify.com/api.html#provide-inject) internally and expose a composition function. The following is hypothetical code for a plugin:
+
+Composition API를 사용할 때는 `this` 가 없습니다. 대신 플러그인 내부적으로 [`provide`와 `inject`](https://vue-composition-api-rfc.netlify.com/api.html#provide-inject) 를 활용하고 컴포지션 함수를 노출합니다. 다음은 플러그인에 대한 가상 코드입니다.
 
 ```js
 const StoreSymbol = Symbol()
@@ -680,7 +712,9 @@ export function useStore() {
 }
 ```
 
-And in consuming code:
+> And in consuming code:
+
+그리고 코드를 소비 할 때:
 
 ```js
 // provide store at component root
@@ -699,7 +733,9 @@ const Child = {
 }
 ```
 
-Note the store can also be provided via the app-level provide proposed in the [Global API change RFC](https://github.com/vuejs/rfcs/blob/master/active-rfcs/0009-global-api-change.md#provide--inject), but the `useStore` style API in the consuming component would be the same.
+> Note the store can also be provided via the app-level provide proposed in the [Global API change RFC](https://github.com/vuejs/rfcs/blob/master/active-rfcs/0009-global-api-change.md#provide--inject), but the `useStore` style API in the consuming component would be the same.
+
+[Global API change RFC](https://github.com/vuejs/rfcs/blob/master/active-rfcs/0009-global-api-change.md#provide--inject)에 제안된 앱 레벨 제공을 통해 스토어를 제공할 수도 있습니다. 그러나 사용측 컴포넌트의 `useStore` 스타일 API는 동일합니다.
 
 
 
