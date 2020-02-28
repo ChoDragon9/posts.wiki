@@ -1,4 +1,4 @@
-> [Composition API RFC](https://vue-composition-api-rfc.netlify.com/)
+> [Composition API RFC](https://vue-composition-api-rfc.netlify.com/) 번역 문서입니다.
 
 ### 기초 예제(Basic example)
 ```html
@@ -32,7 +32,6 @@ export default {
 ```
 
 ### 문제점(Drawbacks)
-> https://vue-composition-api-rfc.netlify.com/#drawbacks 번역 문서
 
 #### Refs 도입의 오버헤드(Overhead of Introducing Refs)
 
