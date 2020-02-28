@@ -125,7 +125,7 @@ This is the very essence of Vue's reactivity system. When you return an object f
 
 > `watchEffect` is similar to the 2.x `watch` option, but it doesn't require separating the watched data source and the side effect callback. Composition API also provides a `watch` function that behaves exactly the same as the 2.x option.
 
-> `watchEffect` 는 2.x `watch` 옵션과 유사하지만 감시된 데이터 소스와 부작용 콜백을 분리할 필요가 없습니다. Composition API는 2.x 옵션과 정확히 동일한 동작을 하는 `watch` 기능을 제공합니다.
+> `watchEffect` 는 2.x `watch` 옵션과 유사하지만 감시된 데이터 소스와 부수효과 콜백을 분리할 필요가 없습니다. Composition API는 2.x 옵션과 정확히 동일한 동작을 하는 `watch` 기능을 제공합니다.
 
 >  Continuing the above example, this is how we would handle user input:
 
