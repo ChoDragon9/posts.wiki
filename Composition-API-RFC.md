@@ -18,8 +18,8 @@ Ref는 기술적으로 이 제안에서 소개된 유일한 새로운 개념이�
 > 2. Reading and mutating refs are more verbose than working with plain values due to the need for `.value`. <br><br>
 >    Some have suggested compile-time syntax sugar (similar to Svelte 3) to solve this. While it is technically feasible, we do not believe it would make sense as the default for Vue (as discussed in Comparison with Svelte). That said, this is technically feasible in userland as a Babel plugin.
 
-2. `refs`를 읽고 변경하는 것은 `.value`가 필요하기 때문에 일반값으로 작업하는 것보다 더 장황합니다. <br><br>
-   Some have suggested compile-time syntax sugar (similar to Svelte 3) to solve this. While it is technically feasible, we do not believe it would make sense as the default for Vue (as discussed in Comparison with Svelte). That said, this is technically feasible in userland as a Babel plugin.
+2. `refs`를 읽고 변경하는 것은 `.value`가 필요하기 때문에 일반값으로 작업하는 것보다 더 장황하다. <br><br>
+   일부는 이것을 해결하기 위해 컴파일 타임 신텍스 슈거(Svelte 3와 유사)을 제안했다. 기술적으로 실현 가능하지만 Vue의 기본값으로 의미가 있다고 생각하지 않는다(Svelte와 비교에서 논의 됨). 즉, 이것은 Userland에서 Babel 플러그인으로 기술적으로 가능하다.
 
 > We have discussed whether it is possible to completely avoid the Ref concept and use only reactive objects, however:
 
