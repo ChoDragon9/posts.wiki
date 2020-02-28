@@ -29,7 +29,7 @@ Ref는 기술적으로 이 제안에서 소개된 유일한 새로운 개념입�
 > - Composition functions expecting or returning only primitive types also need to wrap the value in an object just for reactivity's sake. It's very likely that users will end up inventing their own Ref like patterns (and causing ecosystem fragmentation) if there is not a standard implementation provided by the framework.
 
 - 계산된 게터는 기본 유형을 반환 할 수 있으므로 Ref와 유사한 컨테이너는 피할수 없습니다.
-- 프리미티브 타입만 예상하거나 반환하는 컴포지션 함수는 반응성을 위해 오브젝트의 값을 랩핑해야 합니다.
+- 프리미티브 타입만 예상하거나 반환하는 컴포지션 함수는 반응성을 위해 객체의 값을 랩핑해야 합니다.
 
 #### Ref vs. Reactive
 
@@ -53,7 +53,7 @@ function updatePosition(e) {
 
 // --- 비교해서 ---
 
-// 두번째 스타일: 단일 오브젝트
+// 두번째 스타일: 단일 객체
 const pos = {
   x: 0,
   y: 0
@@ -73,10 +73,10 @@ function updatePosition(e) {
 
 > However, the problem with going `reactive`-only is that the consumer of a composition function must keep the reference to the returned object at all times in order to retain reactivity. The object cannot be destructured or spread:
 
-하지만 `reactive`만 사용하는 문제는 컴포지션 함수의 사용측에서 반응성을 유지하기 위해 항상 반환된 객체에 대한 참조를 유지해야 한다는 것입니다. 오브젝트를 구조화하거나 펼칠 수 없습니다.
+하지만 `reactive`만 사용하는 문제는 컴포지션 함수의 사용측에서 반응성을 유지하기 위해 항상 반환된 객체에 대한 참조를 유지해야 한다는 것입니다. 객체를 해체하거나 펼칠 수 없습니다.
 
 ```js
-// composition function
+// 컴포지션 함수
 function useMousePosition() {
   const pos = reactive({
     x: 0,
@@ -87,24 +87,23 @@ function useMousePosition() {
   return pos
 }
 
-// consuming component
+// 사용측 컴포넌트
 export default {
   setup() {
-    // reactivity lost!
+    // 반응성 손실됨!
     const { x, y } = useMousePosition()
     return {
       x,
       y
     }
 
-    // reactivity lost!
+    // 반응성 손실됨!
     return {
       ...useMousePosition()
     }
 
-    // this is the only way to retain reactivity.
-    // you must return `pos` as-is and reference x and y as `pos.x` and `pos.y`
-    // in the template.
+    // 이것이 반응성을 유지하는 유일한 방법입니다.
+    // pos를 있는 그대로 반환하고 x와 y를 pos.x와 pos.y로 탬플릿에서 참조해야 합니다.
     return {
       pos: useMousePosition()
     }
@@ -141,7 +140,7 @@ const { x, y } = useMousePosition()
 
 > 2. Use `reactive` whenever you can, and remember to use `toRefs` when returning reactive objects from composition functions. This reduces the mental overhead of refs but does not eliminate the need to be familiar with the concept.
 
-2. 가능하면 `reactive`를 사용하고 컴포지션 함수에서 반응형 오브젝트를 반환할 때 `toRefs`를 사용해야합니다. 이렇게 하면 `refs`의 정신적인 오버헤드가 줄어들지만 개념에 익숙해질 필요는 없습니다.
+2. 가능하면 `reactive`를 사용하고 컴포지션 함수에서 반응형 객체를 반환할 때 `toRefs`를 사용해야합니다. 이렇게 하면 `refs`의 정신적인 오버헤드가 줄어들지만 개념에 익숙해질 필요는 없습니다.
 
 > At this stage, we believe it is too early to mandate a best practice on `ref` vs. `reactive`. We recommend you to go with the style that aligns with your mental model better from the two options above. We will be collecting real world user feedback and eventually provide more definitive guidance on this topic.
 
