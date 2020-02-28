@@ -121,7 +121,9 @@ watchEffect(() => {
 
 `watchEffect` 는 원하는 부수효과를 적용하는 함수를 기대합니다 (이 경우 `innerHTML` 설정). 함수를 즉시 실행하고 실행 중에 사용한 모든 반응 상태 속성을 종속성으로 추적합니다. 여기서 `state.count` 는 초기 실행 후이 감시자에 대한 종속성으로 추적됩니다. 앞으로 `state.count` 가 변경되면 내부 함수가 다시 실행됩니다.
 
-This is the very essence of Vue's reactivity system. When you return an object from `data()` in a component, it is internally made reactive by `reactive()`. The template is compiled into a render function (think of it as a more efficient `innerHTML`) that makes use of these reactive properties.
+> This is the very essence of Vue's reactivity system. When you return an object from `data()` in a component, it is internally made reactive by `reactive()`. The template is compiled into a render function (think of it as a more efficient `innerHTML`) that makes use of these reactive properties.
+
+이것이 Vue의 반응형 시스템의 핵심입니다. 컴포넌트의 `data()`에서 객체를 반환하면 내부적으로 `reactive()`에 의해 반응이 이루어집니다. 템플릿은 이러한 반응형 속성을 사용하는 렌더링 함수 (보다 효율적인 `innerHTML`로 생각)로 컴파일 됩니다.
 
 > `watchEffect` is similar to the 2.x `watch` option, but it doesn't require separating the watched data source and the side effect callback. Composition API also provides a `watch` function that behaves exactly the same as the 2.x option.
 
