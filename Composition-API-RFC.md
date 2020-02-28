@@ -36,6 +36,12 @@ export default {
 </script>
 ```
 
+### [Motivation](https://vue-composition-api-rfc.netlify.com/#motivation)
+> 번역중
+
+### [Detailed Design](https://vue-composition-api-rfc.netlify.com/#detailed-design)
+> 번역중
+
 ### 문제점(Drawbacks)
 
 #### Refs 도입의 오버헤드(Overhead of Introducing Refs)
@@ -224,3 +230,9 @@ const { x, y } = useMousePosition()
 >  Any JavaScript program starts with an entry file (think of it as the `setup()` for a program). We organize the program by splitting it into functions and modules based on logical concerns. The Composition API enables us to do the same for Vue component code. In other words, skills in writing well-organized JavaScript code translates directly into skills of writing well-organized Vue code when using the Composition API.
 
 모든 JavaScript 프로그램은 엔트리 파일로 시작합니다(프로그램의 경우 `setup()` 이라고 생각하십시오). 논리적인 관심사에 따라 프로그램을 기능과 모듈로 분할하여 프로그램을 구성합니다. Composition API를 사용하면 Vue 구성 요소 코드에 대해서도 동일한 작업을 수행 할 수 있습니다. 다시 말해, 잘 구성된 JavaScript 코드 작성 기술은 Composition API를 사용할 때 잘 구성된 Vue 코드 작성 기술로 직접 변환됩니다.
+
+### [Adoption strategy](https://vue-composition-api-rfc.netlify.com/#adoption-strategy)
+> 번역중
+
+### [Appendix](https://vue-composition-api-rfc.netlify.com/#appendix)
+> 번역중
