@@ -1,5 +1,36 @@
 > [Composition API RFC](https://vue-composition-api-rfc.netlify.com/)
 
+### 기초 예제(Basic example)
+```html
+<template>
+  <button @click="increment">
+    Count is: {{ state.count }}, double is: {{ state.double }}
+  </button>
+</template>
+
+<script>
+import { reactive, computed } from 'vue'
+
+export default {
+  setup() {
+    const state = reactive({
+      count: 0,
+      double: computed(() => state.count * 2)
+    })
+
+    function increment() {
+      state.count++
+    }
+
+    return {
+      state,
+      increment
+    }
+  }
+}
+</script>
+```
+
 ### 문제점(Drawbacks)
 > https://vue-composition-api-rfc.netlify.com/#drawbacks 번역 문서
 
