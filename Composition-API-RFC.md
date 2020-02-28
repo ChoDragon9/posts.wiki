@@ -258,9 +258,9 @@ console.log(count.value) // 1
 
 #### 참조 언래핑(Ref Unwrapping)
 
-> We can expose a ref as a property on the render context. Internally, Vue will perform special treatment for refs so that when a ref is encountered on the render context, the context directly exposes its inner value. This means in the template, we can directly write `{{ count }}` instead of `{{ count.value }}`.
+> We can expose a ref as a property on the render context. Internally, Vue will perform special treatment for refs so that when a ref is encountered on the render context, the context directly exposes its inner value. This means in the template, we can directly write `count` instead of `count.value`.
 
-렌더 컨텍스트에서 ref를 속성으로 노출 할 수 있습니다. 내부적으로  Vue는 렌더 컨텍스트에서 ref가 발생할 때 컨텍스트가 내부값을 직접 노출하도록 ref에 대해 특별한 처리를 수행합니다. 이는 템플릿에서 `{{count.value}}` 대신 `{{count}}` 를 직접 쓸 수 있음을 의미합니다.
+렌더 컨텍스트에서 ref를 속성으로 노출 할 수 있습니다. 내부적으로  Vue는 렌더 컨텍스트에서 ref가 발생할 때 컨텍스트가 내부값을 직접 노출하도록 ref에 대해 특별한 처리를 수행합니다. 이는 템플릿에서 `count.value` 대신 `count` 를 직접 쓸 수 있음을 의미합니다.
 
 > Here's a version of the same counter example, using `ref` instead of `reactive`:
 
