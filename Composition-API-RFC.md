@@ -1,4 +1,9 @@
-> [Composition API RFC](https://vue-composition-api-rfc.netlify.com/)을 번역한 포스트입니다.
+> Composition API 학습을 위해 [Composition API RFC](https://vue-composition-api-rfc.netlify.com/)을 번역한 포스트입니다.
+
+### 요약(Summary)
+> Introducing the Composition API: a set of additive, function-based APIs that allow flexible composition of component logic.
+
+컴포지션 API 소개: 컴포넌트 로직을 유연하게 구성할 수 있는 부가적인 함수기반 API 세트입니다.
 
 ### 기초 예제(Basic example)
 ```html
