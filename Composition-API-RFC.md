@@ -211,7 +211,7 @@ const { x, y } = useMousePosition()
 > - IDE extension that automatically generates the return statement based on variables declared in `setup()`
 > - Babel plugin that implicitly generates and inserts the return statement
 
--  `setup()` 에 선언된 변수를 기반으로 반환문을 자동으로 생성하는 IDE 확장
+- `setup()` 에 선언된 변수를 기반으로 반환문을 자동으로 생성하는 IDE 익스텐션
 - 암시적으로 반환문을 생성하고 삽입하는 Babel 플러그인
 
 ### 유연성이 높을수록 더 많은 훈련이 필요합니다(More Flexibility Requires More Discipline)
