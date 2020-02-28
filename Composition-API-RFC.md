@@ -82,9 +82,11 @@ export default {
 
 여기에서 제안되는 API는 새로운 개념을 도입하는 대신 반응 상태 생성 및 관찰과 같은 Vue의 핵심 기능을 독립형 함수로 노출하는 것에 관한 것입니다. 여기서는 가장 기본적인 API를 소개하고 컴포넌트 로직을 표현하기 위해 2.x 옵션 대신 사용하는 방법을 소개합니다. 이 섹션은 기본 아이디어를 소개하는 데 중점을 두므로 각 API에 대한 자세한 내용은 다루지 않습니다. 전체 API 사용은 [API Reference](https://vue-composition-api-rfc.netlify.com/api) 섹션에서 확인할 수 있습니다.
 
-#### Reactive State and Side Effects
+#### 반응형 상태와 부수효과(Reactive State and Side Effects)
 
-Let's start with a simple task: declaring some reactive state.
+> Let's start with a simple task: declaring some reactive state.
+
+간단한 작업부터 시작하겠습니다: 일부 반응 상태 선언.
 
 ```js
 import { reactive } from 'vue'
@@ -95,9 +97,13 @@ const state = reactive({
 })
 ```
 
-`reactive` is the equivalent of the current `Vue.observable()` API in 2.x, renamed to avoid confusion with RxJS observables. Here, the returned `state` is a reactive object that all Vue users should be familiar with.
+> `reactive` is the equivalent of the current `Vue.observable()` API in 2.x, renamed to avoid confusion with RxJS observables. Here, the returned `state` is a reactive object that all Vue users should be familiar with.
 
-The essential use case for reactive state in Vue is that we can use it during render. Thanks to dependency tracking, the view automatically updates when reactive state changes. Rendering something in the DOM is considered a "side effect": our program is modifying state external to the program itself (the DOM). To apply and *automatically re-apply* a side effect based on reactive state, we can use the `watchEffect` API:
+`reactive` 는 2.x의 현재 `Vue.observable()` API와 동일하며 RxJS Observables과 혼동되지 않도록 이름을 변경되었습니다. 여기서 반환된 상태는 모든 Vue 사용자에게 친숙해야 하는 반응형 객체입니다.
+
+> The essential use case for reactive state in Vue is that we can use it during render. Thanks to dependency tracking, the view automatically updates when reactive state changes. Rendering something in the DOM is considered a "side effect": our program is modifying state external to the program itself (the DOM). To apply and *automatically re-apply* a side effect based on reactive state, we can use the `watchEffect` API:
+
+Vue에서 반응형 상태의 필수 사용 사례는 렌더링 중에 사용할 수 있다는 것입니다. 종속성 추적 덕분에 반응형 사태가 변경 될 때 뷰가 자동으로 업데이트됩니다. DOM에서 무언가를 렌더링하는 것은 "부수효과"로 간주됩니다: 우리의 프로그램은 프로그램 자체(DOM) 외부의 상태를 수정하고 있습니다. 반응형 상태에 따라 부수효과를 적용하고 자동으로 다시 적용하려면 `watchEffect` API를 사용할 수 있습니다.
 
 ```js
 import { reactive, watchEffect } from 'vue'
@@ -111,13 +117,19 @@ watchEffect(() => {
 })
 ```
 
-`watchEffect` expects a function that applies the desired side effect (in this case, setting `innerHTML`). It executes the function immediately, and tracks all the reactive state properties it used during the execution as dependencies. Here, `state.count` would be tracked as a dependency for this watcher after the initial execution. When `state.count` is mutated at a future time, the inner function will be executed again.
+> `watchEffect` expects a function that applies the desired side effect (in this case, setting `innerHTML`). It executes the function immediately, and tracks all the reactive state properties it used during the execution as dependencies. Here, `state.count` would be tracked as a dependency for this watcher after the initial execution. When `state.count` is mutated at a future time, the inner function will be executed again.
+
+`watchEffect` 는 원하는 부수효과를 적용하는 함수를 기대합니다 (이 경우 `innerHTML` 설정). 함수를 즉시 실행하고 실행 중에 사용한 모든 반응 상태 속성을 종속성으로 추적합니다. 여기서 `state.count` 는 초기 실행 후이 감시자에 대한 종속성으로 추적됩니다. 앞으로 `state.count` 가 변경되면 내부 함수가 다시 실행됩니다.
 
 This is the very essence of Vue's reactivity system. When you return an object from `data()` in a component, it is internally made reactive by `reactive()`. The template is compiled into a render function (think of it as a more efficient `innerHTML`) that makes use of these reactive properties.
 
 > `watchEffect` is similar to the 2.x `watch` option, but it doesn't require separating the watched data source and the side effect callback. Composition API also provides a `watch` function that behaves exactly the same as the 2.x option.
 
-Continuing the above example, this is how we would handle user input:
+> `watchEffect` 는 2.x `watch` 옵션과 유사하지만 감시된 데이터 소스와 부작용 콜백을 분리할 필요가 없습니다. Composition API는 2.x 옵션과 정확히 동일한 동작을 하는 `watch` 기능을 제공합니다.
+
+>  Continuing the above example, this is how we would handle user input:
+
+위의 예제를 계속하면 사용자 입력을 처리하는 방법입니다.
 
 ```js
 function increment() {
@@ -127,7 +139,9 @@ function increment() {
 document.body.addEventListener('click', increment)
 ```
 
-But with Vue's templating system we don't need to wrangle with `innerHTML` or manually attaching event listeners. Let's simplify the example with a hypothetical `renderTemplate` method so we can focus on the reactivity side:
+> But with Vue's templating system we don't need to wrangle with `innerHTML` or manually attaching event listeners. Let's simplify the example with a hypothetical `renderTemplate` method so we can focus on the reactivity side:
+
+그러나 Vue의 템플릿 시스템을 사용하면 `innerHTML` 이나 수동으로 이벤트 리스너를 연결할 필요가 없습니다. 가상의 `renderTemplate` 메소드를 사용하여 예제를 단순화하여 반응성 측면에 집중할 수 있습니다.
 
 ```js
 import { reactive, watchEffect } from 'vue'
@@ -154,9 +168,11 @@ watchEffect(() => {
 })
 ```
 
-#### Computed State and Refs
+#### 계산된 상태와 Refs(Computed State and Refs)
 
-Sometimes we need state that depends on other state - in Vue this is handled with *computed properties*. To directly create a computed value, we can use the `computed` API:
+> Sometimes we need state that depends on other state - in Vue this is handled with *computed properties*. To directly create a computed value, we can use the `computed` API:
+
+때때로 우리는 다른 상태에 의존하는 상태가 필요합니다. Vue에서는 *계산된 속성* 으로 처리 됩니다. 계산된 값을 직접 생성하기 위해 `computed` API를 사용할 수 있습니다 :
 
 ```js
 import { reactive, computed } from 'vue'
@@ -168,10 +184,12 @@ const state = reactive({
 const double = computed(() => state.count * 2)
 ```
 
-What is `computed` returning here? If we take a guess at how `computed` is implemented internally, we might come up with something like this:
+> What is `computed` returning here? If we take a guess at how `computed` is implemented internally, we might come up with something like this:
+
+`computed` 란 무엇입니까? 내부에서 `computed` 이 어떻게 구현되는 지 추측하면 다음과 같은 결과가 나올 수 있습니다.
 
 ```js
-// simplified pseudo code
+// 단순화된 의사 코드
 function computed(getter) {
   let value
   watchEffect(() => {
@@ -181,12 +199,16 @@ function computed(getter) {
 }
 ```
 
-But we know this won't work: if `value` is a primitive type like `number`, its connection to the update logic inside `computed` will be lost once it's returned. This is because JavaScript primitive types are passed by value, not by reference:
+> But we know this won't work: if `value` is a primitive type like `number`, its connection to the update logic inside `computed` will be lost once it's returned. This is because JavaScript primitive types are passed by value, not by reference:
 
-The same problem would occur when a value is assigned to an object as a property. A reactive value wouldn't be very useful if it cannot retain its reactivity when assigned as a property or returned from functions. In order to make sure we can always read the latest value of a computation, we need to wrap the actual value in an object and return that object instead:
+그러나 우리는 이것이 작동하지 않는다는 것을 압니다: 만약 `value` 가 `number` 와 같은 프리미티브 타입이라면, `computed` 내부의 업데이트 로직에 대한 연결은 반환되면 손실 될 것입니다. 이는 JavaScript 프리미티브 타입이 참조가 아닌 값으로 전달되기 때문입니다.
+
+> The same problem would occur when a value is assigned to an object as a property. A reactive value wouldn't be very useful if it cannot retain its reactivity when assigned as a property or returned from functions. In order to make sure we can always read the latest value of a computation, we need to wrap the actual value in an object and return that object instead:
+
+값이 객체에 속성으로 할당 될 때도 같은 문제가 발생합니다. 반응형 값은 속성으로 할당되거나 함수에서 반환 될 때 반응성을 유지할 수 없는 경우가 그다지 유용하지 않습니다. 항상 최신 계산값을 읽을 수 있게 하려면 실제 값을 객체에 래핑하고 대신 해당 객체를 반환해야 합니다.
 
 ```js
-// simplified pseudo code
+// 단순화된 의사 코드
 function computed(getter) {
   const ref = {
     value: null
@@ -198,7 +220,9 @@ function computed(getter) {
 }
 ```
 
-In addition, we also need to intercept read / write operations to the object's `.value` property to perform dependency tracking and change notification (code omitted here for simplicity). Now we can pass the computed value around by reference, without worrying about losing reactivity. The trade-off is that in order to retrieve the latest value, we now need to access it via `.value`:
+> In addition, we also need to intercept read / write operations to the object's `.value` property to perform dependency tracking and change notification (code omitted here for simplicity). Now we can pass the computed value around by reference, without worrying about losing reactivity. The trade-off is that in order to retrieve the latest value, we now need to access it via `.value`:
+
+또한 의존성 추적 및 변경 알림을 수행하기 위해 객체의 `.value` 속성에 대한 읽기/쓰기 작업을 가로 챌 필요가 있습니다 (간단하게 하기 위해 코드를 생략). 이제 반응성 손실에 대한 걱정없이 계산된 값을 참조로 전달할 수 있습니다. 단점은 최신값을 검색하기 위해  이제 `.value` 를 통해 값을 접근해야 한다는 것입니다.
 
 ```js
 const double = computed(() => state.count * 2)
@@ -210,11 +234,17 @@ watchEffect(() => {
 state.count++ // -> 2
 ```
 
-**Here double is an object that we call a "ref", as it serves as a reactive reference to the internal value it is holding.**
+> **Here double is an object that we call a "ref", as it serves as a reactive reference to the internal value it is holding.**
+
+여기에서 double은 보유하고 있는 내부값에 대한 반응성 참조로 사용되므로 "ref"라고 하는 객체입니다.
 
 > You might be aware that Vue already has the concept of "refs", but only for referencing DOM elements or component instances in templates ("template refs"). Check out [this](https://vue-composition-api-rfc.netlify.com/api.html#template-refs) to see how the new refs system can be used for both logical state and template refs.
 
-In addition to computed refs, we can also directly create plain mutable refs using the `ref` API:
+> Vue에는 이미 "refs"라는 개념이 있지만 템플릿에서 DOM 요소 또는 컴포넌트 인스턴스를 참조하는 경우에만 해당됩니다 ("template refs"). [여기](https://vue-composition-api-rfc.netlify.com/api.html#template-refs)에서 새로운 refs 시스템이 논리적인 상태 및 템플릿 refs에 어떻게 사용 될 수 있는 지 확인하십시오.
+
+> In addition to computed refs, we can also directly create plain mutable refs using the `ref` API:
+
+계단된 refs외에, `ref` API를 사용하여 일반 가변 참조를 직접 만들 수도 있습니다.
 
 ```js
 const count = ref(0)
