@@ -74,8 +74,540 @@ export default {
 
 이에 비해서, 이 RFC에서 제안 된 API는 대부분 자연스럽게 친숙한 일반 변수와 함수를 사용합니다. 제안 된 API로 작성된 코드는 메뉴얼 타입 힌트가 거의 필요없는 완전한 타입 추론을 즐길 수 있습니다. 이는 제안 된 API로 작성된 코드가 TypeScript와 일반 JavaScript에서 거의 동일하게 보일 것이므로 TypeScript가 아닌 사용자도 더 나은 IDE 지원을 위해 타이핑을 활용할 수 있다는 것을 의미합니다.
 
-## [Detailed Design](https://vue-composition-api-rfc.netlify.com/#detailed-design)
-> 번역중
+## 상세 설계(Detailed Design)
+
+### API 소개(API Introduction)
+
+> Instead of bringing in new concepts, the APIs being proposed here are more about exposing Vue's core capabilities - such as creating and observing reactive state - as standalone functions. Here we will introduce a number of the most fundamental APIs and how they can be used in place of 2.x options to express in-component logic. Note this section focuses on introducing the basic ideas so it does not go into full details for each API. Full API specs can be found in the [API Reference](https://vue-composition-api-rfc.netlify.com/api) section.
+
+여기에서 제안되는 API는 새로운 개념을 도입하는 대신 반응 상태 생성 및 관찰과 같은 Vue의 핵심 기능을 독립형 함수로 노출하는 것에 관한 것입니다. 여기서는 가장 기본적인 API를 소개하고 컴포넌트 로직을 표현하기 위해 2.x 옵션 대신 사용하는 방법을 소개합니다. 이 섹션은 기본 아이디어를 소개하는 데 중점을 두므로 각 API에 대한 자세한 내용은 다루지 않습니다. 전체 API 사용은 [API Reference](https://vue-composition-api-rfc.netlify.com/api) 섹션에서 확인할 수 있습니다.
+
+#### Reactive State and Side Effects
+
+Let's start with a simple task: declaring some reactive state.
+
+```js
+import { reactive } from 'vue'
+
+// reactive state
+const state = reactive({
+  count: 0
+})
+```
+
+`reactive` is the equivalent of the current `Vue.observable()` API in 2.x, renamed to avoid confusion with RxJS observables. Here, the returned `state` is a reactive object that all Vue users should be familiar with.
+
+The essential use case for reactive state in Vue is that we can use it during render. Thanks to dependency tracking, the view automatically updates when reactive state changes. Rendering something in the DOM is considered a "side effect": our program is modifying state external to the program itself (the DOM). To apply and *automatically re-apply* a side effect based on reactive state, we can use the `watchEffect` API:
+
+```js
+import { reactive, watchEffect } from 'vue'
+
+const state = reactive({
+  count: 0
+})
+
+watchEffect(() => {
+  document.body.innerHTML = `count is ${state.count}`
+})
+```
+
+`watchEffect` expects a function that applies the desired side effect (in this case, setting `innerHTML`). It executes the function immediately, and tracks all the reactive state properties it used during the execution as dependencies. Here, `state.count` would be tracked as a dependency for this watcher after the initial execution. When `state.count` is mutated at a future time, the inner function will be executed again.
+
+This is the very essence of Vue's reactivity system. When you return an object from `data()` in a component, it is internally made reactive by `reactive()`. The template is compiled into a render function (think of it as a more efficient `innerHTML`) that makes use of these reactive properties.
+
+> `watchEffect` is similar to the 2.x `watch` option, but it doesn't require separating the watched data source and the side effect callback. Composition API also provides a `watch` function that behaves exactly the same as the 2.x option.
+
+Continuing the above example, this is how we would handle user input:
+
+```js
+function increment() {
+  state.count++
+}
+
+document.body.addEventListener('click', increment)
+```
+
+But with Vue's templating system we don't need to wrangle with `innerHTML` or manually attaching event listeners. Let's simplify the example with a hypothetical `renderTemplate` method so we can focus on the reactivity side:
+
+```js
+import { reactive, watchEffect } from 'vue'
+
+const state = reactive({
+  count: 0
+})
+
+function increment() {
+  state.count++
+}
+
+const renderContext = {
+  state,
+  increment
+}
+
+watchEffect(() => {
+  // hypothetical internal code, NOT actual API
+  renderTemplate(
+    `<button @click="increment">{{ state.count }}</button>`,
+    renderContext
+  )
+})
+```
+
+#### Computed State and Refs
+
+Sometimes we need state that depends on other state - in Vue this is handled with *computed properties*. To directly create a computed value, we can use the `computed` API:
+
+```js
+import { reactive, computed } from 'vue'
+
+const state = reactive({
+  count: 0
+})
+
+const double = computed(() => state.count * 2)
+```
+
+What is `computed` returning here? If we take a guess at how `computed` is implemented internally, we might come up with something like this:
+
+```js
+// simplified pseudo code
+function computed(getter) {
+  let value
+  watchEffect(() => {
+    value = getter()
+  })
+  return value
+}
+```
+
+But we know this won't work: if `value` is a primitive type like `number`, its connection to the update logic inside `computed` will be lost once it's returned. This is because JavaScript primitive types are passed by value, not by reference:
+
+The same problem would occur when a value is assigned to an object as a property. A reactive value wouldn't be very useful if it cannot retain its reactivity when assigned as a property or returned from functions. In order to make sure we can always read the latest value of a computation, we need to wrap the actual value in an object and return that object instead:
+
+```js
+// simplified pseudo code
+function computed(getter) {
+  const ref = {
+    value: null
+  }
+  watchEffect(() => {
+    ref.value = getter()
+  })
+  return ref
+}
+```
+
+In addition, we also need to intercept read / write operations to the object's `.value` property to perform dependency tracking and change notification (code omitted here for simplicity). Now we can pass the computed value around by reference, without worrying about losing reactivity. The trade-off is that in order to retrieve the latest value, we now need to access it via `.value`:
+
+```js
+const double = computed(() => state.count * 2)
+
+watchEffect(() => {
+  console.log(double.value)
+}) // -> 0
+
+state.count++ // -> 2
+```
+
+**Here double is an object that we call a "ref", as it serves as a reactive reference to the internal value it is holding.**
+
+> You might be aware that Vue already has the concept of "refs", but only for referencing DOM elements or component instances in templates ("template refs"). Check out [this](https://vue-composition-api-rfc.netlify.com/api.html#template-refs) to see how the new refs system can be used for both logical state and template refs.
+
+In addition to computed refs, we can also directly create plain mutable refs using the `ref` API:
+
+```js
+const count = ref(0)
+console.log(count.value) // 0
+
+count.value++
+console.log(count.value) // 1
+```
+
+
+
+#### Ref Unwrapping
+
+We can expose a ref as a property on the render context. Internally, Vue will perform special treatment for refs so that when a ref is encountered on the render context, the context directly exposes its inner value. This means in the template, we can directly write `{{ count }}` instead of `{{ count.value }}`.
+
+Here's a version of the same counter example, using `ref` instead of `reactive`:
+
+```js
+import { ref, watch } from 'vue'
+
+const count = ref(0)
+
+function increment() {
+  count.value++
+}
+
+const renderContext = {
+  count,
+  increment
+}
+
+watchEffect(() => {
+  renderTemplate(
+    `<button @click="increment">{{ count }}</button>`,
+    renderContext
+  )
+})
+```
+
+In addition, when a ref is nested as a property under a reactive object, it is also automatically unwrapped on access:
+
+```js
+const state = reactive({
+  count: 0,
+  double: computed(() => state.count * 2)
+})
+
+// no need to use `state.double.value`
+console.log(state.double)
+```
+
+
+
+#### Usage in Components
+
+Our code so far already provides a working UI that can update based on user input - but the code runs only once and is not reusable. If we want to reuse the logic, a reasonable next step seems to be refactoring it into a function:
+
+```js
+import { reactive, computed, watchEffect } from 'vue'
+
+function setup() {
+  const state = reactive({
+    count: 0,
+    double: computed(() => state.count * 2)
+  })
+
+  function increment() {
+    state.count++
+  }
+
+  return {
+    state,
+    increment
+  }
+}
+
+const renderContext = setup()
+
+watchEffect(() => {
+  renderTemplate(
+    `<button @click="increment">
+      Count is: {{ state.count }}, double is: {{ state.double }}
+    </button>`,
+    renderContext
+  )
+})
+```
+
+> Note how the above code doesn't rely on the presence of a component instance. Indeed, the APIs introduced so far can all be used outside the context of components, allowing us to leverage Vue's reactivity system in a wider range of scenarios.
+
+Now if we leave the tasks of calling `setup()`, creating the watcher, and rendering the template to the framework, we can define a component with just the `setup()` function and the template:
+
+```html
+<template>
+  <button @click="increment">
+    Count is: {{ state.count }}, double is: {{ state.double }}
+  </button>
+</template>
+
+<script>
+import { reactive, computed } from 'vue'
+
+export default {
+  setup() {
+    const state = reactive({
+      count: 0,
+      double: computed(() => state.count * 2)
+    })
+
+    function increment() {
+      state.count++
+    }
+
+    return {
+      state,
+      increment
+    }
+  }
+}
+</script>
+```
+
+This is the single-file component format we are familiar with, with only the logical part (`<script>`) expressed in a different format. Template syntax remains exactly the same. `<style>` is omitted, but would also work exactly the same.
+
+#### Lifecycle Hooks
+
+So far we have covered the pure state aspect of a component: reactive state, computed state and mutating state on user input. But a component may also need to perform side effects - for example, logging to the console, sending an ajax request, or setting up an event listener on `window`. These side effects are typically performed at the following timings:
+
+- When some state changes;
+- When the component is mounted, updated or unmounted (lifecycle hooks).
+
+We know that we can use the `watchEffect` and `watch` APIs to apply side effects based on state changes. As for performing side effects in different lifecycle hooks, we can use the dedicated `onXXX` APIs (which directly mirror the existing lifecycle options):
+
+```js
+import { onMounted } from 'vue'
+
+export default {
+  setup() {
+    onMounted(() => {
+      console.log('component is mounted!')
+    })
+  }
+}
+```
+
+These lifecycle registration methods can only be used during the invocation of a `setup` hook. It automatically figures out the current instance calling the `setup` hook using internal global state. It is intentionally designed this way to reduce friction when extracting logic into external functions.
+
+> More details about these APIs can be found in the [API Reference](https://vue-composition-api-rfc.netlify.com/api). However, we recommend finishing the following sections before digging into the design details.
+
+### Code Organization
+
+At this point we have replicated the component API with imported functions, but what for? Defining components with options seems to be much more organized than mixing everything together in a big function!
+
+This is an understandable first impression. But as mentioned in the Motivations section, we believe the Composition API actually leads to *better* organized code, particularly in complex components. Here we will try to explain why.
+
+#### What is "Organized Code"?
+
+Let's take a step back and consider what we really mean when we talk about "organized code". The end goal of keeping code organized should be making the code easier to read and understand. And what do we mean by "understanding" the code? Can we really claim that we "understand" a component just because we know what options it contains? Have you ever run into a big component authored by another developer (for example [this one](https://github.com/vuejs/vue-cli/blob/a09407dd5b9f18ace7501ddb603b95e31d6d93c0/packages/@vue/cli-ui/src/components/folder/FolderExplorer.vue#L198-L404)), and have a hard time wrapping your head around it?
+
+Think about how we would walk a fellow developer through a big component like the one linked above. You will most likely start with "this component is dealing with X, Y and Z" instead of "this component has these data properties, these computed properties and these methods". When it comes to understanding a component, we care more about "what the component is trying to do" (i.e. the intentions behind the code) rather than "what options the component happens to use". While code written with options-based API naturally answers the latter, it does a rather poor job at expressing the former.
+
+#### Logical Concerns vs. Option Types
+
+Let's define the "X, Y and Z" the component is dealing with as **logical concerns**. The readability problem is typically non-present in small, single purpose components because the entire component deals with a single logical concern. However, the issue becomes much more prominent in advanced use cases. Take the [Vue CLI UI file explorer](https://github.com/vuejs/vue-cli/blob/a09407dd5b9f18ace7501ddb603b95e31d6d93c0/packages/@vue/cli-ui/src/components/folder/FolderExplorer.vue#L198-L404) as an example. The component has to deal with many different logical concerns:
+
+- Tracking current folder state and displaying its content
+- Handling folder navigation (opening, closing, refreshing...)
+- Handling new folder creation
+- Toggling show favorite folders only
+- Toggling show hidden folders
+- Handling current working directory changes
+
+Can you instantly recognize and tell these logical concerns apart by reading the options-based code? It surely is difficult. You will notice that code related to a specific logical concern is often fragmented and scattered all over the place. For example, the "create new folder" feature makes use of [two data properties](https://github.com/vuejs/vue-cli/blob/a09407dd5b9f18ace7501ddb603b95e31d6d93c0/packages/@vue/cli-ui/src/components/folder/FolderExplorer.vue#L221-L222), [one computed property](https://github.com/vuejs/vue-cli/blob/a09407dd5b9f18ace7501ddb603b95e31d6d93c0/packages/@vue/cli-ui/src/components/folder/FolderExplorer.vue#L240), and [a method](https://github.com/vuejs/vue-cli/blob/a09407dd5b9f18ace7501ddb603b95e31d6d93c0/packages/@vue/cli-ui/src/components/folder/FolderExplorer.vue#L387) - where the method is defined in a location more than a hundred lines away from the data properties.
+
+If we color-code each of these logical concerns, we notice how fragmented they are when expressed with component options:
+
+Such fragmentation is exactly what makes it difficult to understand and maintain a complex component. The forced separation via options obscures the underlying logical concerns. In addition, when working on a single logical concern we have to constantly "jump" around option blocks to find the parts related to that concern.
+
+> Note: the original code can probably be improved a few places, but we are showing it off the latest commit (as of this writing) without modification to provide an example of actual in production code we wrote ourselves.
+
+It would be much nicer if we could collocate code related to the same logical concern. And this is exactly what the Composition API enables us to do. The "create new folder" feature can be written this way:
+
+```js
+function useCreateFolder (openFolder) {
+  // originally data properties
+  const showNewFolder = ref(false)
+  const newFolderName = ref('')
+
+  // originally computed property
+  const newFolderValid = computed(() => isValidMultiName(newFolderName.value))
+
+  // originally a method
+  async function createFolder () {
+    if (!newFolderValid.value) return
+    const result = await mutate({
+      mutation: FOLDER_CREATE,
+      variables: {
+        name: newFolderName.value
+      }
+    })
+    openFolder(result.data.folderCreate.path)
+    newFolderName.value = ''
+    showNewFolder.value = false
+  }
+
+  return {
+    showNewFolder,
+    newFolderName,
+    newFolderValid,
+    createFolder
+  }
+}
+```
+
+Notice how all the logic related to the create new folder feature is now collocated and encapsulated in a single function. The function is also somewhat self-documenting due to its descriptive name. This is what we call a **composition function**. It is a recommended convention to start the function's name with `use` to indicate that it is a composition function. This pattern can be applied to all the other logical concerns in the component, resulting in a number of nicely decoupled functions:
+
+> This comparison excludes import statements and the `setup()` function. The full component re-implemented using the Composition API can be found [here](https://gist.github.com/yyx990803/8854f8f6a97631576c14b63c8acd8f2e).
+
+Code for each logical concern is now collocated together in a composition function. This greatly reduces the need for constant "jumps" when working on a large component. Composition functions can also be folded in the editor to make the component much easier to scan:
+
+```js
+export default {
+  setup() { // ...
+  }
+}
+
+function useCurrentFolderData(networkState) { // ...
+}
+
+function useFolderNavigation({ networkState, currentFolderData }) { // ...
+}
+
+function useFavoriteFolder(currentFolderData) { // ...
+}
+
+function useHiddenFolders() { // ...
+}
+
+function useCreateFolder(openFolder) { // ...
+}
+```
+
+The `setup()` function now primarily serves as an entry point where all the composition functions are invoked:
+
+```js
+export default {
+  setup () {
+    // Network
+    const { networkState } = useNetworkState()
+
+    // Folder
+    const { folders, currentFolderData } = useCurrentFolderData(networkState)
+    const folderNavigation = useFolderNavigation({ networkState, currentFolderData })
+    const { favoriteFolders, toggleFavorite } = useFavoriteFolders(currentFolderData)
+    const { showHiddenFolders } = useHiddenFolders()
+    const createFolder = useCreateFolder(folderNavigation.openFolder)
+
+    // Current working directory
+    resetCwdOnLeave()
+    const { updateOnCwdChanged } = useCwdUtils()
+
+    // Utils
+    const { slicePath } = usePathUtils()
+
+    return {
+      networkState,
+      folders,
+      currentFolderData,
+      folderNavigation,
+      favoriteFolders,
+      toggleFavorite,
+      showHiddenFolders,
+      createFolder,
+      updateOnCwdChanged,
+      slicePath
+    }
+  }
+}
+```
+
+Granted, this is code that we didn't have to write when using the options API. But note how the `setup` function almost reads like a verbal description of what the component is trying to do - this is information that was totally missing in the options-based version. You can also clearly see the dependency flow between the composition functions based on the arguments being passed around. Finally, the return statement serves as the single place to check what is exposed to the template.
+
+Given the same functionality, a component defined via options and a component defined via composition functions manifest two different ways of expressing the same underlying logic. Options-based API forces us to organize code based on *option types*, while the Composition API enables us to organize code based on *logical concerns*.
+
+### Logic Extraction and Reuse
+
+The Composition API is extremely flexible when it comes to extracting and reusing logic across components. Instead of relying on the magical `this` context, a composition function relies only on its arguments and globally imported Vue APIs. You can reuse any part of your component logic by simply exporting it as a function. You can even achieve the equivalent of `extends` by exporting the entire `setup` function of a component.
+
+Let's check out an example: tracking the mouse position.
+
+```js
+import { ref, onMounted, onUnmounted } from 'vue'
+
+export function useMousePosition() {
+  const x = ref(0)
+  const y = ref(0)
+
+  function update(e) {
+    x.value = e.pageX
+    y.value = e.pageY
+  }
+
+  onMounted(() => {
+    window.addEventListener('mousemove', update)
+  })
+
+  onUnmounted(() => {
+    window.removeEventListener('mousemove', update)
+  })
+
+  return { x, y }
+}
+```
+
+This is how a component can make use of the function:
+
+```js
+import { useMousePosition } from './mouse'
+
+export default {
+  setup() {
+    const { x, y } = useMousePosition()
+    // other logic...
+    return { x, y }
+  }
+}
+```
+
+In the Composition API version of the file explorer example, we have extracted some utility code (such as `usePathUtils` and `useCwdUtils`) into external files because we found them useful to other components.
+
+Similar logic reuse can also be achieved using existing patterns such as mixins, higher-order components or renderless components (via scoped slots). There are plenty of information explaining these patterns on the internet, so we shall not repeat them in full details here. The high level idea is that each of these patterns has respective drawbacks when compared to composition functions:
+
+- Unclear sources for properties exposed on the render context. For example, when reading the template of a component using multiple mixins, it can be difficult to tell from which mixin a specific property was injected from.
+- Namespace clashing. Mixins can potentially clash on property and method names, while HOCs can clash on expected prop names.
+- Performance. HOCs and renderless components require extra stateful component instances that come at a performance cost.
+
+In comparison, with Composition API:
+
+- Properties exposed to the template have clear sources since they are values returned from composition functions.
+- Returned values from composition functions can be arbitrarily named so there is no namespace collision.
+- There are no unnecessary component instances created just for logic reuse.
+
+### Usage Alongside Existing API
+
+The Composition API can be used alongside the existing options-based API.
+
+- The Composition API is resolved before 2.x options (`data`, `computed` & `methods`) and will have no access to the properties defined by those options.
+- Properties returned from `setup()` will be exposed on `this` and will be accessible inside 2.x options.
+
+### Plugin Development
+
+Many Vue plugins today inject properties onto `this`. For example, Vue Router injects `this.$route` and `this.$router`, and Vuex injects `this.$store`. This has made type inference tricky since each plugin requires the user to augment the Vue typing for injected properties.
+
+When using the Composition API, there is no `this`. Instead, plugins will leverage [`provide` and `inject`](https://vue-composition-api-rfc.netlify.com/api.html#provide-inject) internally and expose a composition function. The following is hypothetical code for a plugin:
+
+```js
+const StoreSymbol = Symbol()
+
+export function provideStore(store) {
+  provide(StoreSymbol, store)
+}
+
+export function useStore() {
+  const store = inject(StoreSymbol)
+  if (!store) {
+    // throw error, no store provided
+  }
+  return store
+}
+```
+
+And in consuming code:
+
+```js
+// provide store at component root
+//
+const App = {
+  setup() {
+    provideStore(store)
+  }
+}
+
+const Child = {
+  setup() {
+    const store = useStore()
+    // use the store
+  }
+}
+```
+
+Note the store can also be provided via the app-level provide proposed in the [Global API change RFC](https://github.com/vuejs/rfcs/blob/master/active-rfcs/0009-global-api-change.md#provide--inject), but the `useStore` style API in the consuming component would be the same.
+
+
 
 ## 문제점(Drawbacks)
 
