@@ -256,11 +256,15 @@ console.log(count.value) // 1
 
 
 
-#### Ref Unwrapping
+#### 참조 언래핑(Ref Unwrapping)
 
-We can expose a ref as a property on the render context. Internally, Vue will perform special treatment for refs so that when a ref is encountered on the render context, the context directly exposes its inner value. This means in the template, we can directly write `{{ count }}` instead of `{{ count.value }}`.
+> We can expose a ref as a property on the render context. Internally, Vue will perform special treatment for refs so that when a ref is encountered on the render context, the context directly exposes its inner value. This means in the template, we can directly write `{{ count }}` instead of `{{ count.value }}`.
 
-Here's a version of the same counter example, using `ref` instead of `reactive`:
+렌더 컨텍스트에서 ref를 속성으로 노출 할 수 있습니다. 내부적으로  Vue는 렌더 컨텍스트에서 ref가 발생할 때 컨텍스트가 내부값을 직접 노출하도록 ref에 대해 특별한 처리를 수행합니다. 이는 템플릿에서 `{{count.value}}` 대신 `{{count}}` 를 직접 쓸 수 있음을 의미합니다.
+
+> Here's a version of the same counter example, using `ref` instead of `reactive`:
+
+다음은 `reactive` 대신 `ref` 를 사용하는 동일한 카운터 예제의 버전입니다.
 
 ```js
 import { ref, watch } from 'vue'
@@ -284,7 +288,9 @@ watchEffect(() => {
 })
 ```
 
-In addition, when a ref is nested as a property under a reactive object, it is also automatically unwrapped on access:
+> In addition, when a ref is nested as a property under a reactive object, it is also automatically unwrapped on access:
+
+또한 참조가 반응 객체 아래에 속성으로 중첩되면 접근 시 자동으로 래핑되지 않습니다.
 
 ```js
 const state = reactive({
@@ -292,15 +298,17 @@ const state = reactive({
   double: computed(() => state.count * 2)
 })
 
-// no need to use `state.double.value`
+// `state.double.value` 를 사용할 필요가 없습니다.
 console.log(state.double)
 ```
 
 
 
-#### Usage in Components
+#### 컴포넌트 내에서 사용방법(Usage in Components)
 
-Our code so far already provides a working UI that can update based on user input - but the code runs only once and is not reusable. If we want to reuse the logic, a reasonable next step seems to be refactoring it into a function:
+> Our code so far already provides a working UI that can update based on user input - but the code runs only once and is not reusable. If we want to reuse the logic, a reasonable next step seems to be refactoring it into a function:
+
+우리 코드는 이미 사용자 입력에 따라 업데이트 할 수 있는 작동하는 UI를 제공하지만 코드는 한번만 실행되며 재사용 할 수 없습니다. 논리를 재사용하려면 합리적인 다음 단계로 논리를 함수로 리팩토링 하는 것입니다.
 
 ```js
 import { reactive, computed, watchEffect } from 'vue'
@@ -335,7 +343,11 @@ watchEffect(() => {
 
 > Note how the above code doesn't rely on the presence of a component instance. Indeed, the APIs introduced so far can all be used outside the context of components, allowing us to leverage Vue's reactivity system in a wider range of scenarios.
 
-Now if we leave the tasks of calling `setup()`, creating the watcher, and rendering the template to the framework, we can define a component with just the `setup()` function and the template:
+> 위의 코드가 컴포넌트 인스턴스의 존재에 의존하지 않는 방법에 유의하십시오. 실제로 지금까지 소개된 API는 모두 컴포넌트의 컨텍스트 외부에서 사용할 수 있으므로 보다 다양한 시나리오에서 Vue의 반응성 시스템을 활용할 수 있습니다.
+
+> Now if we leave the tasks of calling `setup()`, creating the watcher, and rendering the template to the framework, we can define a component with just the `setup()` function and the template:
+
+이제 `setup()` 호출, 감시자 생성 및 템플릿을 프레임워크로 렌더링 하는 작업을 마지면 `setup()` 함수와 템플릿만으로 컴포넌트를 정의 할 수 있습니다.
 
 ```html
 <template>
@@ -367,16 +379,25 @@ export default {
 </script>
 ```
 
-This is the single-file component format we are familiar with, with only the logical part (`<script>`) expressed in a different format. Template syntax remains exactly the same. `<style>` is omitted, but would also work exactly the same.
+> This is the single-file component format we are familiar with, with only the logical part (`<script>`) expressed in a different format. Template syntax remains exactly the same. `<style>` is omitted, but would also work exactly the same.
 
-#### Lifecycle Hooks
+이것은 우리가 잘 알고 있는 단일 파일 컴포넌트 형식이며 논리 형식(`<script>`) 만 다른 형식으로 표현됩니다. 템플릿 구문은 그대로 유지됩니다. `<script>` 은 생략되었지만 정확히 동일하게 작동합니다.
 
-So far we have covered the pure state aspect of a component: reactive state, computed state and mutating state on user input. But a component may also need to perform side effects - for example, logging to the console, sending an ajax request, or setting up an event listener on `window`. These side effects are typically performed at the following timings:
+#### 라이프사이클 훅(Lifecycle Hooks)
 
-- When some state changes;
-- When the component is mounted, updated or unmounted (lifecycle hooks).
+> So far we have covered the pure state aspect of a component: reactive state, computed state and mutating state on user input. But a component may also need to perform side effects - for example, logging to the console, sending an ajax request, or setting up an event listener on `window`. These side effects are typically performed at the following timings:
 
-We know that we can use the `watchEffect` and `watch` APIs to apply side effects based on state changes. As for performing side effects in different lifecycle hooks, we can use the dedicated `onXXX` APIs (which directly mirror the existing lifecycle options):
+지금까지 컴포넌트의 순수한 상태 측면인 사용자 상태의 반응 상태, 계산된 상태 및 변경 상태에 대해 살펴 보았습니다. 그러나 컴포넌트는 부수효과를 수행해야 할 수도 있습니다 (예: 콘솔 로깅, ajax 요청 전송 또는 `window` 에서 이벤트 리스너 설정). 이러한 부수효과는 일반적으로 다음 타이밍에 수행됩니다.
+
+>- When some state changes;
+>- When the component is mounted, updated or unmounted (lifecycle hooks).
+
+- 상태가 변할 때
+- 컴포넌트가 마운트, 업데이트 또는 마운트 해제 될 때(라이프사이클 훅)
+
+> We know that we can use the `watchEffect` and `watch` APIs to apply side effects based on state changes. As for performing side effects in different lifecycle hooks, we can use the dedicated `onXXX` APIs (which directly mirror the existing lifecycle options):
+
+우리는 `watchEffect` 와 `watch` API를 사용하여 상태 변화에 따라 부수효과를 적용할 수 있다는 것을 알고 있습니다. 서로 다른 라이브사이클 훅에서 부수효과를 수행하기 위해 전용 `onXXX` API(기존 라이프사이클 옵션을 직접 미러링)를 사용할 수 있습니다.
 
 ```js
 import { onMounted } from 'vue'
@@ -390,9 +411,13 @@ export default {
 }
 ```
 
-These lifecycle registration methods can only be used during the invocation of a `setup` hook. It automatically figures out the current instance calling the `setup` hook using internal global state. It is intentionally designed this way to reduce friction when extracting logic into external functions.
+> These lifecycle registration methods can only be used during the invocation of a `setup` hook. It automatically figures out the current instance calling the `setup` hook using internal global state. It is intentionally designed this way to reduce friction when extracting logic into external functions.
+
+이러한 라이프사이클 등록 방법은 `setup` 훅을 호출하는 동안에만 사용할 수 있습니다. 내부 전역 상태를 사용하여  `setup` 훅을 호출하는 현재 인스턴스를 자동으로 알아냅니다. 이 기능은 의도적으로 논리를 외부 기능으로 추출 할 때 마찰을 줄이도록 설계되었습니다.
 
 > More details about these APIs can be found in the [API Reference](https://vue-composition-api-rfc.netlify.com/api). However, we recommend finishing the following sections before digging into the design details.
+
+> 이러한 API에 대한 자세한 내용은[API Reference](https://vue-composition-api-rfc.netlify.com/api) 에서 확인할 수 있습니다. 그러나 설계 세부 사항을 파기 전에 다음 섹션을 마무리하는 것이 좋습니다.
 
 ### Code Organization
 
