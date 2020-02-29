@@ -8,7 +8,29 @@ sidebar: auto
 :::
 
 ## Composition API란
-컴포넌트 로직을 유연하게 구성할 수 있는 부가적인 함수기반 API 세트입니다.
+Composition API는 Vue 컴포넌트의 로직을 유연하고 구성하기 위한 API입니다. Vue 2.x에 추가 가능하고, Vue 3.0에서는 내장으로 제공할 함수기반 API 세트입니다. 가장 기본이 되는 API는 `ref`와 `reactive`입니다.
+
+먼저 `ref`는 프리미티브 타입을 반응형 상태로 만들 수 있습니다.
+```js
+const count = ref(0)
+console.log(count.value) // 0
+
+count.value++
+console.log(count.value) // 1
+```
+
+그리고 `reactive`는 객체를 반응형 상태로 만들 수 있습니다. `watchEffect` 함수를 통해 변경 감지를 할 수 있습니다.
+```js
+const state = reactive({
+  count: 0
+})
+
+watchEffect(() => {
+  console.log(state.count)
+}) // -> 0
+
+state.count++ // -> 2
+```
 
 ## 동기 부여
 ### 로직 재사용 & 코드 구성
