@@ -77,4 +77,4 @@ Vue 2의 설계 한계에 대한 내용은 [Vue 3 Essentials: Why the Compositio
 - Composition API는 순전히 부가적이며 기존 2.x API에 영향을 미치거나 어디에도 사용되지 않음
 - [@vue/composition-api](https://github.com/vuejs/composition-api) 라이브러리를 통해 2.x 플러그인으로 제공됨
 - 라이브러리의 주요 목표는 API를 실험하고 피드백을 수집하는 방법을 제공하는 것임
-- 이 제안이 업데이트 될 때 브레이크 체인지가 될 수 있으므로 이 단계에서는 프로덕션에서 사용하지 않는 것이 좋음
+- 이 제안이 업데이트 될 때 브레이크 체인지가 될 수 있으므로 **이 단계에서는 프로덕션에서 사용하지 않는 것이 좋음**
