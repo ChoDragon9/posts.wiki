@@ -59,10 +59,10 @@ Vue 2의 설계 한계에 대한 내용은 [Vue 3 Essentials: Why the Compositio
   - `xxxRef` 형태로 명명규칙 또는 TypeScript를 사용하여 정신적인 부담 줄일 수 있음
 - `ref`을 읽고 변경하는 것은 `.value`가 필요하기 때문에 일반값을 작업하는 것보다 더 장황함
 
-### Ref vs. Reactive
-- Composition API를 효율적으로 사용하려면 두 가지를 모두 이해해야 함
+### `ref`와 `reactive`
+- Composition API를 효율적으로 사용하려면 `ref`와 `reactive`를 모두 이해해야 함
 - 하나를 독점적으로 사용하면 난해한 해결 방법이 될 가능성이 높음
-- `reactive` 사용 시 반응성을 유지하기 위해 해체나 펼치기를 할 수 없음
+- `reactive` 사용 시 반응성을 유지하기 위해 [구조 분해](https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment)나 [전개 구문](https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Operators/Spread_syntax)을 할 수 없음
   - 이 제약 조건을 처리하기 위해 `toRefs` API가 제공됨
 - 프리미티브 타입 변수은 `ref`, 객체 변수는 `reactive`을 사용하는 것 권고함
 - `reactive`을 사용하고 `toRefs`을 사용하는 것을 권고함
