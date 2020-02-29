@@ -1,10 +1,10 @@
 ---
-title: Composition API RFC 요약
+title: Composition API RFC 요약 및 자료 정리
 sidebar: auto
 ---
 
 ::: tip
-[Composition API RFC 번역](/blog/composition-api-rfc/)에 작성된 내용 요약입니다.
+[Composition API RFC 번역](/blog/composition-api-rfc/)에 작성된 내용 요약과 [Vue Mastery](https://www.vuemastery.com/)에서 확인할 수 있는 Composition API 관련 영상을 정리한 내용입니다.
 :::
 
 ## Composition API란
@@ -35,6 +35,8 @@ state.count++ // -> 2
 Composition API의 내부 동작원리는 [상세 설계](/blog/composition-api-rfc/#상세-설계-detailed-design)에서 확인할 수 있습니다. 라이브 코딩을 확인하고 싶다면 [Connect.Tech 2019: Composing Functionality With The New Vue APIs](https://www.vuemastery.com/conferences/connect-tech-2019/composing-functionality-with-the-new-vue-apis/)에서 확인 할 수 있습니다.
 
 ## 동기 부여
+Vu
+
 ### 로직 재사용 & 코드 구성
 - 복잡한 컴포넌트는 기능이 증가함에 따라 추론하기 더 어려워짐
   - 특히 개발자 본인이 작성하지 않은 코드를 읽을 때 발생 
