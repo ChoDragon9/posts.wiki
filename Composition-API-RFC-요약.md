@@ -32,6 +32,8 @@ watchEffect(() => {
 state.count++ // -> 2
 ```
 
+Composition API의 내부 동작원리는 [상세 설계](/blog/composition-api-rfc/#상세-설계-detailed-design)에서 확인할 수 있습니다.
+
 ## 동기 부여
 ### 로직 재사용 & 코드 구성
 - 복잡한 컴포넌트는 기능이 증가함에 따라 추론하기 더 어려워짐
