@@ -25,3 +25,26 @@ sidebar: auto
 ## v0.3.0
 - [TypeScript] TypeScript 타입 정의 개선
 - [컨텍스트] `context.slots`가 render전에 사용할 수 없는 현상 해결
+
+## v0.2.1
+- [TypeScript] prop 타입을 직접 선언 가능함
+```ts
+import { createComponent, createElement as h } from '@vue/composition-api'
+
+interface Props {
+  msg: string
+}
+
+const MyComponent = createComponent<Props>({
+  props: { 
+     msg: {}  // required by vue 2 runtime
+  },
+  setup(props) {
+    return () => h('div', props.msg)
+  }
+})
+```
+- [TypeScript] ref 타입 선언
+```ts
+const dateRef = ref<Date>(new Date);
+```
