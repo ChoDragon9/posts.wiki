@@ -52,3 +52,6 @@ const dateRef = ref<Date>(new Date);
 ## v0.2.0
 - [리팩토링] 이름 변경 `onBeforeDestroy()` => `onBeforeUnmount()`
 - [라이프사이클] `onCreated()`, `onDestroyed` 제거
+
+## v0.1.0
+- RFC로 되면서 패키지 이름 변경됨
