@@ -48,3 +48,7 @@ const MyComponent = createComponent<Props>({
 ```ts
 const dateRef = ref<Date>(new Date);
 ```
+
+## v0.2.0
+- [리팩토링] 이름 변경 `onBeforeDestroy()` => `onBeforeUnmount()`
+- [라이프사이클] `onCreated()`, `onDestroyed` 제거
