@@ -63,7 +63,7 @@ export default {
 
 > 2. Lack of a clean and cost-free mechanism for extracting and reusing logic between multiple components. (More details in Logic Extraction and Reuse)
 
-2. 여러 컴포넌트간에 논리를 추출하고 재사용하기 위한 깨끗하고 비용이 들지 않는 메커니즘이 없습니다. ([논리 추출 및 재사용](#논리-추출-및-재사용logic-extraction-and-reuse)에 대한 자세한 내용)
+2. 여러 컴포넌트간에 논리를 추출하고 재사용하기 위한 깨끗하고 비용이 들지 않는 메커니즘이 없습니다. ([논리 추출 및 재사용](#논리-추출-및-재사용-logic-extraction-and-reuse)에 대한 자세한 내용)
 
 > The APIs proposed in this RFC provide the users with more flexibility when organizing component code. Instead of being forced to always organize code by options, code can now be organized as functions each dealing with a specific feature. The APIs also make it more straightforward to extract and reuse logic between components, or even outside components. We will show how these goals are achieved in the Detailed Design section.
 
