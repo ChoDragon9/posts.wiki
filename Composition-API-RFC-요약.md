@@ -46,8 +46,9 @@ Composition API를 만들게된 동기 부여는 Vue 2의 한계입니다. Vue�
 
 ### 더 좋은 타입 추론
 - 현재의 Vue는 `this` 컨텍스트를 의존하기 때문에 TypeScript와의 통합이 힘듬
-- TypeScript 클래스로 제작할 수 있는 라이브러리인 `vue-class-component`를 사용해도 불안정한 제안 단계인 2단계의 데코레이터를 의존해야함
-- Composition API는 대부분 자연스럽게 친숙한 일반 변수와 함수를 사용함
+  - 예를 들어 `methods`의 `this`는 `methods` 객체가 아닌 Vue 컴포넌트 인스턴스를 가리키고 있음
+- TypeScript 클래스로 제작할 수 있는 라이브러리인 `vue-class-component`를 사용해도 불안정한 제안 단계인 [2단계의 데코레이터](https://github.com/tc39/proposal-decorators)를 의존해야함
+- Composition API는 대부분 자연스럽게 **친숙한 일반 변수와 함수**를 사용함
 - 메뉴얼 타입 힌트가 거의 필요없는 완전한 타입 추론을 사용 가능
 
 Vue 2의 설계 한계에 대한 내용은 [Vue 3 Essentials: Why the Composition API - Vue Mastery](https://www.vuemastery.com/courses/vue-3-essentials/why-the-composition-api/)에서 확인할 수 있습니다.
