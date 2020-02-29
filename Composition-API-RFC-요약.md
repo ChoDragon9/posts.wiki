@@ -32,7 +32,7 @@ watchEffect(() => {
 state.count++ // -> 2
 ```
 
-Composition API의 내부 동작원리는 [상세 설계](/blog/composition-api-rfc/#상세-설계-detailed-design)에서 확인할 수 있습니다.
+Composition API의 내부 동작원리는 [상세 설계](/blog/composition-api-rfc/#상세-설계-detailed-design)에서 확인할 수 있습니다. 라이브 코딩을 확인하고 싶다면 [Connect.Tech 2019: Composing Functionality With The New Vue APIs](https://www.vuemastery.com/conferences/connect-tech-2019/composing-functionality-with-the-new-vue-apis/)에서 확인 할 수 있습니다.
 
 ## 동기 부여
 ### 로직 재사용 & 코드 구성
