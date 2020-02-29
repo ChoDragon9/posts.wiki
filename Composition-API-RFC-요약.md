@@ -1,3 +1,12 @@
+---
+title: Composition API RFC 요약
+sidebar: auto
+---
+
+::: tip
+[Composition API RFC 번역](/blog/composition-api-rfc/)에 작성된 내용 요약입니다.
+:::
+
 ## Composition API란
 컴포넌트 로직을 유연하게 구성할 수 있는 부가적인 함수기반 API 세트입니다.
 
