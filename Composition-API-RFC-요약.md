@@ -50,6 +50,8 @@ Composition API를 만들게된 동기 부여는 Vue 2의 한계입니다. Vue�
 - Composition API는 대부분 자연스럽게 친숙한 일반 변수와 함수를 사용함
 - 메뉴얼 타입 힌트가 거의 필요없는 완전한 타입 추론을 사용 가능
 
+Vue 2의 설계 한계에 대한 내용은 [Vue 3 Essentials: Why the Composition API - Vue Mastery](https://www.vuemastery.com/courses/vue-3-essentials/why-the-composition-api/)에서 확인할 수 있습니다.
+
 ## 문제점
 ### Refs 도입의 오버헤드
 - 참조값과 일반값 및 객체를 지속적으로 구분해야 되기 때문에 정신적 부담이 증가시킴
