@@ -97,8 +97,63 @@ export default defineComponent({
 
 ##### AS IS
 ```ts
+setup(props, context) {
+  const inputText = ref('')
+  const isFocused = ref(false)
+
+  const onChange = (): void => {
+    context.emit('on-change', inputText.value)
+  }
+  const onFocus = (): void => {
+    isFocused.value = true
+  }
+
+  const onBlur = (): void => {
+    isFocused.value = false
+  }
+
+  onBeforeMount(() => {
+    inputText.value = props.value
+  })
+
+  return {
+    inputText,
+    isFocused,
+    onChange,
+    onFocus,
+    onBlur
+  }
+}
 ```
 
 ##### TO BE
 ```ts
+setup(props, context) {
+  const state = reactive({
+    inputText: '',
+    isFocused: false
+  })
+
+  const onChange = (): void => {
+    context.emit('on-change', state.inputText)
+  }
+  const onFocus = (): void => {
+    state.isFocused = true
+  }
+
+  const onBlur = (): void => {
+    state.isFocused = false
+  }
+
+  onBeforeMount(() => {
+    state.inputText = props.value
+  })
+
+  return {
+    ...toRefs(state),
+    onChange,
+    onFocus,
+    onBlur
+  }
+}
 ```
