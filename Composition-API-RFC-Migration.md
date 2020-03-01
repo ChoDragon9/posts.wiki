@@ -174,5 +174,18 @@ export const useStore = ({
 }
 ```
 
+컴포넌트에서는 이런 형태로 사용한다.
+```js
+export default defineComponent({
+  setup(props, context) {
+    const { dispatch, state } = useStore(context)
+
+    dispatch('auth/fetchCheckLogin').then(() => {
+      console.log(state)
+    })
+  }
+})
+```
+
 ### Nuxt
 - `fetch` 라이프 사이클이 없음
