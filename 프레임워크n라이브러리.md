@@ -84,10 +84,12 @@ dispatch('auth/action', {...}, { root: true })
 #### Vue
 - Vue 3.0
   - [Vue Composition API](Vue-Composition-API)
-  - [Composition API RFC](Composition-API-RFC)
-  - [Composition API RFC Release Note](Composition-API-RFC-Release-Note)
   - [Vue 3 Reactivity](Vue-3-Reactivity)
   - [Design Principles of Vue 3.0](Design-Principles-of-Vue-3.0)
+  - Composition API RFC
+    - [Composition API RFC](Composition-API-RFC)
+    - [Composition API RFC Release Note](Composition-API-RFC-Release-Note)
+    - [Composition API RFC Migration](Composition-API-RFC-Migration)
 - [Evan You on Proxies](Evan-You-on-Proxies)
 - [Vue Connect Tech 2019](Vue-Connect-Tech-2019)
 - [Vue Functional Component](https://kr.vuejs.org/v2/guide/render-function.html#%ED%95%A8%EC%88%98%ED%98%95-%EC%BB%B4%ED%8F%AC%EB%84%8C%ED%8A%B8)
