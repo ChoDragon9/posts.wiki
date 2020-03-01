@@ -208,5 +208,8 @@ export default defineComponent({
 })
 ```
 
+#### state 이름 충돌
+`reactive`로 정의한 반응형 상태와 `useStore`를 통해 사용하는 스토어 상태의 명을 `state`로 사용하고 있다. `setup()` 내부에 사용할 경우 충돌이 되기 때문에 이름 변경이 필요하다.
+
 ### Nuxt
 - `fetch` 라이프 사이클이 없음
