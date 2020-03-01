@@ -159,7 +159,20 @@ setup(props, context) {
 ```
 
 ### Vuex
-- store를 어떻게 접근할지
+Options API와 Class-based API에서는 `this` 컨텍스트가 있기 때문에 `this.$store`를 사용하여 Vuex를 사용한다. Composition API는 `this` 컨텍스트가 없기 때문에 `setup()` 함수에 두번째 인자로 전달되는 `context.root.$store`를 사용하여 Vuex를 사용해야 한다.
+
+`useXXX` 형태로 사용하면 다른 코드들과 잘 어울릴거라 생각한다.
+```js
+import { SetupContext } from '@vue/composition-api'
+
+export const useStore = ({
+  root: {
+    $store: { state, getters, commit, dispatch }
+  }
+}: SetupContext) => {
+  return { state, getters, commit, dispatch }
+}
+```
 
 ### Nuxt
 - `fetch` 라이프 사이클이 없음
