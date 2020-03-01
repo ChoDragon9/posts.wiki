@@ -66,3 +66,28 @@ export {
   watch
 } from '@vue/composition-api'
 ```
+
+## 마이그레이션
+### Props
+#### 런타임과 컴파일타임의 타입 일치
+props를 required로 지정하지 않으면 타입도 옵셔널로 처리가 된다.
+```ts
+export default defineComponent({
+  props: {
+    id: String, // string | undefined
+  }
+})
+```
+
+필수 props라면 required를 사용하면 필수 타입으로 처리된다.
+
+```ts
+export default defineComponent({
+  props: {
+    id: {
+      type: String,
+      required: true
+    }, // string
+  }
+})
+```
