@@ -91,3 +91,14 @@ export default defineComponent({
   }
 })
 ```
+
+### State
+`ref`를 사용하면 값을 접근할 때 `.value`를 사용해야 한다. 권고 사항데로 `reactive`로 상태를 정의하고, `toRefs`를 통해 반환하는 게 간편하다.
+
+##### AS IS
+```ts
+```
+
+##### TO BE
+```ts
+```
