@@ -174,7 +174,7 @@ export const useStore = ({
 }
 ```
 
-컴포넌트에서는 이런 형태로 사용한다.
+컴포넌트에서는 이런 형태로 사용한다. `state`는 `reactive`와 `ref`를 통해 반응형 상태를 만들어도 mutation의 변경을 감지하지 못한다. 때문에 `state`를 직접 사용해야 한다.
 ```js
 export default defineComponent({
   setup(props, context) {
