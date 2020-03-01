@@ -157,3 +157,9 @@ setup(props, context) {
   }
 }
 ```
+
+### Vuex
+- store를 어떻게 접근할지
+
+### Nuxt
+- `fetch` 라이프 사이클이 없음
