@@ -180,9 +180,30 @@ export default defineComponent({
   setup(props, context) {
     const { dispatch, state } = useStore(context)
 
-    dispatch('auth/fetchCheckLogin').then(() => {
-      console.log(state)
+    const fetchCheckLogin = (): Promise<void> => {
+      return dispatch('auth/fetchCheckLogin')
+    }
+    const fetchLogout = (): Promise<void> => {
+      return dispatch('auth/fetchLogout')
+    }
+    const isLogin = (): boolean => {
+      return state?.auth?.auth?.success
+    }
+    const toAuthTitle = (): string => {
+      return isLogin() ? '로그아웃' : '로그인'
+    }
+    const logout = (): void => {
+      fetchLogout()
+    }
+
+    onMounted(() => {
+      fetchCheckLogin()
     })
+
+    return {
+      toAuthTitle,
+      logout
+    }
   }
 })
 ```
