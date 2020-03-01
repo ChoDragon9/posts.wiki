@@ -19,9 +19,9 @@ Vue.use(VueCompositionApi)
 
 외부 의존성은 조작할 수 있는 권한이 없으므로 의존성이 강하다. 의존성을 약하게 만드는 가장 쉬운 방법은 중간에 무언가를 껴넣는 것이다. 나는 그 방법을 어뎁터 패턴을 사용한다.
 
-일반적으로 `[Custom Component] => [Vue]` 이런 형태로 라이브러리를 직접 사용하게 된다. 만약에 100개 이상의 `[Custom Component]`가 있다면 `[Vue]` 업그레이드 시 모든 해당 파일만큼 수동 변경이 필요하다.
+일반적으로 `[Custom Component] => [Vue]` 이런 형태로 라이브러리를 직접 사용하게 된다. 만약에 100개 이상의 `[Custom Component]`가 있다면 `[Vue]` 업그레이드 시 모든 해당 파일만큼 **수동 변경**이 필요하다.
 
-어뎁터 패턴은 `[Custom Component] => [Vue Adaptor] => [Vue]` 형태 이다. `[Vue]`가 변경이 되도 `[Vue Adaptor]`의 변경만 발생한다.
+어뎁터 패턴은 `[Custom Component] => [Vue Adaptor] => [Vue]` 형태 이다. `[Vue]`가 변경이 되도 `[Vue Adaptor]`의 변경만 발생한다. 하지만 `[Vue]` API의 이름변경이 발생되면 `[Custom Component]`도 변경하고 싶을 것이다. `[Vue Adaptor]`를 사용하는 의미는 IDE의 Refactor 기능을 통해 **자동 변경** 가능하다는 것이다.
 
 실재로 코드로 보면 다음과 같다.
 ##### Custom Component
