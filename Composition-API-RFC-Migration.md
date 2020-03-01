@@ -14,6 +14,46 @@ Vue.use(VueCompositionApi)
 
 ### 어뎁터
 `@vue/composition-api`은 아직 프로덕션에 적용하지 않을 것을 권고하고 있지만 적용 할만한 가치가 있다. 하지만 릴리즈 노트를 통해서 아직 변경 가능성을 확인할 수 있기 때문에 어뎁터 패턴을 통해 해결했다.
+
+`@vue/composition-api`를 업그레이드 했을 때 해당 모듈을 사용하는 개발자는 API 변경/삭제에 대한 권한이 없다. 그렇기 때문에 업그레이드 하는 동시에 영향을 받게 된다. 이런 부분을 나는 외부 의존성라고 부르고 있다.
+
+외부 의존성은 조작할 수 있는 권한이 없으므로 의존성이 강하다. 의존성을 약하게 만드는 가장 쉬운 방법은 중간에 무언가를 껴넣는 것이다. 나는 그 방법을 어뎁터 패턴을 사용한다.
+
+일반적으로 `[Custom Component] => [Vue]` 이런 형태로 라이브러리를 직접 사용하게 된다. 만약에 100개 이상의 `[Custom Component]`가 있다면 `[Vue]` 업그레이드 시 모든 해당 파일만큼 수동 변경이 필요하다.
+
+어뎁터 패턴은 `[Custom Component] => [Vue Adaptor] => [Vue]` 형태 이다. `[Vue]`가 변경이 되도 `[Vue Adaptor]`의 변경만 발생한다.
+
+실재로 코드로 보면 다음과 같다.
+##### Custom Component
+```html
+<template>
+</template>
+
+<script lang="ts">
+import { defineComponent, ref } from '~/vue-adaptor'
+
+export default defineComponent({
+  props: {
+    id: String,
+    label: String,
+    disabled: Boolean,
+    checked: Boolean
+  },
+  setup(props, context) {
+    const isChecked = ref(props.checked)
+    const toggleCheckBox = (): void => {
+      isChecked.value = !isChecked.value
+      context.emit('on-change', isChecked.value)
+    }
+
+    return { isChecked, toggleCheckBox }
+  }
+})
+</script>
+
+```
+
+##### Vue Adaptor
 ```js
 export {
   defineComponent,
