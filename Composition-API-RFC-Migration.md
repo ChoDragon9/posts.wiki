@@ -332,6 +332,8 @@ setup(props, context) {
 
 ### Type
 #### `reactive` 필드의 필드 타입 문제
+> [#261](https://github.com/vuejs/composition-api/pull/261), [#614](https://github.com/vuejs/vue-next/pull/614) 버전 업그레이드 후 반영될 것으로 보임
+
 reactive의 필드로 지정된 타입이 객체일 때, 필드의 내부에 필드가 존재하게 된다.
 작성 의도는 해당 필드의 타입이지만 현재 타입 추론으론 `UnwrapRef`이 되버린다.
 
