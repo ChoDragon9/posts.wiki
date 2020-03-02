@@ -54,6 +54,7 @@ export default defineComponent({
 ```
 
 ##### Vue Adaptor
+`@vue/composition-api`에서 사용할 기능만 추출하고 `export`한다.
 ```js
 export {
   defineComponent,
