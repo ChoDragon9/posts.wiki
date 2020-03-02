@@ -308,5 +308,24 @@ export default defineComponent({
 #### state 이름 충돌
 `reactive`로 정의한 반응형 상태와 `useStore`를 통해 사용하는 스토어 상태의 명을 `state`로 사용하고 있다. `setup()` 내부에 사용할 경우 충돌이 되기 때문에 이름 변경이 필요하다.
 
+`store`를 네임스페이스로 가지는 것두 방법일듯하다.
+```ts
+setup(props, context) {
+  const store = useStore(context)
+}
+```
+
+#### state 접근
+모듈 형태인 state는 사용 시 깊은 접근이 필요하다. `computed`를 사용하면 기존 옵션 API 처럼 사용가능하다.
+
+```ts
+setup(props, context) {
+  const store = useStore(context)
+  const state = reactive({
+    auth: computed(() => store.state.authModule.auth)
+  })
+}
+```
+
 ### Nuxt
 - `fetch` 라이프 사이클이 없음
