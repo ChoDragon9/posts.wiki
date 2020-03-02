@@ -341,7 +341,7 @@ enum Axis {
   Two = 2
 }
 interface MyInterfaceInInterface {
-  x: Axis
+  x: Axis // number or 1 | 2는 동작함
   y: Axis
 }
 
