@@ -329,3 +329,8 @@ setup(props, context) {
 
 ### Nuxt
 - `fetch` 라이프 사이클이 없음
+
+### Type
+#### `reactive` 필드의 필드 타입 문제
+reactive의 필드로 지정된 타입이 객체일 때, 필드의 내부에 필드가 존재하게 된다.
+작성 의도는 해당 필드의 타입이지만 현재 타입 추론으론 `UnwrapRef`이 되버린다.
