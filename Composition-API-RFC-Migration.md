@@ -1,3 +1,8 @@
+---
+title: Composition API RFC Migration
+sidebar: auto
+---
+
 ## 세팅
 ### 설치
 ```bash
