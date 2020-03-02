@@ -334,3 +334,36 @@ setup(props, context) {
 #### `reactive` 필드의 필드 타입 문제
 reactive의 필드로 지정된 타입이 객체일 때, 필드의 내부에 필드가 존재하게 된다.
 작성 의도는 해당 필드의 타입이지만 현재 타입 추론으론 `UnwrapRef`이 되버린다.
+
+```ts
+enum Axis {
+  One = 1,
+  Two = 2
+}
+interface MyInterfaceInInterface {
+  x: Axis
+  y: Axis
+}
+
+interface MyInterface {
+  field: MyInterfaceInInterface
+}
+
+export default defineComponent({
+  setup() {
+    const myState = reactive<MyInterface>({
+      field: {
+        x: 1,
+        y: 2
+      }
+    })
+    const add = (x: number, y: number) => x + y
+    add(myState.field.x, myState.field.y)
+    // Type Error 
+  }
+})
+```
+```
+Argument type UnwrapRef3 is not assignable to parameter type number
+Type UnwrapRef3 is not assignable to type number
+```
