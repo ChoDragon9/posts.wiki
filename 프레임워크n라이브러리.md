@@ -77,7 +77,7 @@ dispatch('auth/action', {...}, { root: true })
 - [Advanced Type](TypeScript-Advanced-Type)
 - [Union Type](TypeScript-Union-Type)
 - [tsconfig 컴파일 옵션](https://vomvoru.github.io/blog/tsconfig-compiler-options-kr/)
-- [ECMAScript tsconfig 설정](ECMAScript-tsconfig-설정)
+- [ECMAScript tsconfig 설정](https://www.typescriptlang.org/v2/en/tsconfig)
 - [외부 라이브러리 타입 정의](외부-라이브러리-타입-정의)
 - post-fixed: `!:`
   - https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-7.html#definite-assignment-assertions
