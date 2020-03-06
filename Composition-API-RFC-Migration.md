@@ -189,8 +189,20 @@ export default defineComponent({
 })
 ```
 
-#### Props의 타입을 any 또는 unknown으로 정의
-any 또는 unknown 타입을 정의하려면 props의 타입을 null로 정의해야한다. Vue 가이드에서는 `undefined`와 `null`로 any 타입을 처리 가능한 것으로 가이드한다. 하지만 
+#### Props의 any 타입 정의
+TypeScript로 props 타입 정의 시, `any` 또는 `unknown`이 필요할 때가 있다. 이때 props의 런타임의 타입은 `null`로 작성해야 한다.
+Vue 가이드에서는 `undefined`와 `null`로 처리 가능한 것으로 가이드한다. 하지만 TypeScript로 정의된 Declaration 파일에서는 `null`만 허용한다.
+
+```ts
+interface CommonSelectOption {
+  value: unknown;
+}
+
+export default defineComponent({
+  props: {
+    value: null,
+  },
+```
 
 ### State
 `ref`를 사용하면 값을 접근할 때 `.value`를 사용해야 한다. 권고 사항데로 `reactive`로 상태를 정의하고, `toRefs`를 통해 반환하는 게 간편하다.
