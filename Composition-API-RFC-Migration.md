@@ -360,7 +360,21 @@ setup(props, context) {
 #### `fetch` 라이프 사이클이 없음
 - `middleware`로 사용할 것을 권장함
 - https://github.com/nuxt/nuxt.js/issues/6517#issuecomment-564035362
-#### `defineComponent` 함수에서 `layout`과 `middleware`를 미지원
+
+#### `layout`과 `middleware` 타입 미지원
+- `defineComponent` 함수에 `layout`, `middleware` 미지원
+- 타입 확장을 통해 해결
+  - https://github.com/vuejs/composition-api/issues/63#issuecomment-523429896
+```ts
+import Vue, { ComponentOptions } from 'vue'
+
+declare module 'vue/types/options' {
+  interface ComponentOptions<V extends Vue> {
+    layout?: string
+    middleware?: string[]
+  }
+}
+```
 
 ### Type
 #### `reactive` 필드의 필드 타입 문제
