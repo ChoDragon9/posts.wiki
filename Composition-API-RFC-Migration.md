@@ -354,7 +354,7 @@ setup(props, context) {
     auth: computed(() => store.state.authModule.auth)
   })
 }
-```Nu
+```
 
 ### Nuxt
 #### composition api에서 `fetch` 관련 라이프 사이클이 없음
