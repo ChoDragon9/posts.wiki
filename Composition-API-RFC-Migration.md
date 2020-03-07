@@ -357,21 +357,38 @@ setup(props, context) {
 ```
 
 ### Nuxt
-#### `fetch` 라이프 사이클이 없음
+#### composition api에서 `fetch` 관련 라이프 사이클이 없음
 - `middleware`로 사용할 것을 권장함
 - https://github.com/nuxt/nuxt.js/issues/6517#issuecomment-564035362
 
-#### `layout`과 `middleware` 타입 미지원
-- `defineComponent` 함수에 `layout`, `middleware` 미지원
+#### `fetch`, `layout`, `middleware` 타입 미지원
+- `defineComponent` 함수에 `fetch`, `layout`, `middleware` 미지원
 - 타입 확장을 통해 해결
   - https://github.com/vuejs/composition-api/issues/63#issuecomment-523429896
+
+##### pages/index.ts
+- `fetch`는 항상 `Promise<void>` 타입으로 반환해야 함
 ```ts
-import Vue, { ComponentOptions } from 'vue'
+export default defineComponent({
+  fetch(context): Promise<void> {
+  }
+})
+```
+
+##### types/vue-shim.d.ts
+```ts
+import Vue from 'vue'
+import { Context, Middleware } from '@nuxt/types'
+
+declare module '*.vue' {
+  export default Vue
+}
 
 declare module 'vue/types/options' {
   interface ComponentOptions<V extends Vue> {
-    layout?: string
-    middleware?: string[]
+    fetch?(ctx: Context): Promise<void> | void
+    layout?: string | ((ctx: Context) => string)
+    middleware?: Middleware | Middleware[]
   }
 }
 ```
