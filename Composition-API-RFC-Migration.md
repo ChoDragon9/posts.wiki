@@ -205,6 +205,7 @@ export default defineComponent({
 ```
 
 ### State
+#### `ref`와 `reactive`
 `ref`를 사용하면 값을 접근할 때 `.value`를 사용해야 한다. 권고 사항데로 `reactive`로 상태를 정의하고, `toRefs`를 통해 반환하는 게 간편하다.
 
 ##### AS IS
@@ -268,6 +269,19 @@ setup(props, context) {
     onBlur
   }
 }
+```
+
+#### 타입 정의
+`reactive`의 타입 정의는 제네릭을 사용하는 게 깔끔하다고 느꼈다.
+```ts
+interface Pagination {
+  currentPage: number
+  totalPage: number
+}
+const state = reactive<Pagination>({
+  currentPage: 1,
+  totalPage: 0
+})
 ```
 
 ### Vuex
