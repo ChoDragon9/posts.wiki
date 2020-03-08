@@ -357,6 +357,8 @@ setup(props, context) {
 ```
 
 ### Nuxt
+> [v2.12.0](https://github.com/nuxt/nuxt.js/pull/6999)부터는 새로운 `fetch` 인터페이스가 적용된다. `fetch(context){}` 형태였다면 `fetch(){}` 형태로 바뀐다. `middleware`를 사용할 것을 권장하며, `this`를 사용하도록 바뀐다.
+
 #### composition api에서 `fetch` 관련 라이프 사이클이 없음
 - `middleware`로 사용할 것을 [권장](https://github.com/nuxt/nuxt.js/issues/6517#issuecomment-564035362)함
 
