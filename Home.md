@@ -36,6 +36,7 @@
 - [Intellij 확장자 안열릴 때](%5Bintellij%5D-확장자-안열릴-때)
 
 #### 소소한팁
+- `upsert`: Update와 Insert
 - `npm ci`: `npm install` 과 비슷
 - PR Template: 저장소에 `pull_request_template.md` 파일 포함
 - 정적 페이지 개발(SPA x) : Webpack 사용. entry에 각 페이지의 js를 정의.
