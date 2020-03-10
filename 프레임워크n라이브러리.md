@@ -81,6 +81,8 @@ dispatch('auth/action', {...}, { root: true })
 - [외부 라이브러리 타입 정의](외부-라이브러리-타입-정의)
 - post-fixed: `!:`
   - https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-7.html#definite-assignment-assertions
+- TypeScript의 types 추적안될 때
+  - WebStorm > Preferences > Languages & Frameworks > TypeScript > [x] TypeScript Language Service
 
 #### Vue
 - Vue 3.0
