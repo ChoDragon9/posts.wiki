@@ -34,7 +34,8 @@
 - 대소문자 변경: Command + Shift + U
 - 동일한 문자 다중 선택: Control + G
 - [Intellij 확장자 안열릴 때](%5Bintellij%5D-확장자-안열릴-때)
-- WebStorm > Preferences > Languages & Frameworks > TypeScript > [x] TypeScript Language Service
+- TypeScript의 types 추적안될 때
+  - WebStorm > Preferences > Languages & Frameworks > TypeScript > [x] TypeScript Language Service
 
 #### 소소한팁
 - `upsert`: Update와 Insert
