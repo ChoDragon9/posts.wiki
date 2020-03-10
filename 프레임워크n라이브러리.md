@@ -85,6 +85,7 @@ dispatch('auth/action', {...}, { root: true })
   - WebStorm > Preferences > Languages & Frameworks > TypeScript > [x] TypeScript Language Service
 
 #### Vue
+- [Vue 공통 컴포넌트 개발 팀](Vue-공통-컴포넌트-개발-팁)
 - Vue 3.0
   - [Vue Composition API](Vue-Composition-API)
   - [Vue 3 Reactivity](Vue-3-Reactivity)
