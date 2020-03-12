@@ -10,7 +10,9 @@
 - [Nuxt Proxy](Nuxt-Proxy)
 - [Nuxt란](Nuxt란)
 - [Nuxt 폴더구조](Nuxt-폴더구조)
-- [Nuxt Vuex](Nuxt-Vuex)
+- Vuex
+  - [Nuxt Vuex](Nuxt-Vuex)
+  - [Vuex TypeScript](Vuex-TypeScript)
 - 커스텀
   - nuxt v2.11 기준
     - [Nuxt TypeScript 2.11](Nuxt-TypeScript-2-11)
