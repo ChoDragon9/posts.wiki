@@ -1,3 +1,5 @@
+Vuex는 이벤트 기반 API로 정의측과 사용측이 루즈하게 연결되어 있다.
+
 ### Types
 #### vuex custom
 ```ts
@@ -11,7 +13,7 @@ export type CustomMutationTree<S, T extends string = string> = {
   [key in T]: Mutation<S>
 }
 ```
-#### counter
+#### 모듈 타입
 ```ts
 import { CounterActions, CounterMutations } from '~/store/counter.enum'
 import { CustomActionTree, CustomMutationTree } from '~/store/vuex-custom'
