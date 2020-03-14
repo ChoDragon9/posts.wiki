@@ -285,6 +285,7 @@ const state = reactive<Pagination>({
 ```
 
 ### Vuex
+#### useStore
 Options API와 Class-based API에서는 `this` 컨텍스트가 있기 때문에 `this.$store`를 사용하여 Vuex를 사용한다. Composition API는 `this` 컨텍스트가 없기 때문에 `setup()` 함수에 두번째 인자로 전달되는 `context.root.$store`를 사용하여 Vuex를 사용해야 한다.
 
 `useXXX` 형태로 사용하면 다른 코드들과 잘 어울릴거라 생각한다.
@@ -354,6 +355,58 @@ setup(props, context) {
     auth: computed(() => store.state.authModule.auth)
   })
 }
+```
+
+#### useActions
+사용측에서 모듈명과 액션명은 이벤트 기반이기 때문에 런타임에서만 정상동작을 확인할 수 있다. `useActions`는 컴파일타임에 Vuex에 정의된 모듈명과 액션명이 정상적인지 확인해주는 기능을 한다.
+
+```ts
+import { SetupContext } from '@vue/composition-api'
+import { actions } from '~/store/auth'
+import notice from '~/store/notice'
+
+interface ModuleActions {
+  auth: keyof typeof actions
+  notice: keyof typeof notice.actions
+}
+
+type ActionHandle<Keys extends string> = {
+  [key in Keys]: (payload: any) => Promise<any>
+}
+
+const toUseActions = (dispatch) => {
+  return function useActions<T extends keyof ModuleActions>(
+    moduleName: T,
+    actions: ModuleActions[T][]
+  ): ActionHandle<ModuleActions[T]> {
+    return Object.assign(
+      {},
+      ...actions.map((action) => {
+        return {
+          [action]: (payload) => dispatch(`${moduleName}/${action}`, payload)
+        }
+      })
+    )
+  }
+}
+
+export const useStore = ({
+  root: {
+    $store: { state, getters, commit, dispatch }
+  }
+}: SetupContext) => {
+  const useActions = toUseActions(dispatch)
+  return { state, getters, commit, dispatch, useActions }
+}
+```
+
+`mapActions`와 유사한 형태의 API를 가진다. 모듈명 또는 액션명이 실제로 정의된 것을 사용하지 않으면 컴파일 타임에 에러가 발생한다.
+```ts
+const { state, useActions } = useStore(context)
+const { fetchCheckLogin, fetchLogout } = useActions('auth', [
+  'fetchCheckLogin',
+  'fetchLogout'
+])
 ```
 
 ### Nuxt
