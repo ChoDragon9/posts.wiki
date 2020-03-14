@@ -358,8 +358,11 @@ setup(props, context) {
 ```
 
 #### useActions
-사용측에서 모듈명과 액션명은 이벤트 기반이기 때문에 런타임에서만 정상동작을 확인할 수 있다. `useActions`는 컴파일타임에 Vuex에 정의된 모듈명과 액션명이 정상적인지 확인해주는 기능을 한다.
+사용측에서 모듈명과 액션명은 이벤트 기반이기 때문에 런타임에서만 정상동작을 확인할 수 있다. `useActions`는 컴파일타임에 모듈명과 액션명이 정상적으로 사용했는 지 확인하기 위해 만들어졌다. 
 
+`ModuleActions`에 key는 모듈명, value는 액션명으로 타입을 정의했다. 모듈명은 모듈 파일명을 동일하게 하드코딩해야 한다. 액션명은 `keyof typeof T` 형태로 타입이 정의되기 때문에 액션이 추가되면 자동으로 반영된다.
+
+모듈명을 먼저 타입 체크한 뒤, 해당 모듈의 액션명을 타입 체크한다. 하나라도 정의된 명을 사용하지 않으면 컴파일 타입 에러가 발생한다.
 ```ts
 import { SetupContext } from '@vue/composition-api'
 import { actions } from '~/store/auth'
@@ -400,7 +403,7 @@ export const useStore = ({
 }
 ```
 
-`mapActions`와 유사한 형태의 API를 가진다. 모듈명 또는 액션명이 실제로 정의된 것을 사용하지 않으면 컴파일 타임에 에러가 발생한다.
+사용측은 `mapActions`와 유사한 형태로 사용한다. 첫번째 인자는 모듈명, 두번째 인자는 액션명을 배열로 사용한다. 반환값은 객체로 반환되기 때문에 해체 후 사용할 수 있다.
 ```ts
 const { state, useActions } = useStore(context)
 const { fetchCheckLogin, fetchLogout } = useActions('auth', [
