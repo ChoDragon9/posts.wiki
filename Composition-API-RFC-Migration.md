@@ -408,6 +408,48 @@ const { fetchCheckLogin, fetchLogout } = useAction('auth', [
 ])
 ```
 
+#### useGetter
+[useAction](#useAction)과 동일한 이유로 만들어진 Getter를 사용하기 위한 함수이다.
+
+##### /use/useStoreGetter.ts
+```ts
+import { getters } from '~/store/auth'
+
+interface ModuleGetters {
+  auth: keyof typeof getters
+}
+
+type Getters<Keys extends string> = {
+  [key in Keys]: () => any
+}
+
+export const useStoreGetter = (getters: object) => {
+  function useGetter<T extends keyof ModuleGetters>(
+    moduleName: T,
+    moduleGetters: ModuleGetters[T][]
+  ): Getters<ModuleGetters[T]> {
+    return Object.assign(
+      {},
+      ...moduleGetters.map((name) => {
+        return {
+          [name]: (): any => getters[`${moduleName}/${name}`]
+        }
+      })
+    )
+  }
+
+  return { useGetter }
+}
+```
+
+getter는 인자를 받지 않는 함수로 만들어진다.
+```ts
+const { isLogin } = useGetter('auth', ['isLogin'])
+const toAuthTitle = (): string => {
+  return isLogin() ? '로그아웃' : '로그인'
+}
+```
+
 ### Nuxt
 > [v2.12.0](https://github.com/nuxt/nuxt.js/pull/6999)부터는 새로운 `fetch` 인터페이스가 적용된다. `fetch(context){}` 형태였다면 `fetch(){}` 형태로 바뀐다. `middleware`를 사용할 것을 권장하며, `this`를 사용하도록 바뀐다.
 
