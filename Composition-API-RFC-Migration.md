@@ -398,7 +398,7 @@ export const useStoreAction = (dispatch: Dispatch) => {
 }
 ```
 
-사용측은 `mapActions`와 유사한 형태로 사용한다. 첫번째 인자는 모듈명, 두번째 인자는 액션명을 배열로 사용한다. 반환값은 객체로 반환되기 때문에 해체 후 사용할 수 있다.
+사용측은 [mapActions](https://vuex.vuejs.org/guide/actions.html#dispatching-actions-in-components)와 유사한 형태로 사용한다. 첫번째 인자는 모듈명, 두번째 인자는 액션명을 배열로 사용한다. 반환값은 객체로 반환되기 때문에 해체 후 사용할 수 있다.
 ```ts
 const { state, dispatch } = useStore(context)
 const { useAction } = useStoreAction(dispatch)
