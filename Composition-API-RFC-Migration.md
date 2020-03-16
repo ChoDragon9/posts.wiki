@@ -400,7 +400,7 @@ export const useStoreAction = (dispatch: Dispatch) => {
 
 사용측은 [mapActions](https://vuex.vuejs.org/guide/actions.html#dispatching-actions-in-components)와 유사한 형태로 사용한다. 첫번째 인자는 모듈명, 두번째 인자는 액션명을 배열로 사용한다. 반환값은 객체로 반환되기 때문에 해체 후 사용할 수 있다.
 ```ts
-const { state, dispatch } = useStore(context)
+const { dispatch } = useStore(context)
 const { useAction } = useStoreAction(dispatch)
 const { fetchCheckLogin, fetchLogout } = useAction('auth', [
   'fetchCheckLogin',
@@ -444,11 +444,16 @@ export const useStoreGetter = (getters: object) => {
 
 getter는 인자를 받지 않는 함수로 만들어진다.
 ```ts
+const { getters } = useStore(context)
+const { useGetter } = useStoreGetter(getters)
 const { isLogin } = useGetter('auth', ['isLogin'])
 const toAuthTitle = (): string => {
   return isLogin() ? '로그아웃' : '로그인'
 }
 ```
+
+#### useAction, useGetter
+두 함수는 `setup()` 함수 두번째 인자로 전달되는 Context에 의존하지 않는 다. `useStoreAction`는 `Dispatch`에 의존하고, `useStoreGetter`는 `object` 타입에 의존한다. 즉, Middleware에서도 재사용 가능하다는 의미이다.
 
 ### Nuxt
 > [v2.12.0](https://github.com/nuxt/nuxt.js/pull/6999)부터는 새로운 `fetch` 인터페이스가 적용된다. `fetch(context){}` 형태였다면 `fetch(){}` 형태로 바뀐다. `middleware`를 사용할 것을 권장하며, `this`를 사용하도록 바뀐다.
