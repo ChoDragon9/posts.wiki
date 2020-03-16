@@ -452,8 +452,34 @@ const toAuthTitle = (): string => {
 }
 ```
 
-#### useAction, useGetter
+#### useAction, useGetter 이점
+##### 타입 추론
+Store 모듈에 정의된 액션과 게터를 타입 추론할 수 있다.
+
+##### IDE 지원
+기존에 Vuex를 사용하면 누리지 못했던, 정의부를 찾아주는 기능(Navigate to declaration)과 이름변경 기능(Rename 또는 Refactor)을 사용할 수 있다.
+
+##### 재사용성 향상
 두 함수는 `setup()` 함수 두번째 인자로 전달되는 Context에 의존하지 않는 다. `useStoreAction`는 `Dispatch`에 의존하고, `useStoreGetter`는 `object` 타입에 의존한다. 즉, Middleware에서도 재사용 가능하다는 의미이다.
+
+```ts
+import { useStoreGetter } from '~/use/useStoreGetter'
+import { useStoreAction } from '~/use/useStoreAction'
+
+export default ({ store: { dispatch, getters } }) => {
+  const { useAction } = useStoreAction(dispatch)
+  const { useGetter } = useStoreGetter(getters)
+  const { fetchCheckLogin, fetchLogout } = useAction('auth', [
+    'fetchCheckLogin',
+    'fetchLogout'
+  ])
+  const { isLogin } = useGetter('auth', ['isLogin'])
+
+  return Promise.all([fetchCheckLogin(), fetchLogout()]).then(() =>
+    console.log(isLogin())
+  )
+}
+```
 
 ### Nuxt
 > [v2.12.0](https://github.com/nuxt/nuxt.js/pull/6999)부터는 새로운 `fetch` 인터페이스가 적용된다. `fetch(context){}` 형태였다면 `fetch(){}` 형태로 바뀐다. `middleware`를 사용할 것을 권장하며, `this`를 사용하도록 바뀐다.
