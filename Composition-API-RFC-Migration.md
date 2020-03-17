@@ -500,8 +500,8 @@ export interface ActionTree<S, R> {
 import { Store } from 'vuex'
 
 export const useStorePlugin = (store: any) => {
-  const { $axios, $myInjectedFunction } = store as Store<any>
-  return { $axios, $myInjectedFunction }
+  const { $axios } = store as Store<any>
+  return { $axios }
 }
 ```
 
