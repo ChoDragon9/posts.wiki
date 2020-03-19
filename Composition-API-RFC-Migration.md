@@ -284,6 +284,9 @@ const state = reactive<Pagination>({
 })
 ```
 
+### TemplateRef
+`<template>`내에서 `<div ref="box">`와 같이 TemplateRef를 사용할 때는 항상 `ref`로 정의한 상태를 사용해야 한다. `reactive`로 정의한 상태는 정상적으로 참조가 되지 않는다.
+
 ### Vuex
 #### useStore
 Options API와 Class-based API에서는 `this` 컨텍스트가 있기 때문에 `this.$store`를 사용하여 Vuex를 사용한다. Composition API는 `this` 컨텍스트가 없기 때문에 `setup()` 함수에 두번째 인자로 전달되는 `context.root.$store`를 사용하여 Vuex를 사용해야 한다.
