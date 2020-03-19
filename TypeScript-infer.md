@@ -1,4 +1,8 @@
 ```ts
+type ElemType<T> = T extends (infer E)[] ? E : never;
+```
+
+```ts
 type PropType<T, K extends keyof T> = T extends { [P in K]?: (infer R) }
   ? R
   : never;
