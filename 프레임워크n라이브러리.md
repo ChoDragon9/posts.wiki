@@ -75,6 +75,7 @@ dispatch('auth/action', {...}, { root: true })
 - [폴더 구조 설계](폴더-구조-설계)
 
 #### TypeScript
+- [TypeScript infer](TypeScript-infer)
 - [TypeScript Basic](TypeScript-Basic)
 - [Advanced Type](TypeScript-Advanced-Type)
 - [Union Type](TypeScript-Union-Type)
