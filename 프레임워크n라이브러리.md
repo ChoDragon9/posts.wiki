@@ -10,6 +10,8 @@
 - [Nuxt Proxy](Nuxt-Proxy)
 - [Nuxt란](Nuxt란)
 - [Nuxt 폴더구조](Nuxt-폴더구조)
+- Vue ESLint
+  - `plugin:vue/recommended` 기본룰만 사용할 필요없이, [eslint-plugin-vue](https://eslint.vuejs.org/rules/)에 강력한 룰이 많음
 - Vuex
   - [Nuxt Vuex](Nuxt-Vuex)
   - [Vuex TypeScript](Vuex-TypeScript)
