@@ -17,3 +17,9 @@
   {{ selectedOption }}
 </slot>
 ```
+
+## 위임하기
+`v-bind="$attrs"`, `v-on="$listeners"`로 부모로부터 전달받은 것들을 자식 컴포넌트에 위임할 수 있다.
+
+- https://vuejs.org/v2/api/#inheritAttrs
+- https://vuejs.org/v2/api/#vm-listeners
