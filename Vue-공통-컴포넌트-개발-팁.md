@@ -1,3 +1,5 @@
+## BaseInput 내에 input focus 검토 필요
+
 ## Input, Textarea
 - v-model 형태로 양방향으로 데이터 통신을 한다.
 
