@@ -1,4 +1,7 @@
 ## BaseInput 내에 input focus 검토 필요
+- 가능함
+  - https://vuejs.org/v2/guide/components-edge-cases.html#Accessing-Child-Component-Instances-amp-Child-Elements
+- `ref`와 `:ref`를 혼동하지 말아야 함
 
 ## Input, Textarea
 - v-model 형태로 양방향으로 데이터 통신을 한다.
