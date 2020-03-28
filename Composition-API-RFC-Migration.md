@@ -594,3 +594,43 @@ export default defineComponent({
 Argument type UnwrapRef3 is not assignable to parameter type number
 Type UnwrapRef3 is not assignable to type number
 ```
+
+#### reactive 타입
+`reactive`에 선언하는 타입은 의도한데로 동작되지 않는 케이스가 있다. 예를 들면 셀렉트 박스에서 아이템을 선택하고, BackEnd API로 요청하는 사례이다.
+
+##### /types/my-component.ts
+```ts
+interface Options {
+  id: number
+  value: string
+}
+interface State {
+  options: Options[]
+  selected: Options | null
+}
+interface RequestBody {
+  selectedId: number
+}
+```
+
+##### /components/my-component.ts
+```ts
+const state = reactive<State>({
+  options: [],
+  selected: null
+})
+
+const changeSelectedOption = (option) => {
+  state.selected = option
+}
+
+const onSave = () => {
+  if (state.selected === null) {
+    return
+  }
+  const body: RequestBody = {
+    selectedId: state.selected.id
+  }
+}
+```
+보기에는 정상적인 코드로 보이지만 `state.selected.id`에서 `TS2339: Property 'id' does not exist on type 'string'.` 에러가 발생한다.
