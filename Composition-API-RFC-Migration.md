@@ -634,3 +634,19 @@ const onSave = () => {
 }
 ```
 보기에는 정상적인 코드로 보이지만 `state.selected.id`에서 `TS2339: Property 'id' does not exist on type 'string'.` 에러가 발생한다.
+
+의도한데로 동작되게 하려면 `as` 문법으로 해결할 수 있다.
+
+```ts
+// Not Cool
+const state = reactive<State>({
+  options: [],
+  selected: null
+})
+
+// Cool
+const state = reactive({
+  options: [],
+  selected: null
+}) as State
+```
