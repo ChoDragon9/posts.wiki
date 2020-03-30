@@ -523,7 +523,7 @@ export const actions = {
 
 개선한 방향은 단순히 1) 사용할 모듈만 기술하는 것이다.
 
-```ts
+```diff
 - const { fetchCheckLogin, fetchLogout } = useAction('auth', [
 -   'fetchCheckLogin',
 -   'fetchLogout'
