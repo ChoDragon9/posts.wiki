@@ -523,6 +523,14 @@ export const actions = {
 
 개선한 방향은 단순히 1) 사용할 모듈만 기술하는 것이다.
 
+```ts
+- const { fetchCheckLogin, fetchLogout } = useAction('auth', [
+-   'fetchCheckLogin',
+-   'fetchLogout'
+- ])
++ const authActions = useAction('auth')
+```
+
 ### Nuxt
 > [v2.12.0](https://github.com/nuxt/nuxt.js/pull/6999)부터는 새로운 `fetch` 인터페이스가 적용된다. `fetch(context){}` 형태였다면 `fetch(){}` 형태로 바뀐다. `middleware`를 사용할 것을 권장하며, `this`를 사용하도록 바뀐다.
 
