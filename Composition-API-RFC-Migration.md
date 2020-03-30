@@ -532,9 +532,9 @@ export const actions = {
 ```
 
 ##### /use/useStoreAction.ts
-useStoreAction는 모듈명을 인자로 받고 액션을 모두 반환한다.
+useStoreAction는 모듈명을 인자로 받고 액션을 모두 반환한다. 변경된 부분은 다음과 같다.
 
-```ts {1-4,8,10,13}
+```ts {1-4,9,11,14}
 const actionMap = new Map([
   ['auth', Object.keys(actions)],
   ['notice', Object.keys(notice.actions)]
