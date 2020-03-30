@@ -531,6 +531,35 @@ export const actions = {
 + const authActions = useAction('auth')
 ```
 
+##### /use/useStoreAction.ts
+useStoreAction는 모듈명을 인자로 받고 액션을 모두 반환한다.
+
+```ts {1-4,8,10,13}
+const actionMap = new Map([
+  ['auth', Object.keys(actions)],
+  ['notice', Object.keys(notice.actions)]
+]);
+
+export const useStoreAction = (dispatch: Dispatch) => {
+  function useAction<T extends keyof ModuleActions>(
+    moduleName: T,
+    actions?: ModuleActions[T][]
+  ): ActionHandle<ModuleActions[T]> {
+    const keys = actions || actionMap.get(moduleName) || [];
+    return Object.assign(
+      {},
+      ...keys.map((action) => {
+        return {
+          [action]: (payload) => dispatch(`${moduleName}/${action}`, payload)
+        }
+      })
+    )
+  }
+
+  return { useAction }
+};
+```
+
 ### Nuxt
 > [v2.12.0](https://github.com/nuxt/nuxt.js/pull/6999)부터는 새로운 `fetch` 인터페이스가 적용된다. `fetch(context){}` 형태였다면 `fetch(){}` 형태로 바뀐다. `middleware`를 사용할 것을 권장하며, `this`를 사용하도록 바뀐다.
 
