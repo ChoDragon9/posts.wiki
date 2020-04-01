@@ -1,3 +1,11 @@
+### 높이 값으로 사용하는 방법
+```
+const newLine = textarea.value.match(/\r\n|\r|\n/g);
+const newLineLength = newLine ? newLine.length + 1 : 1;
+const height = `${20 * newLineLength}px`;
+```
+
+### CSS 를 사용하는 방법
 ```css
 .wrap {
   width: 200px;
