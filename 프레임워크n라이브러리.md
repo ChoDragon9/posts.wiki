@@ -6,6 +6,7 @@
 - [Context API 변경 감지](https://ko.reactjs.org/docs/context.html#contextprovider)
 
 #### Nuxt
+- 외부 접근 설정: `nuxt.config.ts`에서 `server:{host: '0.0.0.0'}`
 - [Nuxt Upgrade](Nuxt-Upgrade)
 - [Nuxt Proxy](Nuxt-Proxy)
 - [Nuxt란](Nuxt란)
