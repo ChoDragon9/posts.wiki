@@ -93,6 +93,7 @@ dispatch('auth/action', {...}, { root: true })
 
 #### Vue
 - [Vue 공통 컴포넌트 개발 팀](Vue-공통-컴포넌트-개발-팁)
+- [provide inject](https://vuejs.org/v2/api/#provide-inject)
 - Vue 3.0
   - [Vue Composition API](Vue-Composition-API)
   - [Vue 3 Reactivity](Vue-3-Reactivity)
