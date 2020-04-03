@@ -7,6 +7,7 @@
 
 #### Nuxt
 - 외부 접근 설정: `nuxt.config.ts`에서 `server:{host: '0.0.0.0'}`
+  - IE 에서는 Listening on 나오는 주소로 접근하지 않으면 없는 주소로 나옴
 - [Nuxt Upgrade](Nuxt-Upgrade)
 - [Nuxt Proxy](Nuxt-Proxy)
 - [Nuxt란](Nuxt란)
