@@ -36,6 +36,8 @@
 - [Intellij 확장자 안열릴 때](%5Bintellij%5D-확장자-안열릴-때)
 - TypeScript의 types 추적안될 때
   - WebStorm > Preferences > Languages & Frameworks > TypeScript > [x] TypeScript Language Service
+- 2019.3 버전부터 Nullish Coalescing operator 사용가능
+- yarn : Languages and Frameworks | Node.js and NPM 에서 yarn 설정 가능
 
 #### 소소한팁
 - `upsert`: Update와 Insert
