@@ -8,6 +8,11 @@
 #### Nuxt
 - 외부 접근 설정: `nuxt.config.ts`에서 `server:{host: '0.0.0.0'}`
   - IE 에서는 Listening on 나오는 주소로 접근하지 않으면 없는 주소로 나옴
+- 에러 페이지 처리
+  - `/layouts/error.vue` 컴포넌트로 처리
+  - props로 `error` 프로퍼티가 전달됨
+  - `error`는 `{message: string, statusCode: number}` 형태임
+  - Context.error 함수를 통해 에러 페이지로 이동 시킬 수 있음
 - [Nuxt Upgrade](Nuxt-Upgrade)
 - [Nuxt Proxy](Nuxt-Proxy)
 - [Nuxt란](Nuxt란)
