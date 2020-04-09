@@ -6,6 +6,9 @@
 - [Context API 변경 감지](https://ko.reactjs.org/docs/context.html#contextprovider)
 
 #### Nuxt
+- 타임아웃 테스트
+  - 서버 응답 타임아웃: [Nuxt Proxy](Nuxt-Proxy)에서 `option.timeout`을 `100`로 설정해서 확인
+  - 클라이언트 요청 타임아웃: `$axios.create({timeout: 100})`로 확인
 - 외부 접근 설정: `nuxt.config.ts`에서 `server:{host: '0.0.0.0'}`
   - IE 에서는 Listening on 나오는 주소로 접근하지 않으면 없는 주소로 나옴
 - 에러 페이지 처리
@@ -14,7 +17,7 @@
   - `error`는 `{message: string, statusCode: number}` 형태임
   - Context.error 함수를 통해 에러 페이지로 이동 시킬 수 있음
 - [Nuxt Upgrade](Nuxt-Upgrade)
-- [Nuxt Proxy](Nuxt-Proxy)
+- [Nuxt Proxy](Nuxt-Proxy) 
 - [Nuxt란](Nuxt란)
 - [Nuxt 폴더구조](Nuxt-폴더구조)
 - Vue ESLint
