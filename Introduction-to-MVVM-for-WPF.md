@@ -1,8 +1,11 @@
-이 문서는 MVVM의 최초로 언급된 [Introduction to Model/View/ViewModel pattern for building WPF apps](https://blogs.msdn.microsoft.com/johngossman/2005/10/08/introduction-to-modelviewviewmodel-pattern-for-building-wpf-apps/)를 번역한 문서입니다. 
-
+---
+title: Introduction to MVVM for WPF
+sidebar: auto
 ---
 
-#### 본문요약
+> 이 문서는 MVVM의 최초로 언급된 [Introduction to Model/View/ViewModel pattern for building WPF apps](https://blogs.msdn.microsoft.com/johngossman/2005/10/08/introduction-to-modelviewviewmodel-pattern-for-building-wpf-apps/)를 번역한 문서입니다. 
+
+## 본문요약
 - Model과 View는 MVC에서 정의된 역할과 동일합니다.
   - Model은 상태저장, 비즈니스 로직, 순수한 데이터입니다.
   - View는 시각적인 요소를 담당합니다.
@@ -12,7 +15,7 @@
   - UI의 재사용 가능한 부분에 대한 추상적 표현
   - Selection과 Commands를 포함
 
-#### 번역
+## 번역
 
 MVVM은 MVC의 변형으로, 현대 UI 개발 플랫폼에 맞게 제작되었으며, 개발자가 아닌 디자이너가 담당합니다.
 이 설계는 HTML 또는 XAML과 같은 선언적 형태로 거의 항상 수행되며, Dreamweaver, Flash 또는 Sparkle과 같은 WYSIWYG 도구를 사용하는 경우가 매우 많습니다. 전체 애플리케이션이 하나의 환경과 언어를 사용하여 구축되는 Smalltalk 기원에서 웹의 매우 친숙한 현대적 환경 및 현재 Avalon 개발로 발전하는 MVC 또한 MVVM은 데이터 바인딩을 위한 일반적인 메커니즘에 의존합니다. 나중에 그 메커니즘에 의존합니다.
@@ -49,5 +52,5 @@ Model은 어셈블리 목록이며, 각 어셈블리 목록과 연결됩니다. 
 
 MVVM 패턴을 탐색하면 UI 문제가 해당 용어에 빠르게 표시됩니다. 실제로 전체 스파클 UI는 패턴을 사용하여 정의됩니다. 모양 패널의 Model인 "편집 영역에서 선택한 모양 또는 컨트롤"은 그 자체로 Scene 편집기의 ViewModel 개념입니다. 스파클 내부의 패널 레이아웃에는 모든 등록된 패널 목록, View를 위치시키는 분할기가 있는 그리드, 그리고 현재 표시되는 패널과 해당 패널의 논리적 컨테이너가 포함된 ViewModel로 구성된 Model이 있습니다.
 
-#### 원본
+## 원본
 [Introduction to Model/View/ViewModel pattern for building WPF apps](https://blogs.msdn.microsoft.com/johngossman/2005/10/08/introduction-to-modelviewviewmodel-pattern-for-building-wpf-apps/)
