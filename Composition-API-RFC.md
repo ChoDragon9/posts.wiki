@@ -16,8 +16,6 @@ RFC(Request for Comments) 문서는 비평을 기다리는 문서라는 의미�
 - 참고 이슈: [#42](https://github.com/vuejs/rfcs/pull/42)
 
 ## 요약
-> Introducing the Composition API: a set of additive, function-based APIs that allow flexible composition of component logic.
-
 컴포지션 API 소개: 컴포넌트 로직을 유연하게 구성할 수 있는 부가적인 함수기반 API 세트입니다.
 
 ## 기초 예제
