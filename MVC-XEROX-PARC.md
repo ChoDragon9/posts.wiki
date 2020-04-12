@@ -17,13 +17,13 @@ PARC는 컴퓨터 연구/개발을 하는 정보 기술 및 하드웨어 시스�
 MVC 노트는 이 배경에 판독해야 합니다. The user was the czar; everything done at LRG was done to support him. 초기 문서에는 MVC에 대한 [몇 가지 배경(1979.03.22)](http://folk.uio.no/trygver/1979/sysreq/SysReq.pdf)이 추가되어 있습니다.
 
 
-저는 가끔 제 능력보다 더 많은 공을 인정받았습니다. 그래서 저는 스몰토크의 독창적인 발명가가 아니라는 것을 강조해야 합니다.
+저는 가끔 제 능력보다 더 많은 공을 인정받았습니다. 그래서 저는 [Smalltalk](https://en.wikipedia.org/wiki/Smalltalk)의 독창적인 발명가가 아니라는 것을 강조해야 합니다.
 저는 이 혁신적인 혁신에 매우 빠르고 열정적인 사용자 중 한 명일 뿐입니다.
 `1978년` 제록스 파크에 있는 `최초의 MVC 노트`를 처음으로 구현하여 썼습니다.
 메모는 Model, View, Controller 및 Editor의 네 가지 용어를 정의합니다.
 Editor는 View와 마우스 및 키보드와 같은 입력 장치 사이의 인터페이스로 필요할 때 생성하는 사용 후 삭제 구성 요소입니다.
 
-짐 알토프(Jim Althoff)와 다른 사람들은 제가 제록스 파크를 떠난 후에 MVC를 Smalltalk-80 class library에 적용했습니다. 저는 이 일에 관여하지 않았습니다. 짐 알토프(Jim Althoff)는 나와는 조금 다르게 Controller라는 용어를 사용한다. `원래의 MVC의 중요한 측면`은 그것의 `Controller가 그것의 하위 View를 만들고 조정하는 책임`이 있다는 것이었습니다. 또한 이후의 MVC 구현에서는 View가 자신과 관련된 사용자 입력을 수용하고 처리합니다. Controller는 Controller/View 어셈블리와 관련된 입력을 수용하고 처리하며, 현재는 Tool이라고 합니다.
+짐 알토프(Jim Althoff)와 다른 사람들은 제가 제록스 파크를 떠난 후에 MVC를 [Smalltalk-80](https://en.wikipedia.org/wiki/Smalltalk) class library에 적용했습니다. 저는 이 일에 관여하지 않았습니다. 짐 알토프(Jim Althoff)는 나와는 조금 다르게 Controller라는 용어를 사용한다. `원래의 MVC의 중요한 측면`은 그것의 `Controller가 그것의 하위 View를 만들고 조정하는 책임`이 있다는 것이었습니다. 또한 이후의 MVC 구현에서는 View가 자신과 관련된 사용자 입력을 수용하고 처리합니다. Controller는 Controller/View 어셈블리와 관련된 입력을 수용하고 처리하며, 현재는 Tool이라고 합니다.
 
 `MVC의 기본 목적`은 `사용자의 멘탈모델과 컴퓨터에 존재하는 디지털 모델 간의 차이를 연결`하는 것입니다.
 `이상적인 MVC 솔루션`은 `사용자가 도메인 정보를 직접 보고 조작하는 착각을 지원`합니다.
@@ -34,9 +34,9 @@ Editor는 View와 마우스 및 키보드와 같은 입력 장치 사이의 인�
 MVC는 사용자가 크고 복잡한 데이터 세트를 제어하는 문제에 대한 일반적인 해결책으로 간주되었습니다.
 가장 어려운 부분은 다른 건축적 요소들의 좋은 이름에 부딪히는 것이었습니다. [모델 뷰 편집기(1979.05.12)](http://heim.ifi.uio.no/~trygver/1979/mvc-1/1979-05-MVC.pdf)가 첫 번째 세트였습니다.
 
-특히 Adelle Goldberg와 오랜 토론 끝에 [Model-View-Controller(1979.12.10)](http://heim.ifi.uio.no/~trygver/2007/MVC_Originals.pdf)라는 용어를 사용했습니다.
+특히 [Adelle Goldberg](https://en.wikipedia.org/wiki/Adele_Goldberg_(computer_scientist))와 오랜 토론 끝에 [Model-View-Controller(1979.12.10)](http://heim.ifi.uio.no/~trygver/2007/MVC_Originals.pdf)라는 용어를 사용했습니다.
 
-Controller는 제가 지금 Tool이라고 부르는 곳에 있었습니다. Smalltalk-80 Controller는 Editor라는 네 번째 요소입니다. 이것은 View와 마우스와 키보드 같은 입력 장치 사이의 인터페이스로 필요에 따라 View가 생성하는 사용 후 삭제 구성요소입니다.
+Controller는 제가 지금 Tool이라고 부르는 곳에 있었습니다. [Smalltalk-80](https://en.wikipedia.org/wiki/Smalltalk) Controller는 Editor라는 네 번째 요소입니다. 이것은 View와 마우스와 키보드 같은 입력 장치 사이의 인터페이스로 필요에 따라 View가 생성하는 사용 후 삭제 구성요소입니다.
 
 MVC 문제는 내가 1979년에 깨달은 것보다 더 많은 측면을 가지고 있습니다. 저는 2003년 8월 20일에 쓰여진 마지막 초안이 서로 다른 측면을 분리하기 위해 패턴 언어를 연구하기 시작했습니다. 그 계획은 현재의 단 한 명의 작가만이 아니라 한 그룹의 작가들에 의해 개선되어야 한다는 것이었습니다. 불행하게도, 그 프로젝트는 그의 시점에서 중단되었습니다.
 
