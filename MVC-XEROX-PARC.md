@@ -48,7 +48,7 @@ MVC 문제는 내가 1979년에 깨달은 것보다 더 많은 측면을 가지�
 - JavaZONE, Oslo, 2003.
 - Handout with draft pattern language [PDF](http://heim.ifi.uio.no/~trygver/2003/javazone-jaoo/MVC_pattern.pdf)
 
-MVC는 1978년에 특정 문제에 대한 설계 솔루션으로 구상되었습니다. 최상위 목표는 관련 정보 공간에 대한 사용자의 멘탈모델을 지원하고 사용자가 이 정보를 검사하고 편집할 수 있도록 하는 것이었습니다. 첫 번째 부분에서는 원래 문제를 설명하고 선택한 솔루션에 대해 설명합니다. 두 번째 부분에서는 원래의 아이디어를 설명하고 현재의 당면 과제를 원래 목표까지 포함하도록 범위를 확장합니다. 그것은 모두 요약된 MVC 패턴 언어로 요약되어 있습니다.
+MVC는 1978년에 특정 문제에 대한 설계 솔루션으로 구상되었습니다. 최상위 목표는 관련 정보 공간에 대한 사용자의 멘탈모델을 지원하고 사용자가 이 정보를 검사하고 편집할 수 있도록 하는 것이었습니다. 첫 번째 부분에서는 원래 문제를 설명하고 선택한 솔루션에 대해 설명합니다. 두 번째 부분에서는 원래의 아이디어를 설명하고 현재의 당면 과제를 원래 목표까지 포함하도록 범위를 확장합니다. 그것은 모두 요약된 [MVC 패턴 언어](http://heim.ifi.uio.no/~trygver/2003/javazone-jaoo/MVC_pattern.pdf)로 요약되어 있습니다.
 
 ## THING-MODEL-VIEW-EDITOR an Example from a planning system.
 - Xerox PARC technical note May 1979 [PDF](http://heim.ifi.uio.no/~trygver/1979/mvc-1/1979-05-MVC.pdf)
