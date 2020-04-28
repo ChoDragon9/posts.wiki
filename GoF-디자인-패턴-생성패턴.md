@@ -84,6 +84,13 @@ console.log(instance1 === instance2); // true
 - 생성할 객체를 기술하는 책임을 자신의 서브클래스가 지정했으면 할 때
 - 객체 생성의 책임을 몇 개의 보조 서브클래스 가운데 하나에게 위임하고, 어떤 서브클래서가 위임자인지에 대한 정보를 국소화시키고 싶을 때
 
+### TypeScript
+```ts
+```
+```ts
+```
+
+### ES6 Class
 ```js
 class FullTime {
   constructor () {
