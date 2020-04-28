@@ -22,65 +22,60 @@ sidebar: auto
   2) 맨 처음 참조되는 시점에 영속적 저장소의 객체를 메모리로 옮깁니다.
   3) 실제 객체에 접근하기 전에, 다른 객체가 그것을 변경하지 못하도록 실제 객체에 대해 잠금(lock)을 겁니다.
   
-### ES6 예
+### ES6 Class
 ```js
 class GeoCoder {
-  constructor () {}
-  getLatLng (address) {
+  getLatLng(address) {
     switch (address) {
-      case "Amsterdam" :
-        return "52.3700° N, 4.8900° E"
-      case "London" :
-        return "51.5171° N, 0.1062° W"
-      case "Paris" :
-        return "48.8742° N, 2.3470° E"
-      case "Berlin" :
-        return "52.5233° N, 13.4127° E"
+      case 'Amsterdam' :
+        return '52.3700° N, 4.8900° E';
+      case 'London' :
+        return '51.5171° N, 0.1062° W';
+      case 'Paris' :
+        return '48.8742° N, 2.3470° E';
+      case 'Berlin' :
+        return '52.5233° N, 13.4127° E';
       default :
-        return ""
+        return ''
     }
   }
- }
-  
- class GeoProxy {
-  constructor () {
-    this.geocoder = new GeoCoder()
-    this.geocache = {}
+}
+
+class GeoProxy {
+  constructor() {
+    this.geoCoder = new GeoCoder();
+    this.geocache = new Map();
   }
-  getLatLng (address) {
-    if (!this.geocache[address]) {
-        this.geocache[address] = this.geocoder.getLatLng(address);
+
+  getLatLng(address) {
+    if (!this.geocache.has(address)) {
+      this.geocache.set(address, this.geoCoder.getLatLng(address));
     }
-    console.log(address + ": " + this.geocache[address]);
-    return this.geocache[address];
+    console.log(`${address}: ${this.geocache.get(address)}`);
+    return this.geocache.get(address);
   }
-  getCount () {
-    let count = 0;
-    for (let code in this.geocache) {
-      count++;
-    }
-    return count;
+
+  getCount() {
+    return this.geocache.size;
   }
- }
+}
 ```
 ```js
 const geo = new GeoProxy();
 
-// geolocation requests
+geo.getLatLng('Paris');
+geo.getLatLng('London');
+geo.getLatLng('London');
+geo.getLatLng('London');
+geo.getLatLng('London');
+geo.getLatLng('Amsterdam');
+geo.getLatLng('Amsterdam');
+geo.getLatLng('Amsterdam');
+geo.getLatLng('Amsterdam');
+geo.getLatLng('London');
+geo.getLatLng('London');
 
-geo.getLatLng("Paris");
-geo.getLatLng("London");
-geo.getLatLng("London");
-geo.getLatLng("London");
-geo.getLatLng("London");
-geo.getLatLng("Amsterdam");
-geo.getLatLng("Amsterdam");
-geo.getLatLng("Amsterdam");
-geo.getLatLng("Amsterdam");
-geo.getLatLng("London");
-geo.getLatLng("London");
-
-console.log("Cache size: " + geo.getCount());
+console.log(`Cache size: ${geo.getCount()}`);
 ```
   
 ## 퍼사드(Facade)
