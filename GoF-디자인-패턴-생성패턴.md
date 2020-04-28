@@ -294,15 +294,6 @@ clonedCustomer.say()
 - 합성할 객체들의 표현이 서로 다르더라도 생성 절차에서 이를 지원해야 할 때
 
 ```js
-class Shop {
-  constructor () {}
-  construct (builder) {
-    builder.step1()
-    builder.step2()
-    return builder.get()
-  }
-}
-
 class Car {
   constructor () {
     this.doors = 0
@@ -314,19 +305,6 @@ class Car {
     console.log(`I am a ${this.doors}-door car`)
   }
 }
-
-class Truck {
-  constructor () {
-    this.doors = 0
-  }
-  addParts () {
-    this.doors = 2
-  }
-  say () {
-    console.log(`I am a ${this.doors}-door truck`)
-  }
-}
-
 class CarBuilder {
   constructor () {
     this.car = null
@@ -342,6 +320,17 @@ class CarBuilder {
   }
 }
 
+class Truck {
+  constructor () {
+    this.doors = 0
+  }
+  addParts () {
+    this.doors = 2
+  }
+  say () {
+    console.log(`I am a ${this.doors}-door truck`)
+  }
+}
 class TruckBuilder {
   constructor () {
     this.truck = null
@@ -356,6 +345,15 @@ class TruckBuilder {
     return this.truck
   }
 }
+
+class Shop {
+  constructor () {}
+  construct (builder) {
+    builder.step1()
+    builder.step2()
+    return builder.get()
+  }
+}
 ```
 ```js
 const shop = new Shop()
@@ -367,4 +365,6 @@ const truck = shop.construct(truckBuilder)
 
 car.say()
 truck.say()
+// I am a 4-door car
+// I am a 2-door truck
 ```
