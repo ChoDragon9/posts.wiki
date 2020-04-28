@@ -7,7 +7,7 @@ tags: [pattern]
 category: 패턴
 sidebar: auto
 ---
-## 반복자(Iterator)
+## 이터레이터(Iterator)
 내부 표현부를 노출하지 않고 어떤 객체 집합에 속한 원소들을 순차적으로 접근할 수 있는 방법을 제공하는 패턴이다.
 
 * 객체 내부 표현 방식을 모르고도 집합 객체의 각 원소들에 접근하고 싶을 때
@@ -82,7 +82,7 @@ circle
 one
 ```
 
-## 감시자(Observer)
+## 옵져버(Observer)
 객체 사이에 일 대 다의 의존 관계를 정의해 두어, 어떤 객체의 상태가 변할 때 그 객체의 의존성을 가진 다른 객체들이 그 변화를 통지받고 자동으로 갱신될 수 있게 만드는 패턴이다. (Publish-Subscribe 관계)
 
 ![](../img/design-pattern/38173909-3a7ffcba-3600-11e8-9db0-cc2f935acd9f.jpg)
@@ -241,7 +241,7 @@ shipping.setStrategy(fedex)
 console.log(`Fedex Strategy: ${shipping.calculate(baggage)}`)
 ```
 
-## 책임 연쇄(Chain of responsibility)
+## 책임연쇄(Chain of responsibility)
 메시지를 보내는 객체와 이를 받아 처리하는 객체들 간의 결합도를 없애기 위한 패턴입니다. 하나의 요청에 대한 처리가 반드시 
 한 객체에서만 되지 않고, 여러 객체에서 그 처리 기회를 주려는 것입니다.
 
@@ -288,7 +288,7 @@ const calculator = new Calculator()
 calculator.add(100).sub(50).sub(20).print() //30
 ```
 
-## 명령(Command)
+## 커멘드(Command)
 요청 자체를 캡슐화하는 것입니다. 이를 통해 요청이 서로 다른 사용자를 매개변수로 만들고, 요청을 대기시키거나 로깅하며, 되돌릴 수 있는 연산을 지원합니다.(Action, Transaction)
 
 ![](../img/design-pattern/38409379-2dedec9a-39bc-11e8-9d7d-51be93c63472.jpg)
@@ -492,7 +492,7 @@ Mary: $22000 and 23 vacation days
 Boss: $275000 and 53 vacation days
 ```
 
-## 중재자(Mediator)
+## 미디에이터(Mediator)
 한 집합에 속해있는 객체들의 상호작용을 캡슐화하는 객체를 정의하는 패턴이다. 객체들이 직접 서로를 참조하지 않도록 함으로써
 객체들 사이의 소결합(loose coupling)을 촉진시키며, 개발자가 객체들의 상호작용을 독립적으로 다양화시킬 수 있게 만든다.
 
@@ -615,7 +615,7 @@ console.log(mike.name)
 console.log(john.name)
 ```
 
-## 해석자(Interpreter)
+## 인터프리터(Interpreter)
 주어진 언어에 대해, 그 언어의 문법을 위한 표현 수단을 정의하고, 이와 어울러 그 표현 수단을 사용하여 해당 언어로 작성된 문장을 해석하는 해석기를 정의하는 패턴이다.
 
 ![](../img/design-pattern/38486084-f12efd6e-3c16-11e8-84d1-1b3165d76704.jpg)
