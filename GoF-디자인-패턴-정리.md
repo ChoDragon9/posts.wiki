@@ -7,6 +7,7 @@ category: 패턴
 ---
 #### 생성패턴
 - **싱글턴** : 오직 한 개의 인스턴스 보장, 전역적인 접근 제공
+  - [Angular Service](https://angular.io/guide/dependency-injection#injector-hierarchy-and-service-instances)
 - **팩토리 메서드** : 객체 생성 인터페이스 정의, 서브클래스에서 클래스 생성 결정
 - **추상 팩토리** : 객체 생성과 표현을 분리
 - **프로토타입** : 원형 복사해서 새로운 객체 생성
@@ -14,8 +15,10 @@ category: 패턴
 
 #### 구조패턴
 - **프록시** : 다른 객체에 대한 접근 제어
+  - [ES6 Proxy](https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/Proxy)
 - **퍼사드** : 인터페이스를 집합에 대한 획일화된 하나의 인터페이스 제공
 - **데코레이터** : 객체 동적 새로운 책임 추가
+  - [TypeScript Decorator](https://www.typescriptlang.org/docs/handbook/decorators.html)
 - **컴포지트** : 하나의 추상 클래스로 부분과 전체의 계층을 표현
 - **브릿지** : 구현에서 추상을 분리하여, 이들이 독립적으로 다양성을 가질 수 있도록 함
 - **어뎁터** : 서로 일치하지 않는 인터페이스를 사용자가 기대하는 인터페이스 형태로 적응
