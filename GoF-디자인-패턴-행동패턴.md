@@ -108,8 +108,8 @@ class Click {
 }
 ```
 ```js
-const clickHandler = (item) => console.log("1 fired: " + item)
-const clickHandler2 = (item) => console.log("2 fired: " + item)
+const clickHandler = (item) => console.log(`1 fired: ${item}`)
+const clickHandler2 = (item) => console.log(`2 fired: ${item}`)
 
 const click = new Click();
 
