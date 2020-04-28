@@ -501,49 +501,47 @@ console.log(`New cost: ${newCost}`)
 - 어플리케이션이 객체의 identity에 의존적이지 않을 때
 
 ```js
-class Flyweight {
+class FlyWeight {
   constructor (make, model, processor) {
-    this.make = make
-    this.model = model
-    this.processor = processor 
+    this.make = make;
+    this.model = model;
+    this.processor = processor
   }
 }
 
 const FlyWeightFactory = {
-  flyweights: {},
+  flyweights: new Map(),
   get (make, model, processor) {
-    const objId = `${make} ${model} ${processor}`
-    if (!this.flyweights[objId]) {
-      this.flyweights[objId] = new Flyweight(make, model, processor)
+    const objId = `${make} ${model} ${processor}`;
+    if (!this.flyweights.has(objId)) {
+      this.flyweights.set(objId, new FlyWeight(make, model, processor));
     }
-    return this.flyweights[objId]
+    return this.flyweights.get(objId)
   },
   getCount () {
-    return Object.keys(this.flyweights).length
+    return this.flyweights.size
   }
-}
+};
 
 class ComputerCollection {
   constructor () {
-    this.computers = {}
-    this.count = 0 
+    this.computers = new Map();
   }
   add (make, model, processor, memory, tag) {
-    this.computers[tag] = new Computer(make, model, processor, memory, tag)
-    this.count++
+    this.computers.set(tag, new Computer(make, model, processor, memory, tag));
   }
   get (tag) {
-    return this.computers[tag]
+    return this.computers.get(tag)
   }
   getCount () {
-    return this.count
+    return this.computers.size
   }
 }
 
 class Computer {
   constructor (make, model, processor, memory, tag) {
-    this.flyweight = FlyWeightFactory.get(make, model, processor)
-    this.memory = memory
+    this.flyweight = FlyWeightFactory.get(make, model, processor);
+    this.memory = memory;
     this.tag = tag
   }
   getMake () {
@@ -553,16 +551,16 @@ class Computer {
 }
 ```
 ```js
-const computers = new ComputerCollection()
+const computers = new ComputerCollection();
 
-computers.add("Dell", "Studio XPS", "Intel", "5G", "Y755P")
-computers.add("Dell", "Studio XPS", "Intel", "6G", "X997T")
-computers.add("Dell", "Studio XPS", "Intel", "2G", "U8U80")
-computers.add("Dell", "Studio XPS", "Intel", "2G", "NT777")
-computers.add("Dell", "Studio XPS", "Intel", "2G", "0J88A")
-computers.add("HP", "Envy", "Intel", "4G", "CNU883701")
-computers.add("HP", "Envy", "Intel", "2G", "TXU003283")
+computers.add('Dell', 'Studio XPS', 'Intel', '5G', 'Y755P');
+computers.add('Dell', 'Studio XPS', 'Intel', '6G', 'X997T');
+computers.add('Dell', 'Studio XPS', 'Intel', '2G', 'U8U80');
+computers.add('Dell', 'Studio XPS', 'Intel', '2G', 'NT777');
+computers.add('Dell', 'Studio XPS', 'Intel', '2G', '0J88A');
+computers.add('HP', 'Envy', 'Intel', '4G', 'CNU883701');
+computers.add('HP', 'Envy', 'Intel', '2G', 'TXU003283');
 
-console.log("Computers: " + computers.getCount())
-console.log("Flyweights: " + FlyWeightFactory.getCount())
+console.log(`Computers: ${computers.getCount()}`);
+console.log(`Flyweights: ${FlyWeightFactory.getCount()}`);
 ```
