@@ -354,61 +354,82 @@ traverse(0, tree);
 - 추상적인 개념과 이에 대한 구현 사이의 지속적인 종속 관계를 피하고 싶을 때, 이를테면 런타임에 구현 방법을 선택하거나 구현 내용을 변경하고 싶을 때가 여기에 해당합니다.
 - 추상적 개념과 구현 모두가 독립적으로 서브클래싱을 통해 확장되어야 할 때. 이때, 가교 패턴은 개발자가 구현을 또 다른 추상적 개념과 연결할 수 있게 할 뿐 아니라, 각각을 독립적으로 확장가능하게 합니다.
 
-```js
-// input devices
+```ts
+namespace InputDevices {
+  export class Gestures {
+    output: OutputDevices.OutputInterface;
 
-class Gestures {
-  constructor (output) {
-    this.output = output 
+    constructor (output) {
+      this.output = output
+    }
+    tap () { this.output.click() }
+    swipe () { this.output.move() }
+    pan () { this.output.drag() }
+    pinch () { this.output.zoom() }
   }
-  tap () { this.output.click() }
-  swipe () { this.output.move() }
-  pan () { this.output.drag() }
-  pinch () { this.output.zoom() }
-}
 
-class Mouse {
-  constructor (output) {
-    this.output = output
+  export class Mouse {
+    output: OutputDevices.OutputInterface;
+
+    constructor (output) {
+      this.output = output
+    }
+    click () { this.output.click() }
+    move () { this.output.move() }
+    down () { this.output.drag() }
+    wheel () { this.output.zoom() }
   }
-  click () { this.output.click() }
-  move () { this.output.move() }
-  down () { this.output.drag() }
-  wheel () { this.output.zoom() }
 }
 
-// output devices
+namespace OutputDevices {
+  export interface OutputInterface {
+    click: () => void
+    move: () => void
+    drag: () => void
+    zoom: () => void
+  }
 
-class Screen {
-  click () { console.log("Screen select") }
-  move () { console.log("Screen move") }
-  drag () { console.log("Screen drag") }
-  zoom () { console.log("Screen zoom in") }
-}
+  export class Screen implements OutputInterface {
+    click () { console.log('Screen select') }
+    move () { console.log('Screen move') }
+    drag () { console.log('Screen drag') }
+    zoom () { console.log('Screen zoom in') }
+  }
 
-class Audio {
-  click () { console.log("Sound oink") }
-  move () { console.log("Sound waves") }
-  drag () { console.log("Sound screetch") }
-  zoom () { console.log("Sound volume up") }
+  export class Audio implements OutputInterface {
+    click () { console.log('Sound oink') }
+    move () { console.log('Sound waves') }
+    drag () { console.log('Sound screetch') }
+    zoom () { console.log('Sound volume up') }
+  }
 }
 ```
 ```js
-const screen = new Screen()
-const audio = new Audio()
+const outputScreen = new OutputDevices.Screen();
+const outputAudio = new OutputDevices.Audio();
 
-const hand = new Gestures(screen)
-const mouse = new Mouse(audio)
+const hand = new InputDevices.Gestures(outputScreen);
+const mouse = new InputDevices.Mouse(outputAudio);
 
-hand.tap()
-hand.swipe()
-hand.pinch()
-hand.pan()
+hand.tap();
+hand.swipe();
+hand.pinch();
+hand.pan();
 
-mouse.click()
-mouse.move()
-mouse.wheel()
-mouse.down()
+mouse.click();
+mouse.move();
+mouse.wheel();
+mouse.down();
+```
+```
+Screen select
+Screen move
+Screen zoom in
+Screen drag
+Sound oink
+Sound waves
+Sound volume up
+Sound screetch
 ```
 
 ## 어뎁터(Adapter)
