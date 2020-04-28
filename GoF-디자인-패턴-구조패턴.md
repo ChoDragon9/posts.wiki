@@ -77,6 +77,20 @@ geo.getLatLng('London');
 
 console.log(`Cache size: ${geo.getCount()}`);
 ```
+```
+Paris: 48.8742° N, 2.3470° E
+London: 51.5171° N, 0.1062° W
+London: 51.5171° N, 0.1062° W
+London: 51.5171° N, 0.1062° W
+London: 51.5171° N, 0.1062° W
+Amsterdam: 52.3700° N, 4.8900° E
+Amsterdam: 52.3700° N, 4.8900° E
+Amsterdam: 52.3700° N, 4.8900° E
+Amsterdam: 52.3700° N, 4.8900° E
+London: 51.5171° N, 0.1062° W
+London: 51.5171° N, 0.1062° W
+Cache size: 3
+```
 
 ### ES6 Function
 ```js
