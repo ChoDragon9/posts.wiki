@@ -214,7 +214,7 @@ class Employee {
     this.name = name;
   }
   say () {
-    console.log("I am employee " + this.name);
+    console.log(`I am employee ${this.name}`);
   }
 }
 
@@ -229,10 +229,12 @@ class EmployeeFactory {
 const persons = [];
 const employeeFactory = new EmployeeFactory();
 
-persons.push(employeeFactory.create("Joan DiSilva"));
-persons.push(employeeFactory.create("Tim O'Neill"));
+persons.push(employeeFactory.create('Joan DiSilva'));
+persons.push(employeeFactory.create('Tim O\'Neill'));
 
-persons.forEach(person=>person.say())
+persons.forEach(person => person.say())
+// I am employee Joan DiSilva
+// I am employee Tim O'Neill
 ```
 
 ## 원형(Prototype)
