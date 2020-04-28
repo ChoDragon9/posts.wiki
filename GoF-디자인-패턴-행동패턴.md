@@ -138,7 +138,7 @@ click.fire('event #2');
 class Red {
   constructor () {}
   go(context) {
-    console.log("Red --> for 1 minute")
+    console.log('Red --> for 1 minute')
     context.setState(new Green())
   }
 }
@@ -146,7 +146,7 @@ class Red {
 class Green {
   constructor () {}
   go(context) {
-    console.log("Green --> for 1 minute")
+    console.log('Green --> for 1 minute')
     context.setState(new Yellow())
   }
 }
@@ -154,7 +154,7 @@ class Green {
 class Yellow {
   constructor () {}
   go(context) {
-    console.log("Yellow --> for 10 seconds")
+    console.log('Yellow --> for 10 seconds')
     context.setState(new Red())
   }
 }
