@@ -33,14 +33,12 @@ class Iterator {
     if (!this.hasNext()) {
       throw new Error(`Index is last item. use hasNext method.`)
     }
-
     this.index++
   }
   previous () {
     if (!this.hasPrevious()) {
       throw new Error(`Index is first item. use hasPrevious method.`)
     }
-
     this.index--
   }
   hasNext () {
@@ -65,11 +63,23 @@ class Iterator {
 }
 ```
 ```js
-const items = ["one", 2, "circle", true, "Applepie"];
+const items = ['one', 2, 'circle', true, "Applepie"];
 const iter = new Iterator(items);
 
 iter.forEach(item => console.log(item))
 iter.forEachRight(item => console.log(item))
+```
+```
+one
+2
+circle
+true
+Applepie
+Applepie
+true
+circle
+2
+one
 ```
 
 ## 감시자(Observer)
