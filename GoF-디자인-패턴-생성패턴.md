@@ -13,6 +13,7 @@ sidebar: auto
 * 클래스의 인스턴스가 오직 하나여야 함을 보장하고, 잘 정의된 접근점으로 모든 사용자가 접근 할 수 있도록 해야 할 때
 * 유일한 인스턴스가 서브클래싱으로 확장되어야 하며, 사용자는 코드의 수정없이 확장된 서브클래스의 인스턴스를 사용할 수 있어야 할 때
 
+### ES6 Class
 ```js
 class Person {
   constructor () {}
@@ -36,6 +37,21 @@ const instance1 = Singleton.getInstance()
 const instance2 = Singleton.getInstance()
 
 console.log(instance1 === instance2) // true
+```
+
+### ES6 Module
+```js
+class Person {
+  constructor () {}
+}
+
+export default new Person();
+```
+```js
+import instance1 from './singleton-module'
+import instance2 from './singleton-module'
+
+console.log(instance1 === instance2);
 ```
 
 ## 팩토리 메서드
