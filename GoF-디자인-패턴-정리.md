@@ -29,6 +29,7 @@ category: 패턴
   - [ES6 Iterator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols)
 - **옵져버** : 객체 사이에 일 대 다의 의존 관계를 정의해 두어, 어떤 객체의 상태가 변할 때 그 객체의 의존성을 가진 다른 객체들이 그 변화를 통지받고 자동으로 갱신될 수 있게 만드는 패턴
   - [MutationObserver](https://developer.mozilla.org/ko/docs/Web/API/MutationObserver)
+  - [IntersectionObserver](https://developer.mozilla.org/ko/docs/Web/API/IntersectionObserver/IntersectionObserver)
 - **상태** : 객체의 내부 상태에 따라 스스로 행동을 변경할 수 있게 끔 허가하는 패턴
 - **전략** : 동일 계열의 알고리즘군을 정의하고, 각각의 알고리즘을 캡슐화하여, 이 들을 상호교환이 가능하도록 만드는 패턴
 - **책임연쇄** : 하나의 요청에 대한 처리가 반드시 한 객체에거만 되지 않고, 여러 객체에서 그 처리 기회줌
