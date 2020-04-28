@@ -262,26 +262,27 @@ class CustomerPrototype {
 
 class Customer {
   constructor (first, last, status) {
-    this.first = first
-    this.last = last
-    this.status = status
+    Object.assign(this, {first, last, status})
   }
   say () {
-    console.log(`name: ${this.first} ${this.last}, status: ${this.status}`)
+    const {first, last, status} = this
+    console.log(`name: ${first} ${last}, status: ${status}`)
   }
 }
 ```
 ```js
-const proto = new Customer("n/a", "n/a", "pending")
-const prototype = new CustomerPrototype(proto)
+const customer = new Customer('n/a', 'n/a', 'pending')
+const prototype = new CustomerPrototype(customer)
 
-const customer = prototype.clone()
-customer.first = "Peter"
-customer.last = "Cho"
-customer.status = "closed"
+const clonedCustomer = prototype.clone()
+clonedCustomer.first = 'Peter'
+clonedCustomer.last = 'Cho'
+clonedCustomer.status = 'closed'
+
 customer.say()
-
-proto.say()
+clonedCustomer.say()
+// name: n/a n/a, status: pending
+// name: Peter Cho, status: closed
 ```
 
 ## 빌더(builder)
