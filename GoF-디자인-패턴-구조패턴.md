@@ -237,7 +237,7 @@ console.log(result)
 // Joan Templeton has been approved for a $100,000 mortgage
 ```
 
-## 장식자(Decorator)
+## 데코레이터(Decorator)
 객체에 동적으로 새로운 책임을 추가할 수 있게 합니다. 기능을 추가하려면, 서브클래스를 생성하는 것보다 융통성 있는 방법을 제공합니다.(Wrapper)
 
 ![](../img/design-pattern/38482088-ccf5a1ea-3c08-11e8-9f13-9f9406b58480.jpg)
@@ -277,7 +277,7 @@ decorated.say();
 // Decorated User: Kelly, Broadway, New York
 ```
 
-## 복합체(Composite)
+## 컴포지트(Composite)
 부분과 전체의 계층을 표현하기 위해 객체들을 모아 트리 구조로 구성합니다. 사용자로 하여금 개별 객체와 복합 객체를 모두 동일하게 다룰 수 있도록 하는 패턴입니다.
 기본 클래스와 이들의 컨테이너를 모두 표현할 수 있는 하나의 추상화 클래스를 정의하는 것입니다.
 
@@ -346,7 +346,7 @@ right.add(rightright);
 traverse(0, tree);
 ```
 
-## 가교(Bridge)
+## 브릿지(Bridge)
 구현에서 추상을 분리하여, 이들이 독립적으로 다양성을 가질 수 있도록 합니다.(Handle/Body)
 
 ![](../img/design-pattern/38486883-4a89f43e-3c19-11e8-9025-ec560062fe4e.jpg)
@@ -411,7 +411,7 @@ mouse.wheel()
 mouse.down()
 ```
 
-## 적응자(Adapter)
+## 어뎁터(Adapter)
 클래스의 인터페이스를 사용자가 기대하는 인터페이스 형태로 적응시킵니다. 서로 일치하지 않는 인터페이스를 갖는 클래스들을 함께 동작시킵니다.(Wrapper)
 
 ![](../img/design-pattern/38487095-067ecd04-3c1a-11e8-8049-bc8b8fe88fe9.jpg)
