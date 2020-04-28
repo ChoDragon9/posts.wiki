@@ -616,7 +616,6 @@ class Context {
     this.input = input
     this.output = 0
   }
-
   startsWith(str) {
     return this.input.startsWith(str)
   }
@@ -632,39 +631,38 @@ class Expression {
     this.multiplier = multiplier
   }
   interpret(context) {
-    if (context.input.length == 0) {
+    if (context.input.length === 0) {
       return
     }
-    else if (context.startsWith(this.nine)) {
-      context.output += (9 * this.multiplier)
-      context.input = context.input.substr(this.nine.length)
-    }
-    else if (context.startsWith(this.four)) {
-      context.output += (4 * this.multiplier)
-      context.input = context.input.substr(this.four.length)
-    }
-    else if (context.startsWith(this.five)) {
-      context.output += (5 * this.multiplier)
-      context.input = context.input.substr(this.five.length)
+    if (context.startsWith(this.nine)) {
+      this.calculate(9, this.nine);
+    } else if (context.startsWith(this.four)) {
+      this.calculate(4, this.four);
+    } else if (context.startsWith(this.five)) {
+      this.calculate(5, this.five);
     }
     while (context.startsWith(this.one)) {
-      context.output += (1 * this.multiplier)
-      context.input = context.input.substr(this.one.length)
+      this.calculate(1, this.one);
     }
+  }
+  calculate(num, str) {
+    context.output += (num * this.multiplier)
+    context.input = context.input.substr(str.length)
   }
 }
 ```
 ```js
+const interpreter = [
+  new Expression('thousand', 'M', ' ', ' ', ' ', 1000),
+  new Expression('hundred', 'C', 'CD', 'D', 'CM', 100),
+  new Expression('ten', 'X', 'XL', 'L', 'XC', 10),
+  new Expression('one', 'I', 'IV', 'V', 'IX', 1)
+];
+
 const roman = 'MCMXXVIII'
 const context = new Context(roman)
-const tree = []
-
-tree.push(new Expression('thousand', 'M', ' ', ' ', ' ', 1000)) // 1000
-tree.push(new Expression('hundred', 'C', 'CD', 'D', 'CM', 100)) //100 400 500 900
-tree.push(new Expression('ten', 'X', 'XL', 'L', 'XC', 10)) //10 40 50 90
-tree.push(new Expression('one', 'I', 'IV', 'V', 'IX', 1)) // 1 4 5 9
-
-tree.forEach(leaf => leaf.interpret(context))
+interpreter.forEach(leaf => leaf.interpret(context))
 
 console.log(`${roman} = ${context.output}`)
+// MCMXXVIII = 1928
 ```
