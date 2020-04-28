@@ -251,8 +251,8 @@ console.log(`Fedex Strategy: ${shipping.calculate(baggage)}`)
 - 메시지를 받을 객체를 명시하지 않은 채 여러 객체 중 하나에게 처리를 요청하고 싶을 때
 - 요청을 처리할 수 있는 객체 집합이 동적으로 정의되어야 할 때
 
+### Switch
 ```js
-// Switch
 switch (true) {
   case network() === 'online': break
   case network() === 'wifi': break
@@ -261,8 +261,9 @@ switch (true) {
   default: break
 }
 ```
+
+### Class
 ```js
-// Class
 class Calculator {
   constructor () {
     this.num = 0
