@@ -472,9 +472,9 @@ class ExtraVacation {
 ```
 ```js
 const employees = [
-  new Employee("John", 10000, 10),
-  new Employee("Mary", 20000, 21),
-  new Employee("Boss", 250000, 51)
+  new Employee('John', 10000, 10),
+  new Employee('Mary', 20000, 21),
+  new Employee('Boss', 250000, 51)
 ]
 
 const visitorSalary = new ExtraSalary()
@@ -483,8 +483,13 @@ const visitorVacation = new ExtraVacation()
 employees.forEach((emp) => {
   emp.accept(visitorSalary)
   emp.accept(visitorVacation)
-  console.log(`${emp.getName()}: $${emp.getSalary()} and ${emp.getVacation()} vacation days`)  
+  console.log(`${emp.getName()}: $${emp.getSalary()} and ${emp.getVacation()} vacation days`)
 })
+```
+```
+John: $11000 and 12 vacation days
+Mary: $22000 and 23 vacation days
+Boss: $275000 and 53 vacation days
 ```
 
 ## 중재자(Mediator)
