@@ -321,25 +321,25 @@ class Command {
 
 class AddCommand {
   constructor (value) {
-    return new Command(add, sub, value, "Add")
+    return new Command(add, sub, value, 'Add')
   }
 }
 
 class SubCommand {
   constructor (value) {
-    return new Command(sub, add, value, "Sub")
+    return new Command(sub, add, value, 'Sub')
   }
 }
 
 class MulCommand {
   constructor (value) {
-    return new Command(mul, div, value, "Mul")
+    return new Command(mul, div, value, 'Mul')
   }
 }
 
 class DivCommand {
   constructor (value) {
-    return new Command(div, mul, value, "Div")
+    return new Command(div, mul, value, 'Div')
   }
 }
 
@@ -379,6 +379,15 @@ calculator.undo()
 calculator.undo()
 
 console.log(`Value: ${calculator.getCurrentValue()}`)
+```
+```
+Add: 100
+Sub: 24
+Mul: 6
+Div: 2
+Undo Div: 2
+Undo Mul: 6
+Value: 76
 ```
 
 ## 탬플릿 메소드(Template Method)
