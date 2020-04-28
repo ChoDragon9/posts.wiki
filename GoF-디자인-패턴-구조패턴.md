@@ -193,13 +193,13 @@ class Mortgage {
     this.name = name
   }
   applyFor (amount) {
-    let result = "approved"
+    let result = 'approved';
     if (!new Bank().verify(this.name, amount)) {
-      result = "denied"
+      result = 'denied'
     } else if (!new Credit().get(this.name)) {
-      result = "denied"
+      result = 'denied'
     } else if (!new Background().check(this.name)) {
-      result = "denied"
+      result = 'denied'
     }
     return `${this.name} has been ${result} for a ${amount} mortgage`
   }
@@ -230,10 +230,11 @@ class Background {
 }
 ```
 ```js
-const mortgage = new Mortgage("Joan Templeton")
-const result = mortgage.applyFor("$100,000")
+const mortgage = new Mortgage('Joan Templeton');
+const result = mortgage.applyFor('$100,000');
 
 console.log(result)
+// Joan Templeton has been approved for a $100,000 mortgage
 ```
 
 ## 장식자(Decorator)
