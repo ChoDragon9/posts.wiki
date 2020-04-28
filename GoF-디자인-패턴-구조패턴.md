@@ -253,28 +253,28 @@ class User {
     this.name = name
   }
   say () {
-    console.log("User: " + this.name)
+    console.log(`User: ${this.name}`)
   }
 }
 
 class DecoratedUser {
   constructor (user, street, city) {
-    this.user = user
-    this.name = user.name  // ensures interface stays the same
-    this.street = street
-    this.city = city
+    Object.assign(this, {user, street, city})
   }
   say () {
-    console.log(`Decorated User: ${this.name}, ${this.street}, ${this.city}`)
+    const {user: {name}, street, city} = this;
+    console.log(`Decorated User: ${name}, ${street}, ${city}`)
   }
 }
 ```
 ```js
-const user = new User("Kelly")
-user.say()
+const user = new User('Kelly');
+user.say();
+// User: Kelly
 
-const decorated = new DecoratedUser(user, "Broadway", "New York")
-decorated.say()
+const decorated = new DecoratedUser(user, 'Broadway', 'New York');
+decorated.say();
+// Decorated User: Kelly, Broadway, New York
 ```
 
 ## 복합체(Composite)
