@@ -289,17 +289,17 @@ decorated.say();
 ```js
 class Node {
   constructor (name) {
-    this.children = []
-    this.name = name 
+    this.children = [];
+    this.name = name
   }
   add (child) {
     this.children.push(child)
   }
   remove (child) {
-    const length = this.children.length
+    const length = this.children.length;
     for (let i = 0; i < length; i++) {
       if (this.children[i] === child) {
-        this.children.splice(i, 1)
+        this.children.splice(i, 1);
         return
       }
     }
@@ -312,41 +312,38 @@ class Node {
   }
 }
 
-
-// recursively traverse a (sub)tree
-
-function traverse(indent, node) {
-  console.log(`${'--'.repeat(indent)} ${node.name}`)
-  indent++
+const traverse = (indent, node) => {
+  console.log(`${'--'.repeat(indent)} ${node.name}`);
+  indent++;
 
   for (let i = 0, len = node.children.length; i < len; i++) {
     traverse(indent, node.getChild(i))
   }
-}
+};
 ```
 ```js
-const tree = new Node('root')
+const tree = new Node('root');
 
-const left = new Node('left')
-const leftleft = new Node('leftleft')
-const leftright = new Node('leftright')
+const left = new Node('left');
+const leftleft = new Node('leftleft');
+const leftright = new Node('leftright');
 
-const right = new Node('right')
-const rightleft = new Node('rightleft')
-const rightright = new Node('rightright')
+const right = new Node('right');
+const rightleft = new Node('rightleft');
+const rightright = new Node('rightright');
 
-tree.add(left)
-tree.add(right)
-tree.remove(right)  // note: remove
-tree.add(right)
+tree.add(left);
+tree.add(right);
+tree.remove(right);
+tree.add(right);
 
-left.add(leftleft)
-left.add(leftright)
+left.add(leftleft);
+left.add(leftright);
 
-right.add(rightleft)
-right.add(rightright)
+right.add(rightleft);
+right.add(rightright);
 
-traverse(0, tree)
+traverse(0, tree);
 ```
 
 ## 가교(Bridge)
