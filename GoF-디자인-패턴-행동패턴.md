@@ -94,17 +94,13 @@ one
 ```js
 class Click {
   constructor () {
-    this.handlers = [];  // observers
+    this.handlers = new Set();  // observers
   }
   subscribe (fn) {
-    this.handlers.push(fn);
+    this.handlers.add(fn);
   }
   unsubscribe (fn) {
-    this.handlers = this.handlers.filter((item) => {
-      if (item !== fn) {
-        return item;
-      }
-    })
+    this.handlers.delete(fn)
   }
   fire (str) {
     this.handlers.forEach(fn => fn(str))
@@ -123,6 +119,11 @@ click.fire('event #1');
 
 click.unsubscribe(clickHandler);
 click.fire('event #2');
+```
+```
+1 fired: event #1
+2 fired: event #1
+2 fired: event #2
 ```
 
 ## 상태(State)
