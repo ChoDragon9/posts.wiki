@@ -561,33 +561,26 @@ ringo.send('Paul, what do you think?', paul)
 ```js
 class Person {
   constructor (name, street, city, state) {
-    this.name = name
-    this.street = street
-    this.city = city
-    this.state = state
+    Object.assign(this, {name, street, city, state})
   }
   hydrate () {
-    const memento = JSON.stringify(this)
-    return memento
+    return JSON.stringify(this)
   }
   dehydrate (memento) {
-    const m = JSON.parse(memento)
-    this.name = m.name
-    this.street = m.street
-    this.city = m.city
-    this.state = m.state
+    const {name, street, city, state} = JSON.parse(memento)
+    Object.assign(this, {name, street, city, state})
   }
 }
 
 class CareTaker {
   constructor () {
-    this.mementos = {} 
+    this.mementos = new Map()
   }
   add (key, memento) {
-    this.mementos[key] = memento
+    this.mementos.set(key, memento)
   }
   get (key) {
-    return this.mementos[key]
+    return this.mementos.get(key)
   }
 }
 ```
@@ -597,22 +590,19 @@ const john = new Person('John Wang', '48th Street', 'San Jose', 'CA')
 const caretaker = new CareTaker()
 
 // save state
-
 caretaker.add(1, mike.hydrate())
 caretaker.add(2, john.hydrate())
 
 // mess up their names
-
 mike.name = 'King Kong'
 john.name = 'Superman'
 
 // restore original state
-
 mike.dehydrate(caretaker.get(1))
 john.dehydrate(caretaker.get(2))
 
-console.log(mike.name)
-console.log(john.name)
+console.log(mike.name) // Mike Foley
+console.log(john.name) // John Wang
 ```
 
 ## 인터프리터(Interpreter)
