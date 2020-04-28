@@ -51,7 +51,7 @@ export default new Person();
 import instance1 from './singleton-module'
 import instance2 from './singleton-module'
 
-console.log(instance1 === instance2);
+console.log(instance1 === instance2); // true
 ```
 
 ## 팩토리 메서드
