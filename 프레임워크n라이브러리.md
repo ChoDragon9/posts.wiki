@@ -7,6 +7,9 @@
 
 #### Nuxt
 - Nuxt webpack-bundle-analyzer: https://nuxtjs.org/api/configuration-build/#analyze
+- webpack external
+  - https://webpack.js.org/configuration/externals/
+  - https://nuxtjs.org/api/configuration-build#extend
 - 타임아웃 테스트
   - 서버 응답 타임아웃: [Nuxt Proxy](Nuxt-Proxy)에서 `option.timeout`을 `100`로 설정해서 확인
   - 클라이언트 요청 타임아웃: `$axios.create({timeout: 100})`로 확인
