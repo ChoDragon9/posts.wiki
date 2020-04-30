@@ -320,16 +320,24 @@ Options API와 Class-based API에서는 `this` 컨텍스트가 존재 하므로 
 ```js
 import {SetupContext} from '@vue/composition-api';
 
-export const useStore = ({
-  root: {
-    $store: {state, getters, commit, dispatch},
-  },
-}: SetupContext) => ({
-  state,
-  getters,
-  commit,
-  dispatch,
-});
+export const useStore = (context: SetupContext) => {
+  const {
+    root: {
+      $store: {
+        state,
+        getters,
+        commit,
+        dispatch,
+      },
+    },
+  } = context;
+  return {
+    state,
+    getters,
+    commit,
+    dispatch,
+  };
+};
 ```
 
 `state`는 `reactive`와 `ref`를 통해 반응형 상태를 만들어도 `mutation`을 감지하지 못하기 때문에 `state`를 직접 사용해야 한다.
