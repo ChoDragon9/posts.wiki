@@ -1,1 +1,1 @@
-> Audits은 [Lighthouse](https://developers.google.com/web/tools/lighthouse)가 사용된다. Lighthouse는 웹 앱 품질을 개선하는 오픈소스이다.
+> Audits은 [Lighthouse](https://developers.google.com/web/tools/lighthouse)가 사용된다. Lighthouse는 웹 앱의 품질을 개선하는 오픈 소스 자동화 도구이다.
