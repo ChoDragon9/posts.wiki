@@ -27,17 +27,22 @@ Vue.use(VueCompositionApi)
 #### 해결방안
 외부 의존성을 최소화 하면서 Composition API를 안전하게 적용하기 위한 대안으로 Wrapper 패턴을 사용할 수 있다.
 
-일반적으로 `Custom Component => Vue` 이런 형태로 라이브러리를 직접 사용하게 된다.
-만약에 100개 이상의 `Custom Component`가 있다면 `Vue` 업그레이드 시 모든 `Custom Component`에 대한 **수동 변경**이 필요하다.
+##### Vue Wrapper
+다음과 같이 `@vue/composition-api`에서 사용할 기능만 추출하고 `export`한다.
+```js
+export {
+  defineComponent,
+  onMounted,
+  onBeforeMount,
+  ref,
+  reactive,
+  toRefs,
+  computed,
+  watch
+} from '@vue/composition-api'
+```
 
-어댑터 패턴을 적용하면 앞서 언급한 형태는 `Custom Component => Vue Wrapper => Vue` 이렇게 변경된다.
-그래서 `Vue`에 변경이 발생했을 때 `Custom Component`가 아닌 `Vue Wrapper`만 수정하면 된다.
-
-특히 `Wrapper`를 적용했을 때, `Vue`에서 API의 이름이 변경 되었을 때 IDE의 Refactor 기능을 통해 Function 이름을 **자동으로 변경** 할 수 있기 때문에 매우 편리하다.
-
-실재로 코드로 보면 다음과 같다.
-
-##### Custom Component
+##### Vue Wrapper Consumer
 ```html
 <template>
 </template>
@@ -63,26 +68,15 @@ export default defineComponent({
   }
 })
 </script>
-
 ```
 
-##### Vue Wrapper
-다음과 같이 `@vue/composition-api`에서 사용할 기능만 추출하고 `export`한다.
-```js
-export {
-  defineComponent,
-  onMounted,
-  onBeforeMount,
-  ref,
-  reactive,
-  toRefs,
-  computed,
-  watch
-} from '@vue/composition-api'
-```
+일반적으로 `Custom Component => Vue` 이런 형태로 라이브러리를 직접 사용하게 된다.
+만약에 100개 이상의 `Custom Component`가 있다면 `Vue` 업그레이드 시 모든 `Custom Component`에 대한 **수동 변경**이 필요하다.
 
-이렇게 했을 때, `@vue/composition-api` 에서 사용하고 싶은 것들만 어댑터에 담을 수 있으며,
-그뿐만 아니라 API에서 사용하는 Function의 이름이 변경되어도 IDE의 Refactor 기능을 이용하여 한 번에 변경할 수 있다.
+Wrapper 패턴을 적용하면 앞서 언급한 형태는 `Custom Component => Vue Wrapper => Vue` 이렇게 변경된다.
+그래서 `Vue`에 변경이 발생했을 때 `Custom Component`가 아닌 `Vue Wrapper`만 수정하면 된다.
+
+특히 Wrapper 패턴를 적용했을 때, `Vue`에서 API의 이름이 변경 되었을 때 IDE의 Refactor 기능을 통해 Function 이름을 **자동으로 변경** 할 수 있기 때문에 매우 편리하다.
 
 ## API Reference
 
