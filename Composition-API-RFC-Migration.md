@@ -173,6 +173,9 @@ export default defineComponent({
 </script>
 ```
 
+### 플러그인
+Vue Options API에서 플러그인 사용 시, `this.$router` 형태로 사용했다. Composition API에서는 `setup(props, context)`의 두번째 인자로 전달되는 `context`를 사용한다. `context.root.$router` 형태로 플러그인을 사용할 수 있다.
+
 ## 마이그레이션
 ### Props
 #### 런타임과 컴파일타임의 타입 일치
