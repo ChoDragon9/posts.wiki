@@ -17,30 +17,23 @@ import VueCompositionApi from '@vue/composition-api'
 Vue.use(VueCompositionApi)
 ```
 
-### 어댑터
-
-`@vue/composition-api`는 아직 프로덕션에 적용하지 않을 것을 권고하고 있으며, 릴리즈 노트를 통해서 변경 가능성을 확인했다.
-
-> 문서를 수정 중인 2020.04.20을 기준으로 Composition API RFC는 완료된 상태이며, Vue 3는 Beta 단계라 API 자체의 변경 가능성이 확연히 줄어든 상태이다.
-
-::: tip 외부 의존성
+### 의존성
 `@vue/composition-api`가 업데이트(릴리즈) 되었을 때 이를 사용하는 개발자는 API 변경/삭제에 대한 권한이 없다.
-그래서 업데이트가 되는 순간 프로젝트에 직접적인 영향을 전파하게 된다. 이런 부분을 필자는 `외부 의존성`이라고 부른다.
+그래서 업데이트가 되는 순간 프로젝트에 직접적인 영향을 전파하게 된다. 이런 부분을 나는 `외부 의존성`이라고 부른다.
 
 외부 의존성은 직접적으로 조작할 수 있는 권한이 없음으로 의존성이 강하다.
-이를 약하게 만드는 가장 쉬운 방법은 중간에 무언가(예를 들자면 어댑터)를 껴넣는 것이다.
-:::
+이를 약하게 만드는 가장 쉬운 방법은 중간에 무언가를 껴넣는 것이다.
 
-그럼에도 불구하고 Composition API는 충분히 적용할 만한 가치가 있다.
-그래서 앞서 언급한 위험 부담(외부 의존성에 의한 부담)을 최소화 하면서 Composition API를 안전하게 적용하기 위한 대안으로 어댑터 패턴을 사용할 수 있다.
+#### 해결방안
+외부 의존성을 최소화 하면서 Composition API를 안전하게 적용하기 위한 대안으로 Wrapper 패턴을 사용할 수 있다.
 
-일반적으로 `[Custom Component] => [Vue]` 이런 형태로 라이브러리를 직접 사용하게 된다.
-만약에 100개 이상의 `[Custom Component]`가 있다면 `[Vue]` 업그레이드 시 모든 `[Custom Component]`에 대한 **수동 변경**이 필요하다.
+일반적으로 `Custom Component => Vue` 이런 형태로 라이브러리를 직접 사용하게 된다.
+만약에 100개 이상의 `Custom Component`가 있다면 `Vue` 업그레이드 시 모든 `Custom Component`에 대한 **수동 변경**이 필요하다.
 
-어댑터 패턴을 적용하면 앞서 언급한 형태는 `[Custom Component] => [Vue Adaptor] => [Vue]` 이렇게 변경된다.
-그래서 `[Vue]`에 업데이트(변경)이 발생했을 때 `[Custom Component]`가 아닌 `[Vue Adaptor]`만 수정하면 된다.
+어댑터 패턴을 적용하면 앞서 언급한 형태는 `Custom Component => Vue Wrapper => Vue` 이렇게 변경된다.
+그래서 `Vue`에 변경이 발생했을 때 `Custom Component`가 아닌 `Vue Wrapper`만 수정하면 된다.
 
-특히 `[Vue Adaptor]`를 적용했을 때, `[Vue]`에서 API의 이름이 변경 되었을 때 IDE의 Refactor 기능을 통해 Function 이름을 **자동으로 변경** 할 수 있기 때문에 매우 편리하다.
+특히 `Wrapper`를 적용했을 때, `Vue`에서 API의 이름이 변경 되었을 때 IDE의 Refactor 기능을 통해 Function 이름을 **자동으로 변경** 할 수 있기 때문에 매우 편리하다.
 
 실재로 코드로 보면 다음과 같다.
 
@@ -50,7 +43,7 @@ Vue.use(VueCompositionApi)
 </template>
 
 <script lang="ts">
-import { defineComponent, ref } from '~/vue-adaptor'
+import { defineComponent, ref } from '~/vue-wrapper'
 
 export default defineComponent({
   props: {
@@ -73,7 +66,7 @@ export default defineComponent({
 
 ```
 
-##### Vue Adaptor
+##### Vue Wrapper
 다음과 같이 `@vue/composition-api`에서 사용할 기능만 추출하고 `export`한다.
 ```js
 export {
