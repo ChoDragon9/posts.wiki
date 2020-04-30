@@ -223,7 +223,7 @@ export default defineComponent({
 ### State
 #### `ref`와 `reactive`
 `ref`를 사용할 경우 값에 접근할 때 `.value`를 사용해야 한다.
-그런데 필자는 ref를 사용했을 때 불편함을 느꼈다.
+그런데 나는 ref를 사용했을 때 불편함을 느꼈다.
 
 그래서 특별한 경우가 아닌 이상 `ref` 대신에 `reactive`로 상태를 정의하고, `reactive`로 정의한 변수를 return할 때는`toRefs`를 사용하는 것이 경험적으로 좋았다.
 
@@ -291,7 +291,7 @@ setup(props, context) {
 ```
 
 #### 타입 정의
-필자는 `reactive`에 [Generic](https://www.typescriptlang.org/docs/handbook/generics.html)을 사용하는 것이 깔끔하다고 느꼈다.
+나는 `reactive`에 [Generic](https://www.typescriptlang.org/docs/handbook/generics.html)을 사용하는 것이 깔끔하다고 느꼈다.
  
 ```ts
 interface Pagination {
@@ -324,7 +324,6 @@ export const useStore = ({ root: { $store: { state, getters, commit, dispatch } 
 
 `state`는 `reactive`와 `ref`를 통해 반응형 상태를 만들어도 `mutation`을 감지하지 못하기 때문에 `state`를 직접 사용해야 한다.
 
-코드로 확인해보자.
 ```js
 export default defineComponent({
   setup(props, context) {
