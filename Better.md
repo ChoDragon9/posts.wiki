@@ -137,8 +137,21 @@ console.log(txt) //ReferenceError
 ```javascript
 const txt = `Hello \$`
 console.log(txt) //Hello $
-
 ```
+
+### Function Body
+> 사례: [Vue 컴파일러 결과 실행](https://github.com/vuejs/vue-next/blob/e954ba21f04f0ef848c687233fcb849d75e4153f/packages/vue/src/index.ts#L67)
+
+```js
+const body = `
+const a = 10;
+const b = 20;
+return a + b;
+`
+const result = new Function(body)();
+console.log(result); // 30
+```
+
 ## Module
 ### Export & Import
 #### export
