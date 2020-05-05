@@ -1,4 +1,4 @@
-Vue는 Vue.compile를 통해 `<template>`를 Virtual DOM으로 만든다.
+Vue는 `Vue.compile` API를 사용해서 `<template>`를 Virtual DOM으로 만든다.
 각 요소별로 어떻게 변경하는 지 정리해봤다.
 
 ### Template Binding
