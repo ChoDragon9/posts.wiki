@@ -1,4 +1,102 @@
-Vue는 `Vue.compile` API를 사용해서 `<template>`를 Virtual DOM으로 만든다.
+---
+title: Vue Compiler
+sidebar: auto
+---
+
+## Vue3
+### Virtual DOM Rewrite
+
+#### Template
+```html
+<Comp></Comp>
+<div>
+  <span></span>
+</div>
+```
+
+#### Compiler output
+```js
+render() {
+  const Comp = resolveComponent('Comp', this)
+  return createFragment([
+    createComponentVNode(Comp, null, null, 0),
+    createElementVNode('div', null, [
+      createElementVNode('div', null, null, 0) 
+    ], 2),
+  ], 8)
+}
+```
+
+### Optimized Slots Generation
+
+#### Template
+```html
+<Comp>
+  <div>{{ hello }}</div>
+</Comp>
+```
+
+#### Compiler output
+```js
+render() {
+  return h(Comp, null, {
+    default: () => [h('div', this.hello)]
+  }, 16)
+}
+```
+
+### Static Tree Hoisting
+
+#### Template
+```html
+<div>
+  <span class="foo">
+    Static
+  </span>
+  <span>
+    {{ dynamic }}
+  </span>
+</div>
+```
+
+#### Compiler output
+```js
+const __static1 = h('span', {
+  class: 'foo'
+}, 'Static')
+
+render() {
+  return h('div', [
+    __static1,
+    h('span', this.dynamic)
+  ])
+}
+```
+
+
+### Static Props Hoisting
+
+#### Template
+```html
+<div id="foo" class="bar">
+  {{ text }}
+</div>
+```
+
+#### Compiler output
+```js
+const __props1 = {
+  id: 'foo',
+  class: 'bar'
+}
+
+render() {
+  return h('div', __props1, this.text)
+}
+```
+
+## Vue2
+Vue는 [Vue.compile](https://vuejs.org/v2/guide/render-function.html) API를 사용해서 `<template>`를 Virtual DOM으로 만든다.
 각 요소별로 어떻게 변경하는 지 정리해봤다.
 
 ### Template Binding
