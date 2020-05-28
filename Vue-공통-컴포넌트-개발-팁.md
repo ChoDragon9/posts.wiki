@@ -1,3 +1,15 @@
+## v-model로 구성된 컴포넌트를 컴포넌트화 하기
+v-model로 checkbox, radio로 구성되어 있던 탬플릿을 컴포넌트화하는 방법이다.
+
+- `<child v-model="types">`
+- `<child>`
+  1. `value` props 추가
+  2. `types` data 추가
+  3. `value` 변경 시, `type` 변경하도록 watch 추가
+  4. `types` 변경 시, `v-model="types`" 변경되도록. `@change="onChange"` 추가
+  5. `onChange`에서 `this.$emit('input', this.types)` 처리
+- 끝
+
 ## BaseInput 내에 input focus 검토 필요
 - 가능함
   - https://vuejs.org/v2/guide/components-edge-cases.html#Accessing-Child-Component-Instances-amp-Child-Elements
