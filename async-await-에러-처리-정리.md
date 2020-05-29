@@ -5,4 +5,4 @@
   - 자바 사용자 였어서 익숙함
   - 직관적. 에러 처리 시 throw 사용
 
-## 2. then cath
+## 2. then catch
