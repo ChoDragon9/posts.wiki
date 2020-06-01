@@ -24,6 +24,9 @@
 #### GIT
 - 현재 브랜치: `git symbolic-ref --short HEAD`
 - pull: ` git pull origin "$(git symbolic-ref --short HEAD)"`
+- alias
+  - 조회: `git config --get-regexp --global alias`
+  - 설정: `git config --global alias.co checkout`
 
 #### IDE
 - Intellij 단축키
