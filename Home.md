@@ -21,6 +21,9 @@
 - 빨간색: 궤도를 벗어났다. 일정을 놓쳤거나, 극단적인 조치를 취하지 않으면 곧 놓친다. 최소한 계획 재수립이 필요하다.
 
 ***
+#### GIT
+- 현재 브랜치: `git symbolic-ref --short HEAD`
+- pull: ` git pull origin "$(git symbolic-ref --short HEAD)"`
 
 #### IDE
 - Intellij 단축키
