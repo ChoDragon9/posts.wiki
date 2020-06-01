@@ -27,6 +27,7 @@
 - alias
   - 조회: `git config --get-regexp --global alias`
   - 설정: `git config --global alias.co checkout`
+- pull upstream: `git config --global alias.puc "pull upstream \"$(git symbolic-ref --short HEAD)\""`
 
 #### IDE
 - Intellij 단축키
