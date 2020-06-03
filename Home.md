@@ -46,6 +46,15 @@
   - WebStorm > Preferences > Languages & Frameworks > TypeScript > [x] TypeScript Language Service
 - 2019.3 버전부터 Nullish Coalescing operator 사용가능
 - yarn : Languages and Frameworks | Node.js and NPM 에서 yarn 설정 가능
+- [Webstorm] Auto import 시, alias 설정
+##### rootpath/config.js
+```js
+System.config({
+    "paths": {
+        "~/*": "./src/*"
+    }
+});
+```
 
 #### 소소한팁
 - `upsert`: Update와 Insert
