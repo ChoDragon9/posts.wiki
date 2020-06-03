@@ -55,6 +55,9 @@ System.config({
     }
 });
 ```
+- [Webstorm] Auto import 시, single quote로 읽기
+   - Preferences > Editor > Code Style > JavaScript > Punctuation
+     - [double] => [single] 로 변경
 
 #### 소소한팁
 - `upsert`: Update와 Insert
