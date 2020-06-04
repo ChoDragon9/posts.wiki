@@ -1,6 +1,22 @@
 ## sync 수식어
 > https://kr.vuejs.org/v2/guide/components.html#sync-수식어
 
+양방향 바인딩이 필요한 경우 사용된다.
+
+```html
+<comp :foo.sync="bar"></comp>
+```
+위 코드는 아래와 같다.
+
+```html
+<comp :foo="bar" @update:foo="val => bar = val"></comp>
+```
+
+하위 컴포넌트가 상위 컴포넌트의 `foo`를 변경하려면, 명시적으로 이벤트를 보내야 한다.
+```js
+this.$emit('update:foo', newValue)
+```
+
 ## v-model로 구성된 컴포넌트를 컴포넌트화 하기
 v-model로 checkbox, radio로 구성되어 있던 탬플릿을 컴포넌트화하는 방법이다.
 
