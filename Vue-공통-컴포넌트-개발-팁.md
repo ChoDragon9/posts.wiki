@@ -1,5 +1,5 @@
 ## sync 수식어
-> https://kr.vuejs.org/v2/guide/components.html#sync-%EC%88%98%EC%8B%9D%EC%96%B4
+> https://kr.vuejs.org/v2/guide/components.html#sync-수식어
 
 ## v-model로 구성된 컴포넌트를 컴포넌트화 하기
 v-model로 checkbox, radio로 구성되어 있던 탬플릿을 컴포넌트화하는 방법이다.
