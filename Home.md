@@ -22,6 +22,7 @@
 
 ***
 #### GIT
+- PR 머지 커밋 Revert: `git revert <Hash> -m 1`
 - 현재 브랜치: `git symbolic-ref --short HEAD`
 - pull: ` git pull origin "$(git symbolic-ref --short HEAD)"`
 - alias
