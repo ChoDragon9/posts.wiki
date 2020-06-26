@@ -1,3 +1,8 @@
+### 포스트
+- [Nuxt v2.0에서 v2.11로 마이그레이션](Nuxt-v2.0에서-v2.11로-마이그레이션)
+- [Nuxt에서 TypeScript로 개발하기](Nuxt-TypeScript)
+
+### 메모
 - Nuxt webpack-bundle-analyzer: https://nuxtjs.org/api/configuration-build/#analyze
 - webpack external
   - https://webpack.js.org/configuration/externals/
