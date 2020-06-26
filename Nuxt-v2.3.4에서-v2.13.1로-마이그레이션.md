@@ -12,3 +12,9 @@
 7. 2.10.0 => 2.12.0
 8. 2.12.0 => 2.13.1
 ```
+
+1. `package.json` 파일내에 `nuxt` 패키지 버전 변경
+2. `package-lock.json` 제거
+3. `node_modules` 제거
+4. `npm install`
+5. `npm outdated`
