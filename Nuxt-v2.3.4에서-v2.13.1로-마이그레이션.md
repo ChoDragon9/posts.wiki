@@ -24,3 +24,6 @@
   - https://nuxtjs.org/guide/directory-structure#the-components-directory
 - 2.13 부터 crawler 가 설치됨
   - https://nuxtjs.org/guide/routing#dynamic-routes
+- 2.12 부터 `fetch`는 모든 Vue Components에서 사용 가능
+  - `fetch(context)`는 deprecated됨
+  - https://nuxtjs.org/api/pages-fetch#nuxt-gt-2-12
