@@ -12,6 +12,8 @@
 4. `npm install`
 5. `npm outdated`
 
+> [2020.06.26] 이 과정으로 하니 바로 완료되었음.
+
 #### 기능 변경 사항
 - components 폴더내에서 `asyncData` 사용할 수 없음
   - https://nuxtjs.org/guide/directory-structure#the-components-directory
