@@ -18,3 +18,9 @@
 3. `node_modules` 제거
 4. `npm install`
 5. `npm outdated`
+
+#### 기능 변경 사항
+- components 폴더내에서 `asyncData` 사용할 수 없음
+  - https://nuxtjs.org/guide/directory-structure#the-components-directory
+- 2.13 부터 crawler 가 설치됨
+  - https://nuxtjs.org/guide/routing#dynamic-routes
