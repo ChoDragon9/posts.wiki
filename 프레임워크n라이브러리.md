@@ -1,5 +1,7 @@
 - [오픈 소스 정리](오픈-소스-정리)
 - [Mobx](http://woowabros.github.io/experience/2019/01/02/kimcj-react-mobx.html)
+- Recoil
+  - https://ui.toast.com/weekly-pick/ko_20200616/
 
 #### React
 - [React 컨벤션](React-컨벤션)
