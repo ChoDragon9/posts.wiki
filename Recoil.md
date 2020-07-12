@@ -1,0 +1,37 @@
+## 참고자료
+- https://recoiljs.org/
+- https://ui.toast.com/weekly-pick/ko_20200616/
+
+## Core Concepts
+### Atoms
+- 상태 유닛
+- 변경할 수 있고, 구독할 수 있음.
+- key는 고유한 키를 할당함
+  - 디버깅, 영속성 등 이점이 있음
+```js
+const fontSizeState = atom({
+  key: 'fontSizeState',
+  default: 14,
+})
+```
+
+#### useRecoilState
+atom을 컴포넌트에 사용할 때는 `useRecoilState`를 사용한다.
+
+```jsx
+function FontButton () {
+  const [fontSize, setFontSize] = useRecoilState(fontSizeState);
+  return (
+    <button onClick={() => setFontSize((size) => size + 1)} style={{fontSize}}>
+      Click to Enlarge
+    </button>
+  );
+}
+```
+
+```jsx
+function Text () {
+  const [fontSize, setFontSize] = useRecoilState(fontSizeState);
+  return <p style={{fontSize}}>This text will increase in size too.</p>
+}
+```
