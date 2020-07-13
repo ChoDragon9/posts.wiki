@@ -93,6 +93,7 @@ function TodoList() {
 }
 ```
 
+#### TodoItemCreator
 ```jsx
 function TodoItemCreator() {
   const [inputValue, setInputValue] = useState('');
@@ -121,9 +122,14 @@ function TodoItemCreator() {
     </div>
   )
 }
-```
 
 let id = 0;
 function getId() {
   return id++;
 }
+```
+
+#### TodoItem
+```jsx
+
+```
