@@ -257,8 +257,8 @@ const todoListStatsState = selector({
     const todoList = get(todoListState);
     const totalNum = todoList.length;
     const totalCompletedNum = todoList.filter((item) => item.isComplete).length;
-    const totalUnCompletedNum = todalNum - totalCompletedNum;
-    const percentCompleted = todalNum === 0 ? 0 : todalCompletedNum / totalNum;
+    const totalUnCompletedNum = totalNum - totalCompletedNum;
+    const percentCompleted = totalNum === 0 ? 0 : totalCompletedNum / totalNum;
 
     return {
       totalNum,
@@ -268,4 +268,27 @@ const todoListStatsState = selector({
     }
   }
 });
+```
+
+#### TodoListStats
+```jsx
+function TodoListStats() {
+  const {
+    totalNum,
+    totalCompletedNum,
+    totalUnCompletedNum,
+    percentCompleted
+  } = useRecoilValue(todoListStatsState);
+
+  const formattedPercentCompleted = Math.round(percentCompleted * 100);
+
+  return (
+    <ul>
+      <li>Total items: {totalNum}</li>
+      <li>Items completed: {totalCompletedNum}</li>
+      <li>Items not completed: {totalUncompletedNum}</li>
+      <li>Percent completed: {formattedPercentCompleted}</li>
+    </ul>
+  );
+}
 ```
