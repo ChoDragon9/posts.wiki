@@ -41,5 +41,29 @@ function Text () {
 - atom 또는 selector의 업데이트 될때 재계산
 
 ```jsx
+const fontSizeLabelState = selector({
+  key: 'fontSizeLabelState',
+  get: ({get}) => {
+    const fontSize = get(fontSizeState);
+    const unit = 'px';
+    return `${fontSize}${unit}`;
+  }
+});
+```
 
+#### useRecoilValue
+selector을 컴포넌트에 사용할 때는 `useRecoilValue`를 사용한다.
+```jsx
+function FontButton () {
+  const [fontSize, setFontSize] = useRecoilState(fontSizeState);
+  const fontSizeLabel = useRecoilValue(fontSizeLabelState);
+  return (
+    <>
+      <div>Current font size: ${fontSizeLabel}</div>
+      <button onClick={() => setFontSize(fontSize + 1)} style={{fontSize}}>
+        Click to Enlarge
+      </button>
+    </>
+  );
+}
 ```
