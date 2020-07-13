@@ -35,3 +35,11 @@ function Text () {
   return <p style={{fontSize}}>This text will increase in size too.</p>
 }
 ```
+
+### Selectors
+- 순수함수
+- atom 또는 selector의 업데이트 될때 재계산
+
+```jsx
+
+```
