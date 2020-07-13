@@ -92,3 +92,13 @@ function TodoList() {
   )
 }
 ```
+
+```jsx
+function TodoItemCreator() {
+  const [inputValue, setInputValue] = useState('');
+  const setTodoList = useSetRecoilState(todoListState);
+  
+  const addItem = () => {
+  };
+}
+```
