@@ -207,3 +207,44 @@ const filteredTodoListState = atom({
   }
 });
 ```
+
+#### TodoList
+```jsx
+function TodoList () {
+  const todoList = useRecoilValue(filteredTodoListState);
+  
+  return (
+    <>
+      <TodoListStats />
+      <TodoListFilters />
+      <TodoListCreator />
+      
+      {todoList.map((todoItem) => (
+        <TodoItem item={todoItem} key={todoItem.id} />
+      ))}
+    </>
+  );
+}
+```
+
+#### TodoListFilters
+```jsx
+function TodoListFilters() {
+  const [filter, setFilter] = useRecoilState(todoListFilterState);
+  
+  const updateFilter = ({target: {value}}) => {
+    setFilter(value);
+  };
+
+  return (
+    <>
+      Filter:
+      <select value={filter} onChange={updateFilter}>
+        <option value="Show All">All</option>
+        <option value="Show All">All</option>
+        <option value="Show All">All</option>
+      </select>
+    </>
+  )
+}
+```
