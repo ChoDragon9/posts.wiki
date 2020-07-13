@@ -180,3 +180,30 @@ function removeItemAtIndex (arr, index) {
   return [...arr.slice(0, index), ...arr.slice(index + 1)];
 }
 ```
+
+### Selectors
+```js
+const todoListFilterState = atom({
+  key: 'todoListFilterState',
+  default: 'Show All',
+});
+```
+
+```js
+const filteredTodoListState = atom({
+  key: 'filteredTodoListState',
+  get: ({get}) => {
+    const filter = get(todoListFilterState);
+    const list = get(todoListState);
+    
+    switch (filter) {
+      case 'Show Completed':
+        return list.filter((item) => item.isComplete);
+      case 'Show Uncompleted':
+        return list.filter((item) => !item.isComplete);
+      default:
+        return list;
+    }
+  }
+});
+```
