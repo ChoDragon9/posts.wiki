@@ -43,13 +43,24 @@
 ![]({{ '/assets/img/diagram/mvp.svg' | prepend: site.baseurl }})
 
 ### MVVM
-- Model과 View는 MVC에서 정의된 역할과 동일합니다.
-  - Model은 상태저장, 비즈니스 로직, 순수한 데이터입니다.
-  - View는 시각적인 요소를 담당합니다.
-- ViewModel는 View가 데이터 바인딩에 사용할 수 있는 Model을 전문화합니다.
-  - Model Type을 View Type으로 변환하는 데이터 변환기 역할
-  - View가 Model과 상호작용 할 수 있게 하는 역할
-  - UI의 재사용 가능한 부분에 대한 추상적 표현
-  - Selection과 Commands를 포함
+- 제작시기
+  - 초안: 2005.10.08
+- 제작회사 및 관련언어
+  - Microsoft
+  - WPF
+- 참조된 패턴
+  - MVC
+- 제작목적
+  - 현대 UI 개발 플랫폼에 맞게 제작
+  - HTML 또는 XAML과 같은 선언적 형태로 거의 항상 수행
+- 특징
+  - Model과 View는 MVC에서 정의된 역할과 동일합니다.
+    - Model은 상태저장, 비즈니스 로직, 순수한 데이터입니다.
+    - View는 시각적인 요소를 담당합니다.
+  - ViewModel는 View가 데이터 바인딩에 사용할 수 있는 Model을 전문화합니다.
+    - Model Type을 View Type으로 변환하는 데이터 변환기 역할
+    - View가 Model과 상호작용 할 수 있게 하는 역할
+    - UI의 재사용 가능한 부분에 대한 추상적 표현
+    - Selection과 Commands를 포함
   
 ![]({{ '/assets/img/diagram/mvvm.svg' | prepend: site.baseurl }})
