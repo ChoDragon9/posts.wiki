@@ -64,3 +64,12 @@
   - 기존의 Controller의 기능이지만 Interactor와 Command를 매핑하는 역할을 고려해서 Presenter라고 했다. 그래서 MVP의 어원이 탄생한다.
 
 ![]({{ '/assets/img/diagram/mvp.svg' | prepend: site.baseurl }})
+
+### MVP
+- 제작시기
+  - 초안: 2014.04.30 (f8 2014)
+- 제작회사 및 관련언어
+  - Facebook
+- 참조된 패턴
+  - MVC
+- 제작목적
