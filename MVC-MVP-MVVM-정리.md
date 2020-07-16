@@ -65,7 +65,7 @@
 
 ![]({{ '/assets/img/diagram/mvp.svg' | prepend: site.baseurl }})
 
-### MVP
+### Flux
 - 제작시기
   - 초안: 2014.04.30 (f8 2014)
 - 제작회사 및 관련언어
