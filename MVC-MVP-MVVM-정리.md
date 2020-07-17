@@ -9,8 +9,6 @@
   - MVC의 기본 목적은 사용자의 멘탈모델과 컴퓨터에 존재하는 디지털 모델 간의 차이를 연결하는 것이다. 
   - 이상적인 MVC 솔루션은 사용자가 도메인 정보를 직접 보고 조작하는 착각을 지원합니다.
 
-![]({{ '/assets/img/diagram/mvc.svg' | prepend: site.baseurl }})
-
 ### MVVM
 - 제작시기
   - 초안: 2005.10.08
@@ -31,8 +29,6 @@
     - View가 Model과 상호작용 할 수 있게 하는 역할
     - UI의 재사용 가능한 부분에 대한 추상적 표현
     - Selection과 Commands를 포함
-  
-![]({{ '/assets/img/diagram/mvvm.svg' | prepend: site.baseurl }})
 
 ### MVP
 - 제작시기
@@ -62,8 +58,6 @@
     - Interactor : 이벤트에 따른 데이터의 변경 사항 요청
     - Presenter : Interactor에 따른 적절한 Command를 매핑하는 비즈니스 로직
   - 기존의 Controller의 기능이지만 Interactor와 Command를 매핑하는 역할을 고려해서 Presenter라고 했다. 그래서 MVP의 어원이 탄생한다.
-
-![]({{ '/assets/img/diagram/mvp.svg' | prepend: site.baseurl }})
 
 ### Flux
 - 제작시기
