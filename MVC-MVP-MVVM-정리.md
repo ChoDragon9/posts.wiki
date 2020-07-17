@@ -33,6 +33,8 @@ XEROX PARC 1978-79](http://heim.ifi.uio.no/~trygver/themes/mvc/mvc-index.html)
     - View가 Model과 상호작용 할 수 있게 하는 역할
     - UI의 재사용 가능한 부분에 대한 추상적 표현
     - Selection과 Commands를 포함
+- 참고문헌
+  - [Introduction to Model/View/ViewModel pattern for building WPF apps](https://blogs.msdn.microsoft.com/johngossman/2005/10/08/introduction-to-modelviewviewmodel-pattern-for-building-wpf-apps/)
 
 ### MVP
 - 제작시기
@@ -62,6 +64,8 @@ XEROX PARC 1978-79](http://heim.ifi.uio.no/~trygver/themes/mvc/mvc-index.html)
     - Interactor : 이벤트에 따른 데이터의 변경 사항 요청
     - Presenter : Interactor에 따른 적절한 Command를 매핑하는 비즈니스 로직
   - 기존의 Controller의 기능이지만 Interactor와 Command를 매핑하는 역할을 고려해서 Presenter라고 했다. 그래서 MVP의 어원이 탄생한다.
+- 참고문헌
+  - [MVP: Model-View-Presenter The Taligent Programming Model for C++ and Java](https://www.researchgate.net/publication/255616200_MVP_Model-View-Presenter_The_Taligent_Programming_Model_for_C_and_Java_Taligent_Inc)
 
 ### Flux
 - 제작시기
