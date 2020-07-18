@@ -7,5 +7,6 @@ MVVM 패턴이 유명 오픈소스들인 React, Vue에 적용되어 View는 HTML
 반면에 Model은 로직을 작성해야하는 부분임으로 Model를 다루는 방법을 이해하기 쉬우면서 쉽게 작성할 수 있어야 한다. 그러므로 Model를 다루기 위한 기능들을 API로 제공하는 것으로 보인다.
 
 ## Hook
+https://ko.reactjs.org/docs/hooks-intro.html#classes-confuse-both-people-and-machines
 
 ## Composition API
