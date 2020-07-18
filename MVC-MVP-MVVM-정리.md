@@ -35,7 +35,7 @@ XEROX PARC 1978-79](http://heim.ifi.uio.no/~trygver/themes/mvc/mvc-index.html)
   - MVC
 - 제작목적
   - 현대 UI 개발 플랫폼에 맞게 제작
-  - HTML 또는 XAML과 같은 선언적 형태로 거의 항상 수행
+  - HTML 또는 XAML과 같은 선언적 형태로 항상 수행
 - 특징
   - Model과 View는 MVC에서 정의된 역할과 동일합니다.
     - Model은 상태저장, 비즈니스 로직, 순수한 데이터입니다.
