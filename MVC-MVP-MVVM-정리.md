@@ -8,6 +8,10 @@
 - 제작목적
   - MVC의 기본 목적은 사용자의 멘탈모델과 컴퓨터에 존재하는 디지털 모델 간의 차이를 연결하는 것이다. 
   - 이상적인 MVC 솔루션은 사용자가 도메인 정보를 직접 보고 조작하는 착각을 지원합니다.
+- 특징
+  - Model은 도메인 데이터를 의미하며 순수한 데이터의 역할을 한다.
+  - Controller는 사용자의 상호작용 담당을 한다.
+  - View는 프레젠테이션을 담당한다.
 - 출처
   - [MVC
 XEROX PARC 1978-79](http://heim.ifi.uio.no/~trygver/themes/mvc/mvc-index.html)
