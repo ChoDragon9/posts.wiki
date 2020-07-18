@@ -19,6 +19,7 @@
     - View는 Model에게 필요한 데이터를 질의한다.
     - View는 적절한 메시지를 통해 업데이트를 할 수 있다.
 - 출처
+  - [The original MVC reports](http://heim.ifi.uio.no/~trygver/2007/MVC_Originals.pdf)
   - [MVC
 XEROX PARC 1978-79](http://heim.ifi.uio.no/~trygver/themes/mvc/mvc-index.html)
   - [The Model-View-Controller (MVC) Its Past and Present](http://heim.ifi.uio.no/~trygver/2003/javazone-jaoo/MVC_pattern.pdf)
