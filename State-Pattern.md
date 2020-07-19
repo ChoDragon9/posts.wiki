@@ -15,8 +15,28 @@ https://ko.reactjs.org/docs/hooks-intro.html#classes-confuse-both-people-and-mac
 - [2018.10.25 09:00AM 세션](http://conf2018.reactjs.org/event.html?sophiebits)
 - [React Conf 2018](http://conf2018.reactjs.org/)에서 Sophie Alpert와 Dan Abramov는 Hook를 소개했었다.
 
-### Hook이란
+### Hook 이란
 > https://ko.reactjs.org/docs/hooks-overview.html#state-hook
+
+여기서 `useState`가 바로 **Hook** 입니다.
+
+```jsx
+import React, { useState } from 'react';
+
+function Example() {
+  // "count"라는 새 상태 변수를 선언합니다
+  const [count, setCount] = useState(0);
+
+  return (
+    <div>
+      <p>You clicked {count} times</p>
+      <button onClick={() => setCount(count + 1)}>
+        Click me
+      </button>
+    </div>
+  );
+}
+```
 
 ### 발생이유
 > https://ko.reactjs.org/docs/hooks-intro.html#motivation
