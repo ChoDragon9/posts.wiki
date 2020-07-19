@@ -134,3 +134,12 @@ export default {
 ```
 
 ### 발생이유
+- 로직 재사용 & 코드 구성
+  - 
+- 더 좋은 타입 추론
+
+## 끝
+### 같이 볼만한 자료
+- [You Might Not Need Vuex with Vue 3](https://dev.to/blacksonic/you-might-not-need-vuex-with-vue-3-52e4)
+- [v3.vuejs.org - Composition API](https://v3.vuejs.org/guide/composition-api-introduction.html#why-composition-api)
+- [React 이해하기 - Kurly Tech Blog](https://helloworld.kurly.com/blog/thinking-in-react/)
