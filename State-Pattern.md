@@ -133,6 +133,10 @@ export default {
 </script>
 ```
 
+#### Composition API 사용 규칙
+- Composition API의 진입점은 `setup` 함수를 사용한다.
+- Lifecycle Hook은 `setup` 함수에 등록한다.
+
 ### 발생이유
 - 로직 재사용 & 코드 구성
   - 시간이 지남에 따라 기능이 추가되는 컴포넌트는 추론하기 어렵다.
