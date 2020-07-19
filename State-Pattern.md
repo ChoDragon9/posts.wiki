@@ -1,4 +1,3 @@
-## 글의 목적
 React Hook, Vue Composition API, Recoil의 발생 시기와 이유에 대한 정리자료다.
 
 ## React Hook
