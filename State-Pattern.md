@@ -209,9 +209,11 @@ function FontButton() {
 ```
 
 ### 발생이유
+- 
 
 ## 끝
 ### 같이 볼만한 자료
 - 💻 [React 이해하기 - Kurly Tech Blog](https://helloworld.kurly.com/blog/thinking-in-react/)
+- 💻 [Recoil - 또 다른 React 상태 관리 라이브러리? - TOAST UI](https://ui.toast.com/weekly-pick/ko_20200616/)
 - 💻 [You Might Not Need Vuex with Vue 3](https://dev.to/blacksonic/you-might-not-need-vuex-with-vue-3-52e4)
 - 📄 [v3.vuejs.org - Composition API](https://v3.vuejs.org/guide/composition-api-introduction.html#why-composition-api)
