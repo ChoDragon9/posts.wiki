@@ -148,6 +148,13 @@ export default {
   - Class API로 제공하려고 시도했으나 Decorator를 의존해야 함으로 Vue3의 기반을 세우는 데, 위험하다고 판단했다.
   - 자연스럽게 친숙한 일반 변수와 함수를 사용하여, 메뉴얼 타입 힌트가 거의 필요없는 타입 추론을 할 수 있게 했다.
 
+## Recoil
+### 발생시기
+- [2020.05.14 18:00 세션](https://www.react-europe.org/#slot-2358-state-management-for-today-s-react)
+
+### Recoil 이란
+### 발생이유
+
 ## 끝
 ### 같이 볼만한 자료
 - 💻 [React 이해하기 - Kurly Tech Blog](https://helloworld.kurly.com/blog/thinking-in-react/)
