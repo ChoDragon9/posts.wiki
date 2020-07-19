@@ -38,6 +38,10 @@ function Example() {
 }
 ```
 
+> https://ko.reactjs.org/docs/hooks-overview.html#but-what-is-a-hook
+
+Hook은 함수 컴포넌트에서 React state와 Lifecycle Features을 **연동(hook into)** 할 수 있게 해주는 함수다. Hook은 Class안에서는 동작하지 않는다. 대신 Class 없이 React를 사용할 수 있게 해주는 것이다.
+
 ### 발생이유
 > https://ko.reactjs.org/docs/hooks-intro.html#motivation
 
