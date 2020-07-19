@@ -2,8 +2,6 @@
 React, Vue에서 Low Level API를 제공한다. Low Level API를 사용하면 상태 머신 라이브러리를 가져다 사용할 필요 없이 아키텍처를 설계 가능할 것으로 보인다. 하지만 Low Level API에 익숙하지 않아 MVC, MVVM, Flux 같이 쉽게 설계가 안된다. 때문에 Low Level API 숙련도를 높히기 위해 리서치하며 정리한 자료다.
 
 ## React Hook
-https://ko.reactjs.org/docs/hooks-intro.html#classes-confuse-both-people-and-machines
-
 ### 발생시기
 > https://ko.reactjs.org/docs/hooks-intro.html#video-introduction
 
@@ -95,4 +93,12 @@ Hook은 JS 함수이지만, 두 가지 규칙을 준수해야 한다.
   - 숙련된 React 개발자 사이에서도 Class 컴포넌트들을 구별하고 각 요소를 언제 사용하는지 의견이 일치하지 않는다.
   - HMR에서 깨지기 쉽고 신뢰할 수 없게 만든다.
 
-## Composition API
+## Vue Composition API
+### 발생시기
+> https://vue-composition-api-rfc.netlify.app/#composition-api-rfc
+
+- 2019.07.10
+- Composition API RFC 시작 날짜
+
+### Composition 이란
+### 발생이유
