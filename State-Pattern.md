@@ -42,6 +42,37 @@ function Example() {
 
 Hook은 함수 컴포넌트에서 React state와 Lifecycle Features을 **연동(hook into)** 할 수 있게 해주는 함수다. Hook은 Class안에서는 동작하지 않는다. 대신 Class 없이 React를 사용할 수 있게 해주는 것이다.
 
+#### Effect Hook
+> https://ko.reactjs.org/docs/hooks-overview.html#effect-hook
+
+React 컴포넌트 안에서 데이터를 가져오거나 구독하는 것을 볼 수 있다. 또한 DOM을 직접 조작하는 작업을 할 수 있다.
+이런 모든 동작을 side effects 또는 effects라고 한다. 왜냐면 이런 동작은 다른 컴포넌트에 영향을 줄 수 있고, 렌더링 과정에서 구현할 수 없는 작업이기 때문이다.
+
+`useEffect`는 함수 컴포넌트 내에서 이런 side effects를 수행할 수 있게 해준다.
+
+```jsx
+import React, { useState, useEffect } from 'react';
+
+function Example() {
+  const [count, setCount] = useState(0);
+
+  // componentDidMount, componentDidUpdate와 비슷합니다
+  useEffect(() => {
+    // 브라우저 API를 이용해 문서의 타이틀을 업데이트합니다
+    document.title = `You clicked ${count} times`;
+  });
+
+  return (
+    <div>
+      <p>You clicked {count} times</p>
+      <button onClick={() => setCount(count + 1)}>
+        Click me
+      </button>
+    </div>
+  );
+}
+```
+
 ### 발생이유
 > https://ko.reactjs.org/docs/hooks-intro.html#motivation
 
