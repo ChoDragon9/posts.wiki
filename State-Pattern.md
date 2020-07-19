@@ -9,6 +9,9 @@ MVVM 패턴이 유명 오픈소스들인 React, Vue에 적용되어 View는 HTML
 ## Hook
 https://ko.reactjs.org/docs/hooks-intro.html#classes-confuse-both-people-and-machines
 
+### Hook이란
+> https://ko.reactjs.org/docs/hooks-overview.html#state-hook
+
 ### 발생이유
 > https://ko.reactjs.org/docs/hooks-intro.html#motivation
 
