@@ -140,6 +140,6 @@ export default {
 
 ## 끝
 ### 같이 볼만한 자료
-- [You Might Not Need Vuex with Vue 3](https://dev.to/blacksonic/you-might-not-need-vuex-with-vue-3-52e4)
-- [v3.vuejs.org - Composition API](https://v3.vuejs.org/guide/composition-api-introduction.html#why-composition-api)
-- [React 이해하기 - Kurly Tech Blog](https://helloworld.kurly.com/blog/thinking-in-react/)
+- 💻 [React 이해하기 - Kurly Tech Blog](https://helloworld.kurly.com/blog/thinking-in-react/)
+- 💻 [You Might Not Need Vuex with Vue 3](https://dev.to/blacksonic/you-might-not-need-vuex-with-vue-3-52e4)
+- 📄 [v3.vuejs.org - Composition API](https://v3.vuejs.org/guide/composition-api-introduction.html#why-composition-api)
