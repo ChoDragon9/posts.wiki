@@ -154,6 +154,60 @@ export default {
 - ReactEurope에서 Dave McCabe는 Recoil을 소개했다.
 
 ### Recoil 이란
+> https://recoiljs.org/docs/introduction/core-concepts
+
+Recoil은 상태머신 라이브러리다. Atoms과 Selectors로 구성된다.
+
+#### Atoms
+```jsx
+const fontSizeState = atom({
+  key: 'fontSizeState',
+  default: 14,
+});
+
+function FontButton() {
+  const [fontSize, setFontSize] = useRecoilState(fontSizeState);
+  return (
+    <button onClick={() => setFontSize((size) => size + 1)} style={{fontSize}}>
+      Click to Enlarge
+    </button>
+  );
+}
+
+function Text() {
+  const [fontSize, setFontSize] = useRecoilState(fontSizeState);
+  return <p style={{fontSize}}>This text will increase in size too.</p>;
+}
+```
+
+#### Selectors
+```jsx
+const fontSizeLabelState = selector({
+  key: 'fontSizeLabelState',
+  get: ({get}) => {
+    const fontSize = get(fontSizeState);
+    const unit = 'px';
+
+    return `${fontSize}${unit}`;
+  },
+});
+
+function FontButton() {
+  const [fontSize, setFontSize] = useRecoilState(fontSizeState);
+  const fontSizeLabel = useRecoilValue(fontSizeLabelState);
+
+  return (
+    <>
+      <div>Current font size: ${fontSizeLabel}</div>
+
+      <button onClick={() => setFontSize(fontSize + 1)} style={{fontSize}}>
+        Click to Enlarge
+      </button>
+    </>
+  );
+}
+```
+
 ### 발생이유
 
 ## 끝
