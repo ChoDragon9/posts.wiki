@@ -13,7 +13,7 @@ https://ko.reactjs.org/docs/hooks-intro.html#classes-confuse-both-people-and-mac
 > https://ko.reactjs.org/docs/hooks-intro.html#video-introduction
 
 - [2018.10.25 09:00AM 세션](http://conf2018.reactjs.org/event.html?sophiebits)
-- [React Conf 2018](http://conf2018.reactjs.org/)에서 Sophie Alpert와 Dan Abramov는 Hook를 소개했었습니다.
+- [React Conf 2018](http://conf2018.reactjs.org/)에서 Sophie Alpert와 Dan Abramov는 Hook를 소개했었다.
 
 ### Hook이란
 > https://ko.reactjs.org/docs/hooks-overview.html#state-hook
