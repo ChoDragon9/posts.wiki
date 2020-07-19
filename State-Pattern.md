@@ -1,5 +1,5 @@
 ## 글의 목적
-React Hook, Recoil, Vue Composition API를 정리한 자료다.
+React, Vue에서 Low Level API를 제공한다. Low Level API에 익숙하지 않아 리서치하며 정리한 자료다.
 
 ## React Hook
 https://ko.reactjs.org/docs/hooks-intro.html#classes-confuse-both-people-and-machines
