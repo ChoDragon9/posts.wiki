@@ -73,6 +73,16 @@ function Example() {
 }
 ```
 
+#### Hook 사용 규칙
+> https://ko.reactjs.org/docs/hooks-overview.html#rules-of-hooks
+
+Hook은 JS 함수이지만, 두 가지 규칙을 준수해야 한다.
+
+1. 최상위에서만 Hook을 호출한다.
+   - 반복문, 조건문, 중첩된 함수 내에서 Hook을 실행해서는 안된다.
+2. React 함수 컴포넌트 내에서만 Hook을 호출해야 한다.
+   - 일반 JS 함수에서는 Hook을 호출해서는 안된다.
+
 ### 발생이유
 > https://ko.reactjs.org/docs/hooks-intro.html#motivation
 
