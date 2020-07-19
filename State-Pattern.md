@@ -100,5 +100,37 @@ Hook은 JS 함수이지만, 두 가지 규칙을 준수해야 한다.
 - 2019.07.10
 - Composition API RFC 시작 날짜
 
-### Composition 이란
+### Composition API 이란
+컴포넌트 로직을 유연하게 구성할 수 있는 부가적인 함수기반 API 세트다. `reactive`, `computed`가 **Composition API** 중 하나이다.
+
+```html
+<template>
+  <button @click="increment">
+    Count is: {{ state.count }}, double is: {{ state.double }}
+  </button>
+</template>
+
+<script>
+import { reactive, computed } from 'vue'
+
+export default {
+  setup() {
+    const state = reactive({
+      count: 0,
+      double: computed(() => state.count * 2)
+    })
+
+    function increment() {
+      state.count++
+    }
+
+    return {
+      state,
+      increment
+    }
+  }
+}
+</script>
+```
+
 ### 발생이유
