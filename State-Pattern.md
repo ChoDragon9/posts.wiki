@@ -151,6 +151,7 @@ export default {
 ## Recoil
 ### 발생시기
 - [2020.05.14 18:00 세션](https://www.react-europe.org/#slot-2358-state-management-for-today-s-react)
+- ReactEurope에서 Dave McCabe는 Recoil을 소개했다.
 
 ### Recoil 이란
 ### 발생이유
