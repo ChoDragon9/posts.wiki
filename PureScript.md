@@ -16,3 +16,5 @@ A strongly-typed functional programming language that compiles to JavaScript
 
 ## PureScript By Example
 > https://book.purescript.org/chapter1.html
+
+> https://try.purescript.org/
