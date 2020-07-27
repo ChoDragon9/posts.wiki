@@ -18,3 +18,4 @@ A strongly-typed functional programming language that compiles to JavaScript
 > https://book.purescript.org/chapter1.html
 
 > https://try.purescript.org/
+
