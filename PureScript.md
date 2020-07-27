@@ -27,3 +27,12 @@ add :: Int -> Int -> Int
 add x y = x + y
 ```
 
+### diamond operator (`<>`)
+string concatenation uses the diamond operator (<>), instead of the plus operator like in JavaScript.
+
+```purs
+showAddress :: Address -> String
+showAddress addr = addr.street <> ", " <>
+                   addr.city <> ", " <>
+                   addr.state
+```
