@@ -19,3 +19,11 @@ A strongly-typed functional programming language that compiles to JavaScript
 
 > https://try.purescript.org/
 
+### Function
+Functions can be defined at the top-level of a file by specifying arguments before the equals sign:
+
+```purs
+add :: Int -> Int -> Int
+add x y = x + y
+```
+
