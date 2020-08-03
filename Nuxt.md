@@ -4,6 +4,25 @@
 - [Nuxt에서 TypeScript로 개발하기](Nuxt-TypeScript)
 
 ### 메모
+- css 분리
+```js
+// nuxt.config.js
+  build: {
+    ...
+    extractCSS: true,
+    optimization: {
+      splitChunks: {
+        chunks: 'all',
+        automaticNameDelimiter: '.',
+        name: true,
+        cacheGroups: {}
+      }
+    },
+    splitChunks: {
+      layouts: true
+    }
+  },
+```
 - Nuxt webpack-bundle-analyzer: https://nuxtjs.org/api/configuration-build/#analyze
 - webpack external
   - https://webpack.js.org/configuration/externals/
