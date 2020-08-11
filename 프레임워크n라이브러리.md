@@ -46,6 +46,8 @@
   - https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-7.html#definite-assignment-assertions
 - TypeScript의 types 추적안될 때
   - WebStorm > Preferences > Languages & Frameworks > TypeScript > [x] TypeScript Language Service
+- type predicate
+  - https://www.typescriptlang.org/docs/handbook/advanced-types.html#user-defined-type-guards
 
 #### Vue
 - [Vue 공통 컴포넌트 개발 팀](Vue-공통-컴포넌트-개발-팁)
