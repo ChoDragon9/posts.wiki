@@ -5,6 +5,10 @@ date:   2018-12-09
 tags: [pattern]
 category: 패턴
 ---
+
+GoF(Gang of Four)는 **Design Patterns: Elements of Reusable Object-Oriented Software**를 집필한 저자 4명을 말한다.
+에릭 감마(Erich Gamma), 리차드 헬름(Richard Helm), 랄프 존슨(Ralph Johnson), 존 블리시데스(John Vlissides)가 이 책의 저자들이다.
+
 #### 생성패턴
 - **싱글턴** : 오직 한 개의 인스턴스 보장, 전역적인 접근 제공
   - [Angular Service](https://angular.io/guide/dependency-injection#injector-hierarchy-and-service-instances)
