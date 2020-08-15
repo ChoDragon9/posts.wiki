@@ -9,6 +9,12 @@ category: 패턴
 GoF(Gang of Four)는 **Design Patterns: Elements of Reusable Object-Oriented Software**를 집필한 저자 4명을 말한다.
 에릭 감마(Erich Gamma), 리차드 헬름(Richard Helm), 랄프 존슨(Ralph Johnson), 존 블리시데스(John Vlissides)가 이 책의 저자들이다.
 
+Design Patterns은 세 가지 카테고리로 분류되어 23개 패턴이 있다. 대부분 예제는 C++로 작성되었고, 일부는 Smalltalk로 작성되었다. 
+
+1. 생성 패턴(Creational Pattern): 객체의 생성과 관련있다. 생성 패턴 대부분은 정확히 무엇을 생성하는지에 대한 정보 없이도 객체를 생성할 수 있도록 해준다.
+2. 구조 패턴(Structual Pattern): 프로그램의 구성에 관련있다. 구조 패턴은 프로그램 조직화에 대한 목적을 달성한다.
+3. 행동 패턴(Behavioral Pattern): 객체 간의 행위에 관련있다.객체의 역할과 객체들간의 상호 작용하는 방식을 정의한다.
+
 #### 생성패턴
 - **싱글턴** : 오직 한 개의 인스턴스 보장, 전역적인 접근 제공
   - [Angular Service](https://angular.io/guide/dependency-injection#injector-hierarchy-and-service-instances)
