@@ -11,11 +11,9 @@ GoF(Gang of Four)는 **Design Patterns: Elements of Reusable Object-Oriented Sof
 
 Design Patterns은 세 가지 카테고리로 분류되어 23개 패턴이 있다. 대부분 예제는 C++로 작성되었고, 일부는 Smalltalk로 작성되었다. 
 
-1. 생성 패턴(Creational Pattern): 객체의 생성과 관련있다. 생성 패턴 대부분은 정확히 무엇을 생성하는지에 대한 정보 없이도 객체를 생성할 수 있도록 해준다.
-2. 구조 패턴(Structual Pattern): 프로그램의 구성에 관련있다. 구조 패턴은 프로그램 조직화에 대한 목적을 달성한다.
-3. 행동 패턴(Behavioral Pattern): 객체 간의 행위에 관련있다.객체의 역할과 객체들간의 상호 작용하는 방식을 정의한다.
+#### 생성 패턴(Creational Pattern)
+객체의 생성과 관련있다. 생성 패턴 대부분은 정확히 무엇을 생성하는지에 대한 정보 없이도 객체를 생성할 수 있도록 해준다.
 
-#### 생성패턴
 - **싱글턴** : 오직 한 개의 인스턴스 보장, 전역적인 접근 제공
   - [Angular Service](https://angular.io/guide/dependency-injection#injector-hierarchy-and-service-instances)
 - **팩토리 메서드** : 객체 생성 인터페이스 정의, 서브클래스에서 클래스 생성 결정
@@ -23,7 +21,9 @@ Design Patterns은 세 가지 카테고리로 분류되어 23개 패턴이 있�
 - **프로토타입** : 원형 복사해서 새로운 객체 생성
 - **빌더** : 복잡한 객체 생성의 동일한 절차 제공
 
-#### 구조패턴
+#### 구조 패턴(Structual Pattern)
+프로그램의 구성에 관련있다. 구조 패턴은 프로그램 조직화에 대한 목적을 달성한다.
+
 - **프록시** : 다른 객체에 대한 접근 제어
   - [ES6 Proxy](https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/Proxy)
 - **퍼사드** : 인터페이스를 집합에 대한 획일화된 하나의 인터페이스 제공
@@ -34,7 +34,9 @@ Design Patterns은 세 가지 카테고리로 분류되어 23개 패턴이 있�
 - **어뎁터** : 서로 일치하지 않는 인터페이스를 사용자가 기대하는 인터페이스 형태로 적응
 - **플라이웨이트** : 많은 수의 객체를 효율적으로 제공하기 위해 공유개념을 이용
 
-#### 행동패턴
+#### 행동 패턴(Behavioral Pattern)
+객체 간의 행위에 관련있다.객체의 역할과 객체들간의 상호 작용하는 방식을 정의한다.
+
 - **이터레이터** : 내부 표현부를 노출하지 않고 어떤 객체 집합에 속한 원소들을 순차적으로 접근할 수 있는 방법을 제공하는 패턴
   - [ES6 Iterator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols)
 - **옵져버** : 객체 사이에 일 대 다의 의존 관계를 정의해 두어, 어떤 객체의 상태가 변할 때 그 객체의 의존성을 가진 다른 객체들이 그 변화를 통지받고 자동으로 갱신될 수 있게 만드는 패턴
