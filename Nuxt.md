@@ -2,7 +2,7 @@
 - [Nuxt v2.0에서 v2.11로 마이그레이션](Nuxt-v2.0에서-v2.11로-마이그레이션)
 - [Nuxt에서 TypeScript로 개발하기](Nuxt-TypeScript)
 - [Nuxt v2.3.4에서 v2.13.1로 마이그레이션](Nuxt-v2.3.4에서-v2.13.1로-마이그레이션)
-- [nuxt/typescript v2.11에서 v2.12로 마이그레이션](nuxt/typescript-v2.11에서-v2.12로-마이그레이션)
+- [nuxt/typescript v2.11에서 v2.12로 마이그레이션](nuxt-typescript-v2.11에서-v2.12로-마이그레이션)
 
 ### 메모
 - css 분리
