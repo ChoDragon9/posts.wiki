@@ -34,3 +34,4 @@
 +       eslint: undefined
 +   },
 ```
+- ESLint 옵션 변경됨. `node/handle-callback-err: off` 필요
