@@ -9,3 +9,6 @@
   - [Factory Comparison](https://refactoring.guru/design-patterns/factory-comparison)
 - [GoF 디자인 패턴 | 퀴즈](GoF-디자인-패턴-퀴즈)
 - [Gof Design Pattern](Gof-Design-Pattern)
+  - [생성 패턴](생성-패턴)
+  - [구조 패턴](구조-패턴)
+  - [행동 패턴](행동-패턴)
