@@ -5,7 +5,7 @@
 - [GoF 디자인 패턴 | 행동패턴](GoF-디자인-패턴-행동패턴)
 
 # 신규 자료
-- [Gof Design Patterns](https://refactoring.guru/design-patterns)
+- https://refactoring.guru/design-patterns
   - [Factory Comparison](https://refactoring.guru/design-patterns/factory-comparison)
 - [GoF 디자인 패턴 | 퀴즈](GoF-디자인-패턴-퀴즈)
 - [Gof Design Pattern](Gof-Design-Pattern)
