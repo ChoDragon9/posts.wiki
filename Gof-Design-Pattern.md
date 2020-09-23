@@ -60,13 +60,13 @@ Gof Design Patterns으로 알려져 있는 도서는 패턴을 소개할 때 순
 ![](https://refactoring.guru/images/patterns/diagrams/mediator/structure-indexed-2x.png)
 
 ## 메멘토
-![](https://refactoring.guru/images/patterns/diagrams/memento/structure-indexed-2x.png)
+![](https://refactoring.guru/images/patterns/diagrams/memento/structure1-indexed-2x.png)
 
 ## 옵져버
 ![](https://refactoring.guru/images/patterns/diagrams/observer/structure-indexed-2x.png)
 
 ## 상태
-![](https://refactoring.guru/images/patterns/diagrams/state/structure-indexed-2x.png)
+![](https://refactoring.guru/images/patterns/diagrams/state/structure-en-indexed-2x.png)
 
 ## 전략
 ![](https://refactoring.guru/images/patterns/diagrams/strategy/structure-indexed-2x.png)
@@ -75,6 +75,6 @@ Gof Design Patterns으로 알려져 있는 도서는 패턴을 소개할 때 순
 ![](https://refactoring.guru/images/patterns/diagrams/template-method/structure-indexed-2x.png)
 
 ## 방문자
-![](https://refactoring.guru/images/patterns/diagrams/visitor/structure-indexed-2x.png)
+![](https://refactoring.guru/images/patterns/diagrams/visitor/structure-en-indexed-2x.png)
 
 
