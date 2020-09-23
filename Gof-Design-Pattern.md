@@ -10,9 +10,9 @@ Gof Design Patterns으로 알려져 있는 도서는 패턴을 소개할 때 순
 ```
 # 생성패턴
 ## 추상 팩토리
-![](https://refactoring.guru/images/patterns/diagrams/factory-method/structure-indexed-2x.png)
 ## 빌더
 ## 팩토리 메서드
+![](https://refactoring.guru/images/patterns/diagrams/factory-method/structure-indexed-2x.png)
 ## 프로토타입
 ## 싱글턴
 # 구조패턴
