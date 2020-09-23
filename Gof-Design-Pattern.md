@@ -26,13 +26,13 @@ Gof Design Patterns으로 알려져 있는 도서는 패턴을 소개할 때 순
 
 # 구조패턴
 ## 어뎁터
-![](https://refactoring.guru/images/patterns/diagrams/adaptor/structure-indexed-2x.png)
+![](https://refactoring.guru/images/patterns/diagrams/adaptor/structure-en-indexed-2x.png)
 
 ## 브릿지
-![](https://refactoring.guru/images/patterns/diagrams/bridge/structure-indexed-2x.png)
+![](https://refactoring.guru/images/patterns/diagrams/bridge/structure-en-indexed-2x.png)
 
 ## 컴포짓
-![](https://refactoring.guru/images/patterns/diagrams/composite/structure-indexed-2x.png)
+![](https://refactoring.guru/images/patterns/diagrams/composite/structure-en-indexed-2x.png)
 
 ## 데코레이터
 ![](https://refactoring.guru/images/patterns/diagrams/decorator/structure-indexed-2x.png)
