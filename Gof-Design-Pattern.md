@@ -23,7 +23,7 @@ Gof Design Patterns으로 알려져 있는 도서는 패턴을 소개할 때 순
 ![](https://refactoring.guru/images/patterns/diagrams/prototype/structure-indexed-2x.png)
 
 ## 싱글턴
-![](https://refactoring.guru/images/patterns/diagrams/singleton/structure-indexed-2x.png)
+![](https://refactoring.guru/images/patterns/diagrams/singleton/structure-en-indexed-2x.png)
 
 # 구조패턴
 ## 어뎁터
