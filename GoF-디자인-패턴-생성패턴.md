@@ -63,7 +63,12 @@ class ProductB2 implements AbstractProductB {}
 
 ```
 
-### 사용자측 코드
+#### 협력 방법
+- `ConcreteFactory` 클래스의 인스턴스 한 개가 런타임에 만들어진다.
+- `ConcreteFactory`는 어떤 특정 구현을 갖는 제품 객체를 생성한다.
+- 서로 다른 제품을 생성하려면 서로 다른 `ConcreteFactory`를 사용해야 한다.
+
+#### 사용자측 코드
 ```ts
 // 제품을 사용할 때
 const factory: AbstractFactory = new ConcreteFactory1()
