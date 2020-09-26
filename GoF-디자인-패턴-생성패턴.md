@@ -7,6 +7,46 @@ tags: [pattern]
 category: 패턴
 sidebar: auto
 ---
+
+## 추상 팩토리
+구체적인 클래스를 지정하지 않고 관련성을 갖는 객체들의 집합을 생성하거나 서로 독립적인 객체들의 집합을 생성할 수 있는 인터페이스를 제공하는 패턴
+
+![](../img/design-pattern/38173856-7c2b4c92-35ff-11e8-813b-fc18ba9f0755.jpg)
+
+- 객체가 생성되거나 구성 또는 표현되는 방식과 무관하게 시스템을 독립적으로 만들고자 할 때
+- 여러 제품군 중 하나를 선택해서 시스템을 설정해야 하고 한번 구성한 제품을 다른 것으로 대체할 수 있을 때
+- 관련된 제품 객체들이 함께 사용되로록 설계되었고, 이 부분에 대한 제약이 외부에도 지켜지도록 하고 싶을 때
+- 제품에 대한 클래스 라이브러리를 제공하고, 그들의 구현이 아닌 인터페이스를 노출시키고 싶을 때
+
+```js
+class Employee {
+  constructor (name) {
+    this.name = name;
+  }
+  say () {
+    console.log(`I am employee ${this.name}`);
+  }
+}
+
+class EmployeeFactory {
+  constructor () {}
+  create (name) {
+    return new Employee(name);
+  }
+}
+```
+```js
+const persons = [];
+const employeeFactory = new EmployeeFactory();
+
+persons.push(employeeFactory.create('Joan DiSilva'));
+persons.push(employeeFactory.create('Tim O\'Neill'));
+
+persons.forEach(person => person.say())
+// I am employee Joan DiSilva
+// I am employee Tim O'Neill
+```
+
 ## 싱글턴(Singleton)
 오직 한 개의 클래스 인스턴스만을 갖도록 보장하고, 이에 대한 전역적인 접근점을 제공합니다.
 
@@ -196,45 +236,6 @@ employees.forEach(employee => console.log(employee.hourly))
 // $12
 // $11
 // $10
-```
-
-## 추상 팩토리
-구체적인 클래스를 지정하지 않고 관련성을 갖는 객체들의 집합을 생성하거나 서로 독립적인 객체들의 집합을 생성할 수 있는 인터페이스를 제공하는 패턴
-
-![](../img/design-pattern/38173856-7c2b4c92-35ff-11e8-813b-fc18ba9f0755.jpg)
-
-- 객체가 생성되거나 구성 또는 표현되는 방식과 무관하게 시스템을 독립적으로 만들고자 할 때
-- 여러 제품군 중 하나를 선택해서 시스템을 설정해야 하고 한번 구성한 제품을 다른 것으로 대체할 수 있을 때
-- 관련된 제품 객체들이 함께 사용되로록 설계되었고, 이 부분에 대한 제약이 외부에도 지켜지도록 하고 싶을 때
-- 제품에 대한 클래스 라이브러리를 제공하고, 그들의 구현이 아닌 인터페이스를 노출시키고 싶을 때
-
-```js
-class Employee {
-  constructor (name) {
-    this.name = name;
-  }
-  say () {
-    console.log(`I am employee ${this.name}`);
-  }
-}
-
-class EmployeeFactory {
-  constructor () {}
-  create (name) {
-    return new Employee(name);
-  }
-}
-```
-```js
-const persons = [];
-const employeeFactory = new EmployeeFactory();
-
-persons.push(employeeFactory.create('Joan DiSilva'));
-persons.push(employeeFactory.create('Tim O\'Neill'));
-
-persons.forEach(person => person.say())
-// I am employee Joan DiSilva
-// I am employee Tim O'Neill
 ```
 
 ## 원형(Prototype)
