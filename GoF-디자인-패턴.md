@@ -8,4 +8,4 @@
 - https://refactoring.guru/design-patterns
   - [Factory Comparison](https://refactoring.guru/design-patterns/factory-comparison)
 - [GoF 디자인 패턴 | 퀴즈](GoF-디자인-패턴-퀴즈)
-- [Gof Design Pattern](Gof-Design-Pattern)
+- [Gof Design Patterns 구조](Gof-Design-Pattern)
