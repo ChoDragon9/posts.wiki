@@ -80,6 +80,18 @@ const factory: AbstractFactory = new ConcreteFactory2()
 factory.createProductA()
 factory.createProductB()
 ```
+## 빌더(builder)
+### 의도
+복잡한 객체를 생성하는 방법과 표현하는 방법을 정의하는 클래스를 별도로 분리하여, 서로 다른 표현이라도 이를 생성할 수 있는 동일한 절차를 제공할 수 있도록 합니다.
+
+![](../img/design-pattern/38411406-ff14c730-39c1-11e8-9af9-c7d101717d88.jpg)
+
+### 활용성
+- 합성할 객체들의 표현이 서로 다르더라도 생성 절차에서 이를 지원해야 할 때
+- 복합 객체의 생성 알고리즘이 이를 합성하는 요소 객체들이 무엇인지 이들의 조립 방법에 독립적일 때
+
+```ts
+```
 
 ## 싱글턴(Singleton)
 오직 한 개의 클래스 인스턴스만을 갖도록 보장하고, 이에 대한 전역적인 접근점을 제공합니다.
@@ -318,88 +330,4 @@ customer.say()
 clonedCustomer.say()
 // name: n/a n/a, status: pending
 // name: Peter Cho, status: closed
-```
-
-## 빌더(builder)
-복잡한 객체를 생성하는 방법과 표현하는 방법을 정의하는 클래스를 별도로 분리하여, 서로 다른 표현이라도 이를 생성할 수 있는 동일한 절차를 제공할 수 있도록 합니다.
-
-![](../img/design-pattern/38411406-ff14c730-39c1-11e8-9af9-c7d101717d88.jpg)
-
-- 복합 객체의 생성 알고리즘이 이를 합성하는 요소 객체들이 무엇인지 이들의 조립 방법에 독립적일 때
-- 합성할 객체들의 표현이 서로 다르더라도 생성 절차에서 이를 지원해야 할 때
-
-```js
-class Car {
-  constructor () {
-    this.doors = 0
-  }
-  addParts () {
-    this.doors = 4
-  }
-  say () {
-    console.log(`I am a ${this.doors}-door car`)
-  }
-}
-class CarBuilder {
-  constructor () {
-    this.car = null
-  }
-  step1 () {
-    this.car = new Car()
-  }
-  step2 () {
-    this.car.addParts()
-  }
-  get () {
-    return this.car
-  }
-}
-
-class Truck {
-  constructor () {
-    this.doors = 0
-  }
-  addParts () {
-    this.doors = 2
-  }
-  say () {
-    console.log(`I am a ${this.doors}-door truck`)
-  }
-}
-class TruckBuilder {
-  constructor () {
-    this.truck = null
-  }
-  step1 () {
-    this.truck = new Truck()
-  }
-  step2 () {
-    this.truck.addParts()
-  }
-  get () {
-    return this.truck
-  }
-}
-
-class Shop {
-  constructor () {}
-  construct (builder) {
-    builder.step1()
-    builder.step2()
-    return builder.get()
-  }
-}
-```
-```js
-const shop = new Shop()
-const carBuilder = new CarBuilder()
-const truckBuilder = new TruckBuilder()
-
-const car = shop.construct(carBuilder)
-const truck = shop.construct(truckBuilder)
-
-car.say()
-truck.say()
-// I am a 4-door car
-// I am a 2-door truck
 ```
