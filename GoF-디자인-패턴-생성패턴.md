@@ -18,33 +18,53 @@ sidebar: auto
 - 관련된 제품 객체들이 함께 사용되로록 설계되었고, 이 부분에 대한 제약이 외부에도 지켜지도록 하고 싶을 때
 - 제품에 대한 클래스 라이브러리를 제공하고, 그들의 구현이 아닌 인터페이스를 노출시키고 싶을 때
 
-```js
-class Employee {
-  constructor (name) {
-    this.name = name;
-  }
-  say () {
-    console.log(`I am employee ${this.name}`);
-  }
+### 구조 및 구현
+```ts
+interface AbstractFactory {
+    createProductA(): AbstractProductA
+    createProductB(): AbstractProductB
 }
 
-class EmployeeFactory {
-  constructor () {}
-  create (name) {
-    return new Employee(name);
-  }
+class ConcreteFactory1 implements AbstractFactory {
+    createProductA() {
+        return new ProductA1()
+    }
+    createProductB() {
+        return new ProductB1()
+    }
 }
+
+class ConcreteFactory2 implements AbstractFactory {
+    createProductA() {
+        return new ProductA2()
+    }
+    createProductB() {
+        return new ProductB2()
+    }
+}
+
+interface AbstractProductA { }
+interface AbstractProductB { }
+
+class ProductA1 implements AbstractProductA {}
+class ProductA2 implements AbstractProductA {}
+
+class ProductB1 implements AbstractProductB {}
+class ProductB2 implements AbstractProductB {}
+
 ```
-```js
-const persons = [];
-const employeeFactory = new EmployeeFactory();
 
-persons.push(employeeFactory.create('Joan DiSilva'));
-persons.push(employeeFactory.create('Tim O\'Neill'));
+### 사용자측 코드
+```ts
+// 제품을 사용할 때
+const factory: AbstractFactory = new ConcreteFactory1()
+factory.createProductA()
+factory.createProductB()
 
-persons.forEach(person => person.say())
-// I am employee Joan DiSilva
-// I am employee Tim O'Neill
+// 다른 제품을 사용할 때
+const factory: AbstractFactory = new ConcreteFactory2()
+factory.createProductA()
+factory.createProductB()
 ```
 
 ## 싱글턴(Singleton)
