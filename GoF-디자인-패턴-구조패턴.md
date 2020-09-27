@@ -278,4 +278,25 @@ Flyweight 패턴에서 중요한 개념은 본질적 상태와 부가적 상태�
 `Proxy`클래스는 자신이 받을 요청을 `RealSubject`객체에 전달한다.
 
 ```ts
+interface Subject {
+    request(): void
+}
+
+class RealSubject implements Subject {
+    request() {}
+}
+
+class ProxySubject implements Subject {
+    realSubject: Subject
+    constructor(subject: Subject) {
+        this.realSubject = subject
+    }
+    request() {
+        this.realSubject.request()
+    }
+}
+
+const realSubject = new RealSubject()
+const proxySubject = new ProxySubject(realSubject)
+proxySubject.request()
 ```
