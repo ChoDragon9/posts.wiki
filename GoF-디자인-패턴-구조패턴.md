@@ -202,6 +202,37 @@ decorator.operation()
 // ConcreteDecorator.addedBehavior
 ```
 
+## 퍼사드(Facade)
+### 의도
+한 서브시스템 내의 인터페이스 집합에 대한 획일화된 하나의 인터페이스를 제공하는 패턴으로, 서브시스템을 사용하기 쉽도록 상위 수준의 인터페이스를 정의합니다.
+
+### 활용성
+- 복잡한 서브시스템에 대한 단순한 인터페이스 제공이 필요할 때
+- 추상 개념에 대한 구현 클래스와 사용자 사이에 너무 많은 종속성이 존재할 때
+- 퍼사드의 사용을 통해 사용자와 다른 서브시스템 간의 결합도를 줄일 수 있다
+
+### 구조 및 구현
+```ts
+class Facade {
+    private subClass1 = new SubClass1()
+    private subClass2 = new SubClass2()
+
+    operation() {
+        this.subClass1.operation()
+    }
+    request() {
+        this.subClass2.request()
+    }
+}
+
+class SubClass1 {
+    operation() {}
+}
+class SubClass2 {
+    request() {}
+}
+```
+
 ## 프록시(Proxy)
 다른 객체에 대한 접근을 제어하기 위한 대리자(Surrogate) 또는 자리채움자 역할을 하는 객체를 둡니다.
 
@@ -362,73 +393,6 @@ const fetchGeoProxy = new Proxy(fetchGeo, (() => {
 ```
 fetchGeoProxy: 304.528ms
 getCoder: 1121.958ms
-```
-  
-## 퍼사드(Facade)
-한 서브시스템 내의 인터페이스 집합에 대한 획일화된 하나의 인터페이스를 제공하는 패턴으로, 서브시스템을 사용하기 쉽도록 상위 수준의 인터페이스를 정의합니다.
-
-![](../img/design-pattern/38358497-5a135164-3900-11e8-9b3e-78a23772642d.jpg)
-
-- 복잡한 서브시스템에 대한 단순한 인터페이스를 제공이 필요할 때, 시스템 범위가 확장되면, 또한 구체적으로 설계되면 서브시스템은 계속 복잡해집니다.
-또한 패턴을 적용하면 확장성을 고려하여 설계하기 때문에, 작은 클래스가 만들어지게 됩니다. 이런 과정은 서브시스템을 재사용 가능한 것으로 만들어주고,
-재정의할 수 있는 단위가 되도록 해 주기도 하지만, 실제 이런 상세한 재설계나 정제의 내용까지 파악할 필요가 없는 개발자들에게 복잡해진 각각의 클래스들을
-다 이해하면서 서브시스템을 사용하기란 어려운 일입니다. 이럴 때 퍼사드 패턴은 서브시스템에 대한 단순하면서도 기본적인 인터페이스를 제공함으로써
-대부분의 개발자들에게 적합한 클래스 형태를 제공합니다.
-- 추상 개념에 대한 구현 클래스와 사용자 사이에 너무 많은 종속성이 존재할 때, 퍼사드의 사용을 통해 사용자와 다른 서브시스템 간의 결합도를 줄일 수 있습니다.
-즉, 서브시스템에 정의된 모든 인터페이스가 공개되면 빈번한 메서드 호출이 있을 수 있으나, 이런 호출은 단순한 형태로 통합하여 제공하고 나머지 부분은 내부적으로
-처리함으로써 사용자와 서브시스템 사이의 호출 횟수는 실질적으로 감소하게 되는 효과를 갖습니다.
-- 서브시스템을 계층화시킬 때, 퍼사드 패턴을 사용하여 각 서브시스템의 계층에 대한 접근점을 제공합니다. 서브시스템이 다른 서브시스템에 종속적이라 하더라도,
-각자가 제공하는 퍼사드를 통해서만 대화를 진행하게 함으로써 서브시스템 간의 종속성을 줄일 수 있습니다. 이로써 서브시스템 내부 설계의 변경이
-다른 서브시스템에 독립적으로 자유롭게 될 수 있는 것입니다.
-
-```js
-class Mortgage {
-  constructor (name) {
-    this.name = name
-  }
-  applyFor (amount) {
-    let result = 'approved';
-    if (!new Bank().verify(this.name, amount)) {
-      result = 'denied'
-    } else if (!new Credit().get(this.name)) {
-      result = 'denied'
-    } else if (!new Background().check(this.name)) {
-      result = 'denied'
-    }
-    return `${this.name} has been ${result} for a ${amount} mortgage`
-  }
-}
-
-class Bank {
-  constructor () {}
-  verify (name, amount) {
-    // complex logic ...
-    return true
-  }
-}
-
-class Credit {
-  constructor () {}
-  get (name) {
-    // complex logic ...
-    return true
-  }
-}
-
-class Background {
-  constructor () {}
-  check (name) {
-    // complex logic ...
-    return true
-  }
-}
-```
-```js
-const mortgage = new Mortgage('Joan Templeton');
-const result = mortgage.applyFor('$100,000');
-
-console.log(result)
-// Joan Templeton has been approved for a $100,000 mortgage
 ```
 
 ## 플라이웨이트(Flyweight)
