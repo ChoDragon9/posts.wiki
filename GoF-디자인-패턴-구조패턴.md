@@ -138,6 +138,70 @@ class Composite implements Component {
 }
 ```
 
+
+## 데코레이터(Decorator)
+### 의도
+객체에 동적으로 새로운 책임을 추가할 수 있게 합니다. 기능을 추가하려면, 서브클래스를 생성하는 것보다 융통성 있는 방법을 제공합니다.(Wrapper)
+
+### 활용성
+- 다른 객체에 영향을 주지 않고 각각의 객체에 새로운 책임을 추가하기 위해 사용합니다.
+- 제거 될 수 있는 책임에 대해 사용합니다.
+- 실제 상속으로 서브클래스를 계속 만드는 방법이 실질적이지 못할 때 사용합니다. 
+  - 너무 많은 수의 독립된 확장이 가능할 때 모든 조합을 지원하기 위해 상속으로 해결하면 클래스 수가 폭발적으로 많아지게 된다.
+
+### 구조 및 구현
+1. 인터페이스 일치 시키기
+   - 반드시 자신을 둘러싼 구성 요소의 인터페이스를 만족해야 한다.
+2. Component 클래스는 가벼운 무게를 유지하기
+   - 가볍게 정의한다는 의미는 연산에 해당하는 인터페이스만을 정의하고 무언가 저장할 수 있는 변수는 정의하지 말라는 의미다.
+
+```ts
+interface Component {
+    operation(): void
+}
+
+class ConcreteComponent implements Component {
+    operation() {
+        console.log('ConcreteComponent.operation')
+    }
+}
+
+abstract class Decorator implements Component {
+    component: Component
+    constructor (component: Component) {
+        this.component = component
+    }
+    operation() {
+        component.operation()
+    }
+}
+
+class ConcreteDecorator extends Decorator {
+    constructor(component: Component) {
+        super(component)
+    }
+    operation() {
+        super.operation()
+        this.addedBehavior()
+    }
+    addedBehavior() {
+        console.log('ConcreteDecorator.addedBehavior')
+    }
+}
+```
+
+#### 사용자측 코드
+```ts
+const component = new ConcreteComponent()
+component.operation()
+// ConcreteComponent.operation
+
+const decorator = new ConcreteDecorator(component)
+decorator.operation()
+// ConcreteComponent.operation
+// ConcreteDecorator.addedBehavior
+```
+
 ## 프록시(Proxy)
 다른 객체에 대한 접근을 제어하기 위한 대리자(Surrogate) 또는 자리채움자 역할을 하는 객체를 둡니다.
 
@@ -365,46 +429,6 @@ const result = mortgage.applyFor('$100,000');
 
 console.log(result)
 // Joan Templeton has been approved for a $100,000 mortgage
-```
-
-## 데코레이터(Decorator)
-객체에 동적으로 새로운 책임을 추가할 수 있게 합니다. 기능을 추가하려면, 서브클래스를 생성하는 것보다 융통성 있는 방법을 제공합니다.(Wrapper)
-
-![](../img/design-pattern/38482088-ccf5a1ea-3c08-11e8-9f13-9f9406b58480.jpg)
-
-- 동적으로 또한 투명하게, 다시 말해 다른 객체에 영향을 주지 않고 개개의 객체를 새로운 책임을 추가하기 위해 사용합니다.
-- 제거될 수 있는 책임에 대해 사용합니다.
-- 실제 상속으로 서브클래스를 계속 만드는 방법이 실질적이지 못할 때 사용합니다. 너무 많은 수의 독립된 확장이 가능할 때 모든 조합을 지원하지 위해
-이를 상속으로 해결하면 클래스 수가 폭발적으로 많아지게 됩니다. 아니면, 클래스 정의가 숨겨지든가, 그렇지 않더라도 서브클래싱을 할 수 없게 됩니다.
-
-```js
-class User {
-  constructor (name) {
-    this.name = name
-  }
-  say () {
-    console.log(`User: ${this.name}`)
-  }
-}
-
-class DecoratedUser {
-  constructor (user, street, city) {
-    Object.assign(this, {user, street, city})
-  }
-  say () {
-    const {user: {name}, street, city} = this;
-    console.log(`Decorated User: ${name}, ${street}, ${city}`)
-  }
-}
-```
-```js
-const user = new User('Kelly');
-user.say();
-// User: Kelly
-
-const decorated = new DecoratedUser(user, 'Broadway', 'New York');
-decorated.say();
-// Decorated User: Kelly, Broadway, New York
 ```
 
 ## 플라이웨이트(Flyweight)
