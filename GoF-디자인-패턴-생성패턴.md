@@ -133,10 +133,10 @@ class Director {
 ```
 
 #### 협력 방법
-- 사용자는 Director 객체를 생성하고, 이렇게 생성한 객체를 자신이 원하는 Builder 객체로 합성해 나간다.
-- 제품의 일부가 구축될 때마다 Director는 Builder에 통보한다.
-- Builder는 Director의 요청을 처리하여 제품에 부품을 추가한다.
-- 사용자는 Builder에서 제품을 요청한다.
+- 사용자는 `Director`객체를 생성하고, 이렇게 생성한 객체를 자신이 원하는 `Builder`객체로 합성해 나간다.
+- 제품의 일부가 구축될 때마다 `Director`는 Builder에 통보한다.
+- `Builder`는 `Director`의 요청을 처리하여 제품에 부품을 추가한다.
+- 사용자는 `Builder`에서 제품을 요청한다.
 
 #### 사용자측 코드
 ```ts
