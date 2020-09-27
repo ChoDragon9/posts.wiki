@@ -33,8 +33,10 @@ class Adapter extends Adaptee implements Target {
         this.specificRequest()
     }
 }
+```
 
-// 사용자측 코드
+#### 사용자측 코드
+```ts
 const adapter = new Adapter()
 adapter.request()
 ```
@@ -59,8 +61,9 @@ class Adapter implements Target {
         this.adaptee.specificRequest()
     }
 }
-
-// 사용자측 코드
+```
+#### 사용자측 코드
+```ts
 const adapter = new Adapter()
 adapter.request()
 ```
@@ -92,8 +95,10 @@ class Abstraction {
         this.imp.operationImp()
     }
 }
+```
 
-// 사용자측 코드
+#### 사용자측 코드
+```ts
 const abstraction = new Abstraction()
 abstraction.operation()
 ```
@@ -101,7 +106,6 @@ abstraction.operation()
 ## 컴포지트(Composite)
 ### 의도
 부분과 전체의 계층을 표현하기 위해 객체들을 모아 트리 구조로 구성합니다. 사용자로 하여금 개별 객체와 복합 객체를 모두 동일하게 다룰 수 있도록 하는 패턴입니다.
-
 
 ### 활용성
 - 부분-전체의 객체 계통을 표현하고 싶을 때
@@ -137,7 +141,6 @@ class Composite implements Component {
     }
 }
 ```
-
 
 ## 데코레이터(Decorator)
 ### 의도
@@ -339,7 +342,10 @@ class ProxySubject implements Subject {
         this.realSubject.request()
     }
 }
+```
 
+#### 사용자측 코드
+```ts
 const realSubject = new RealSubject()
 const proxySubject = new ProxySubject(realSubject)
 proxySubject.request()
