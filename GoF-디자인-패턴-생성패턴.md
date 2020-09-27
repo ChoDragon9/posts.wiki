@@ -1,7 +1,7 @@
 ---
 layout: post
 title:  "GoF 디자인 패턴 | 생성패턴"
-date:   2018-12-09
+date:   2020-09-27
 description: GoF 디자인 패턴 중 생성패턴을 정리합니다.
 tags: [pattern]
 category: 패턴
@@ -285,67 +285,13 @@ product3.log() // 20
 ```
 
 ## 싱글턴(Singleton)
+### 의도
 오직 한 개의 클래스 인스턴스만을 갖도록 보장하고, 이에 대한 전역적인 접근점을 제공합니다.
 
-* 클래스의 인스턴스가 오직 하나여야 함을 보장하고, 잘 정의된 접근점으로 모든 사용자가 접근 할 수 있도록 해야 할 때
-* 유일한 인스턴스가 서브클래싱으로 확장되어야 하며, 사용자는 코드의 수정없이 확장된 서브클래스의 인스턴스를 사용할 수 있어야 할 때
+### 활용성
+- 클래스의 인스턴스가 오직 하나여야 함을 보장하고, 잘 정의된 접근점으로 모든 사용자가 접근 할 수 있도록 해야 할 때
+- 유일한 인스턴스가 서브 클래싱으로 확장 되어야 하며, 사용자는 코드의 수정없이 확장된 서브클래스의 인스턴스를 사용할 수 있어야 할 때
+- 전역 변수를 사용하여 이름 공간을 망치는 일을 없애주기 때문에 단일체 패턴을 전역변수보다 이름공간을 좁힐 수 있다.
 
-### TypeScript
 ```ts
-class Person {
-  private constructor () {}
-  private static instance: Person
-  static create() {
-    if (!this.instance) {
-      this.instance = new Person()
-    }
-    return this.instance;
-  }
-}
-
-const instance1 = Person.create();
-const instance2 = Person.create();
-
-console.log(instance1 === instance2); // true
-```
-
-### ES6 Class
-```js
-class Person {
-  constructor () {}
-}
-
-const Singleton = (() => {
-  let instance = null
-
-  return {
-    getInstance () {
-      if (!instance) {
-        instance = new Person()
-      }
-      return instance
-    }
-  }
-})()
-```
-```js
-const instance1 = Singleton.getInstance()
-const instance2 = Singleton.getInstance()
-
-console.log(instance1 === instance2) // true
-```
-
-### ES6 Module
-```js
-class Person {
-  constructor () {}
-}
-
-export default new Person();
-```
-```js
-import instance1 from './singleton-module'
-import instance2 from './singleton-module'
-
-console.log(instance1 === instance2); // true
 ```
