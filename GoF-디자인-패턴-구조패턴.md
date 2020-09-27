@@ -98,6 +98,46 @@ const abstraction = new Abstraction()
 abstraction.operation()
 ```
 
+## 컴포지트(Composite)
+### 의도
+부분과 전체의 계층을 표현하기 위해 객체들을 모아 트리 구조로 구성합니다. 사용자로 하여금 개별 객체와 복합 객체를 모두 동일하게 다룰 수 있도록 하는 패턴입니다.
+
+
+### 활용성
+- 부분-전체의 객체 계통을 표현하고 싶을 때
+- 사용자가 객체의 합성으로 생긴 복합 객체와 개개의 객체 사이의 차이를 알지 않고도 자기 일을 할 수 있도록 만들고 싶을 때, 사용자는 복합 구조의 모든 객체를 똑같이 취급하게 됩니다.
+
+### 구조 및 구현
+```ts
+interface Component {
+    operation(): void
+    add?(component: Component): void
+    remove?(component: Component): void
+    getChild?(num: number): Component
+}
+
+class Leaf implements Component {
+    operation() {}
+}
+
+class Composite implements Component {
+    private children: Component[] = []
+    operation() {}
+    add(component: Component) {
+        this.children.push(component)
+    }
+    remove(component: Component) {
+        const index = this.children.indexOf(component)
+        if (index > -1) {        
+           this.children.splice(index, 1)
+        }
+    }
+    getChild (num: number) {
+        return this.children[num]
+    }
+}
+```
+
 ## 프록시(Proxy)
 다른 객체에 대한 접근을 제어하기 위한 대리자(Surrogate) 또는 자리채움자 역할을 하는 객체를 둡니다.
 
@@ -365,75 +405,6 @@ user.say();
 const decorated = new DecoratedUser(user, 'Broadway', 'New York');
 decorated.say();
 // Decorated User: Kelly, Broadway, New York
-```
-
-## 컴포지트(Composite)
-부분과 전체의 계층을 표현하기 위해 객체들을 모아 트리 구조로 구성합니다. 사용자로 하여금 개별 객체와 복합 객체를 모두 동일하게 다룰 수 있도록 하는 패턴입니다.
-기본 클래스와 이들의 컨테이너를 모두 표현할 수 있는 하나의 추상화 클래스를 정의하는 것입니다.
-
-![](../img/design-pattern/38484267-fa18f3b8-3c10-11e8-8375-f4dbb24b024f.jpg)
-
-- 부분~전체의 객체 계통을 표현하고 싶을 때
-- 사용자가 객체의 합성으로 생긴 복합 객체와 개개의 객체 사이의 차이를 알지 않고도 자기 일을 할 수 있도록 만들고 싶을 때, 사용자는 복합 구조의 모든 객체를 똑같이 취급하게 됩니다.
-
-```js
-class Node {
-  constructor (name) {
-    this.children = [];
-    this.name = name
-  }
-  add (child) {
-    this.children.push(child)
-  }
-  remove (child) {
-    const length = this.children.length;
-    for (let i = 0; i < length; i++) {
-      if (this.children[i] === child) {
-        this.children.splice(i, 1);
-        return
-      }
-    }
-  }
-  getChild (i) {
-    return this.children[i]
-  }
-  hasChildren () {
-    return this.children.length > 0
-  }
-}
-
-const traverse = (indent, node) => {
-  console.log(`${'--'.repeat(indent)} ${node.name}`);
-  indent++;
-
-  for (let i = 0, len = node.children.length; i < len; i++) {
-    traverse(indent, node.getChild(i))
-  }
-};
-```
-```js
-const tree = new Node('root');
-
-const left = new Node('left');
-const leftleft = new Node('leftleft');
-const leftright = new Node('leftright');
-
-const right = new Node('right');
-const rightleft = new Node('rightleft');
-const rightright = new Node('rightright');
-
-tree.add(left);
-tree.add(right);
-tree.remove(right);
-tree.add(right);
-
-left.add(leftleft);
-left.add(leftright);
-
-right.add(rightleft);
-right.add(rightright);
-
-traverse(0, tree);
 ```
 
 ## 플라이웨이트(Flyweight)
