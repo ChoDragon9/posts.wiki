@@ -233,10 +233,36 @@ class SubClass2 {
 }
 ```
 
-## 프록시(Proxy)
-다른 객체에 대한 접근을 제어하기 위한 대리자(Surrogate) 또는 자리채움자 역할을 하는 객체를 둡니다.
+## 플라이웨이트(Flyweight)
+### 의도
+공유를 통해 많은 수의 소립 객체들을 효과적으로 지원한다.
 
-![](../img/design-pattern/38173748-42e1e622-35fe-11e8-926e-86b5e7511c40.jpg)
+Flyweight 패턴에서 중요한 개념은 본질적 상태와 부가적 상태의 구분이다.
+본질적 상태는 Flyweight객체에 저장되어야 하며, 이것이 적용되는 상황과
+상관없는 본질적 특성 정보들이 객체를 구성한다.
+
+본질적이지 않는 부가적 상태는 Flyweight객체가 사용된 상황에 따라 달라질 수 있고,
+그 상황에 종속적이다. 그러므로 공유될 수 없습니다.
+
+### 활용성
+- 응용프로그램이 대량의 객체를 사용해야 할 때
+- 객체의 수가 너무 많아져 저장 비용이 너무 높아질때
+
+### 구조 및 구현
+```ts
+```
+
+#### 협력 방법
+- Flyweight객체가 기능을 수행하는 데 필요한 상태가 본질적인 것인지 부가적인것인지를 구분해야 한다.
+  - 본질적인 상태는 ConcreteFlyweight에 저장해야 한다.
+  - 부가적인 상태는 사용자가 저장하거나, 연산되어야 하는 다른 상태로 관리 해야 한다.
+  - 사용자는 연산을 호출할 때 자신에게만 필요한 부가적 상태를 Flyweight 객체에 매개변수로 전달한다.
+- 사용자는 ConcreteFlyweight의 인스턴스를 직접 만들 수 없다.
+  - 사용자는 ConcreteFlyweight객체를 FlyweightFactory객체에서 언어야 한다. 이렇게 해야 Flyweight객체가 공유될 수 있다.
+
+## 프록시(Proxy)
+### 의도
+다른 객체에 대한 접근을 제어하기 위한 대리자(Surrogate) 또는 자리채움자 역할을 하는 객체를 둡니다.
 
 프록시 패턴은 단순한 포인터보다는 조금 더 다방면에 활용할 수 있거나 정교한 객체 참조가 필요한 때 적용할 수 있습니다.
 - 원격지 프록시 : 서로 다른 주소 공간에 존재하는 객체를 가리키는 대표 객체로, 로컬 환경에 위치합니다.
@@ -247,226 +273,6 @@ class SubClass2 {
   2) 맨 처음 참조되는 시점에 영속적 저장소의 객체를 메모리로 옮깁니다.
   3) 실제 객체에 접근하기 전에, 다른 객체가 그것을 변경하지 못하도록 실제 객체에 대해 잠금(lock)을 겁니다.
   
-### ES6 Class
-```js
-class GeoCoder {
-  getLatLng(address) {
-    switch (address) {
-      case 'Amsterdam' :
-        return '52.3700° N, 4.8900° E';
-      case 'London' :
-        return '51.5171° N, 0.1062° W';
-      case 'Paris' :
-        return '48.8742° N, 2.3470° E';
-      case 'Berlin' :
-        return '52.5233° N, 13.4127° E';
-      default :
-        return ''
-    }
-  }
-}
-
-class GeoProxy {
-  constructor() {
-    this.geoCoder = new GeoCoder();
-    this.geoCache = new Map();
-  }
-
-  getLatLng(address) {
-    if (!this.geoCache.has(address)) {
-      this.geoCache.set(address, this.geoCoder.getLatLng(address));
-    }
-    console.log(`${address}: ${this.geoCache.get(address)}`);
-    return this.geoCache.get(address);
-  }
-
-  getCount() {
-    return this.geoCache.size;
-  }
-}
-```
-```js
-const geo = new GeoProxy();
-
-geo.getLatLng('Paris');
-geo.getLatLng('London');
-geo.getLatLng('London');
-geo.getLatLng('London');
-geo.getLatLng('London');
-geo.getLatLng('Amsterdam');
-geo.getLatLng('Amsterdam');
-geo.getLatLng('Amsterdam');
-geo.getLatLng('Amsterdam');
-geo.getLatLng('London');
-geo.getLatLng('London');
-
-console.log(`Cache size: ${geo.getCount()}`);
-```
-```
-Paris: 48.8742° N, 2.3470° E
-London: 51.5171° N, 0.1062° W
-London: 51.5171° N, 0.1062° W
-London: 51.5171° N, 0.1062° W
-London: 51.5171° N, 0.1062° W
-Amsterdam: 52.3700° N, 4.8900° E
-Amsterdam: 52.3700° N, 4.8900° E
-Amsterdam: 52.3700° N, 4.8900° E
-Amsterdam: 52.3700° N, 4.8900° E
-London: 51.5171° N, 0.1062° W
-London: 51.5171° N, 0.1062° W
-Cache size: 3
-```
-
-### ES6 Function
-```js
-const fetchGeo = (address) => new Promise((resolve) => {
-  setTimeout(() => {
-    switch (address) {
-      case 'Amsterdam' :
-        resolve('52.3700° N, 4.8900° E');
-      break;
-      case 'London' :
-        resolve('51.5171° N, 0.1062° W');
-      break;
-      case 'Paris' :
-        resolve('48.8742° N, 2.3470° E');
-      break;
-      case 'Berlin' :
-        resolve('52.5233° N, 13.4127° E');
-      break;
-    }
-  }, 100);
-});
-
-const fetchGeoProxy = new Proxy(fetchGeo, (() => {
-  const geoCache = new Map();
-
-  return {
-    apply(target, thisArgs, [address]) {
-      return new Promise((resolve) => {
-        if (geoCache.has(address)) {
-          resolve(geoCache.get(address));
-        } else {
-          fetchGeo(address).then((geo) => {
-            geoCache.set(address, geo);
-            resolve(geo);
-          })
-        }
-      })
-    }
-  }
-})());
-```
-```js
-(async () => {
-  console.time('getCoder');
-  await fetchGeo('Paris');
-  await fetchGeo('London');
-  await fetchGeo('London');
-  await fetchGeo('London');
-  await fetchGeo('London');
-  await fetchGeo('Amsterdam');
-  await fetchGeo('Amsterdam');
-  await fetchGeo('Amsterdam');
-  await fetchGeo('Amsterdam');
-  await fetchGeo('London');
-  await fetchGeo('London');
-  console.timeEnd('getCoder')
-})();
-
-(async () => {
-  console.time('fetchGeoProxy');
-  await fetchGeoProxy('Paris');
-  await fetchGeoProxy('London');
-  await fetchGeoProxy('London');
-  await fetchGeoProxy('London');
-  await fetchGeoProxy('London');
-  await fetchGeoProxy('Amsterdam');
-  await fetchGeoProxy('Amsterdam');
-  await fetchGeoProxy('Amsterdam');
-  await fetchGeoProxy('Amsterdam');
-  await fetchGeoProxy('London');
-  await fetchGeoProxy('London');
-  console.timeEnd('fetchGeoProxy')
-})();
-```
-```
-fetchGeoProxy: 304.528ms
-getCoder: 1121.958ms
-```
-
-## 플라이웨이트(Flyweight)
-많은 수의 객체를 효율적으로 제공하기 위해 공유개념을 이용한다.
-
-![](../img/design-pattern/38487672-f008340a-3c1b-11e8-90ce-76d11056dae6.jpg)
-
-- 어플리케이션이 정말 많은 객체를 사용할 때
-- 객체 개수가 많아서 저장비용이 높을 때
-- 대부분의 객체의 상태가 부대적인 것일 때
-- 부대적인 상태가 제거됐을 때에는 적은 수의 공유 객체로 많은 수의 객체를 대체할 수 있을 때
-- 어플리케이션이 객체의 identity에 의존적이지 않을 때
-
-```js
-class FlyWeight {
-  constructor (make, model, processor) {
-    this.make = make;
-    this.model = model;
-    this.processor = processor
-  }
-}
-
-const FlyWeightFactory = {
-  flyweights: new Map(),
-  get (make, model, processor) {
-    const objId = `${make} ${model} ${processor}`;
-    if (!this.flyweights.has(objId)) {
-      this.flyweights.set(objId, new FlyWeight(make, model, processor));
-    }
-    return this.flyweights.get(objId)
-  },
-  getCount () {
-    return this.flyweights.size
-  }
-};
-
-class ComputerCollection {
-  constructor () {
-    this.computers = new Map();
-  }
-  add (make, model, processor, memory, tag) {
-    this.computers.set(tag, new Computer(make, model, processor, memory, tag));
-  }
-  get (tag) {
-    return this.computers.get(tag)
-  }
-  getCount () {
-    return this.computers.size
-  }
-}
-
-class Computer {
-  constructor (make, model, processor, memory, tag) {
-    this.flyweight = FlyWeightFactory.get(make, model, processor);
-    this.memory = memory;
-    this.tag = tag
-  }
-  getMake () {
-    return this.flyweight.make
-  }
-  // ...
-}
-```
-```js
-const computers = new ComputerCollection();
-
-computers.add('Dell', 'Studio XPS', 'Intel', '5G', 'Y755P');
-computers.add('Dell', 'Studio XPS', 'Intel', '6G', 'X997T');
-computers.add('Dell', 'Studio XPS', 'Intel', '2G', 'U8U80');
-computers.add('Dell', 'Studio XPS', 'Intel', '2G', 'NT777');
-computers.add('Dell', 'Studio XPS', 'Intel', '2G', '0J88A');
-computers.add('HP', 'Envy', 'Intel', '4G', 'CNU883701');
-computers.add('HP', 'Envy', 'Intel', '2G', 'TXU003283');
-
-console.log(`Computers: ${computers.getCount()}`);
-console.log(`Flyweights: ${FlyWeightFactory.getCount()}`);
+### 구조 및 구현
+```ts
 ```
