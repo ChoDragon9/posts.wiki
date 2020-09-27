@@ -294,4 +294,20 @@ product3.log() // 20
 - 전역 변수를 사용하여 이름 공간을 망치는 일을 없애주기 때문에 단일체 패턴을 전역변수보다 이름공간을 좁힐 수 있다.
 
 ```ts
+class Singleton {
+    private static uniquInstance: Singleton
+    
+    private constructor() { }
+
+    static instance(): Singleton {
+        if (!this.uniquInstance) {
+            this.uniquInstance = new Singleton()
+        }
+        return this.uniquInstance
+    }
+}
+
+const product1 = Singleton.instance()
+const product2 = Singleton.instance()
+console.log(product1 === product2) // true
 ```
