@@ -1,12 +1,31 @@
 ---
 layout: post
 title:  "GoF 디자인 패턴 | 구조패턴"
-date:   2018-12-09
+date:   2020-09-27
 description: GoF 디자인 패턴 중 구조패턴을 정리합니다.
 tags: [pattern]
 category: 패턴
 sidebar: auto
 ---
+
+## 어뎁터(Adapter)
+### 의도
+클래스의 인터페이스를 사용자가 기대하는 인터페이스 형태로 적응시킵니다. 서로 일치하지 않는 인터페이스를 갖는 클래스들을 함께 동작시킵니다.
+
+### 활용성
+- 기존 클래스를 사용하고 싶은 데 인터페이스가 맞지 않을 때
+- 이미 만든 것을 재사용하고나 하나 이 재사용 가능한 라이브러리를 수정할 수 없을 때
+
+### 구조 및 구현
+#### 클래스 적응자
+다중 상속을 활용해서 한 인터페이스를 다른 인터페이스로 적응시킵니다.
+```ts
+```
+
+#### 객체 적응자
+객체 합성을 써서 이루어져 있습니다.
+```ts
+```
 
 ## 프록시(Proxy)
 다른 객체에 대한 접근을 제어하기 위한 대리자(Surrogate) 또는 자리채움자 역할을 하는 객체를 둡니다.
@@ -430,63 +449,6 @@ Sound oink
 Sound waves
 Sound volume up
 Sound screetch
-```
-
-## 어뎁터(Adapter)
-클래스의 인터페이스를 사용자가 기대하는 인터페이스 형태로 적응시킵니다. 서로 일치하지 않는 인터페이스를 갖는 클래스들을 함께 동작시킵니다.(Wrapper)
-
-![](../img/design-pattern/38487095-067ecd04-3c1a-11e8-8049-bc8b8fe88fe9.jpg)
-
-- 기존 클래스를 사용하고 싶은 데 인터페이스가 맞지 않을 때
-- 아직 예측하지 못한 클래스나 실재 관련되지 않는 클래스들이 기존 클래스를 재사용하고자 하지만, 이미 정의된 재사용 가능할 클래스가 지금 요청하는 인터페이스를
-꼭 정의하고 있지 않을 때. 다시 말해, 이미 만든 것을 재사용하고자 하나 이 재사용 가능한 라이브러리를 수정할 수 없을 때
-- [객체 적응자] 이미 존재하는 여러 개의 서브 클래스를 사용해야 하는 데, 이 서브클래스들의 상속을 통해서 이들의 인터페이스를 다 개조 한다는 것이 현실성이 없을 때,
-객체 적응자를 써서 부모 클래스의 인터페이스를 변경하는 것이 더 바람직함
-
-```js
-// old interface
-class Shipping {
-  request (zipStart, zipEnd, weight) {
-    // ...
-    return '$49.75'
-  }
-}
-
-// new interface
-class AdvancedShipping {
-  login (credentials) { /* ... */ }
-  setStart (start) { /* ... */ }
-  setDestination (destination) { /* ... */ }
-  calculate (weight) { return '$39.50' }
-}
-
-// adapter interface
-class ShippingAdapter {
-  constructor (credentials) {
-    this.shipping = new AdvancedShipping()
-    this.shipping.login(credentials)
-  }
-  request (zipStart, zipEnd, weight) {
-    this.shipping.setStart(zipStart)
-    this.shipping.setDestination(zipEnd)
-    return this.shipping.calculate(weight)
-  }
-}
-```
-```js
-const shipping = new Shipping()
-const credentials = {token: '30a8-6ee1'}
-const adapter = new ShippingAdapter(credentials)
-
-// original shipping object and interface
-
-const oldCost = shipping.request('78701', '10010', '2 lbs')
-console.log(`Old cost: ${oldCost}`)
-
-// new shipping object with adapted interface
-
-const newCost = adapter.request('78701', '10010', '2 lbs')
-console.log(`New cost: ${newCost}`)
 ```
 
 ## 플라이웨이트(Flyweight)
