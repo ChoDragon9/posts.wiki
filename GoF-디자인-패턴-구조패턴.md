@@ -65,6 +65,19 @@ const adapter = new Adapter()
 adapter.request()
 ```
 
+## 브릿지(Bridge)
+### 의도
+구현에서 추상을 분리하여, 이들이 독립적으로 다양성을 가질 수 있도록 합니다.
+
+### 활용성
+- 추상적인 개념과 이에 대한 구현 사이의 지속적인 종속 관계를 피하고 싶을 때. 이를 테면, 런타임에 구현 방법을 선택하거나 구현 내용을 변경하고 싶을 때
+- 추상적 개념과 구현 모두가 독립적으로 서브클래싱을 통해 확장되어야 할 때
+
+### 구조 및 구현
+```ts
+
+```
+
 ## 프록시(Proxy)
 다른 객체에 대한 접근을 제어하기 위한 대리자(Surrogate) 또는 자리채움자 역할을 하는 객체를 둡니다.
 
@@ -401,92 +414,6 @@ right.add(rightleft);
 right.add(rightright);
 
 traverse(0, tree);
-```
-
-## 브릿지(Bridge)
-구현에서 추상을 분리하여, 이들이 독립적으로 다양성을 가질 수 있도록 합니다.(Handle/Body)
-
-![](../img/design-pattern/38486883-4a89f43e-3c19-11e8-9025-ec560062fe4e.jpg)
-
-- 추상적인 개념과 이에 대한 구현 사이의 지속적인 종속 관계를 피하고 싶을 때, 이를테면 런타임에 구현 방법을 선택하거나 구현 내용을 변경하고 싶을 때가 여기에 해당합니다.
-- 추상적 개념과 구현 모두가 독립적으로 서브클래싱을 통해 확장되어야 할 때. 이때, 가교 패턴은 개발자가 구현을 또 다른 추상적 개념과 연결할 수 있게 할 뿐 아니라, 각각을 독립적으로 확장가능하게 합니다.
-
-```ts
-namespace InputDevices {
-  export class Gestures {
-    output: OutputDevices.OutputInterface;
-
-    constructor (output) {
-      this.output = output
-    }
-    tap () { this.output.click() }
-    swipe () { this.output.move() }
-    pan () { this.output.drag() }
-    pinch () { this.output.zoom() }
-  }
-
-  export class Mouse {
-    output: OutputDevices.OutputInterface;
-
-    constructor (output) {
-      this.output = output
-    }
-    click () { this.output.click() }
-    move () { this.output.move() }
-    down () { this.output.drag() }
-    wheel () { this.output.zoom() }
-  }
-}
-
-namespace OutputDevices {
-  export interface OutputInterface {
-    click: () => void
-    move: () => void
-    drag: () => void
-    zoom: () => void
-  }
-
-  export class Screen implements OutputInterface {
-    click () { console.log('Screen select') }
-    move () { console.log('Screen move') }
-    drag () { console.log('Screen drag') }
-    zoom () { console.log('Screen zoom in') }
-  }
-
-  export class Audio implements OutputInterface {
-    click () { console.log('Sound oink') }
-    move () { console.log('Sound waves') }
-    drag () { console.log('Sound screetch') }
-    zoom () { console.log('Sound volume up') }
-  }
-}
-```
-```js
-const outputScreen = new OutputDevices.Screen();
-const outputAudio = new OutputDevices.Audio();
-
-const hand = new InputDevices.Gestures(outputScreen);
-const mouse = new InputDevices.Mouse(outputAudio);
-
-hand.tap();
-hand.swipe();
-hand.pinch();
-hand.pan();
-
-mouse.click();
-mouse.move();
-mouse.wheel();
-mouse.down();
-```
-```
-Screen select
-Screen move
-Screen zoom in
-Screen drag
-Sound oink
-Sound waves
-Sound volume up
-Sound screetch
 ```
 
 ## 플라이웨이트(Flyweight)
