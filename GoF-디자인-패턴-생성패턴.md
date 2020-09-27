@@ -245,7 +245,43 @@ creator.anOperation(2)
 - 제품 클래스 계통과 병렬적으로 만드는 팩토리 클래스를 피하고 싶을 때
 - 클래스로 꼭 정의 할 필요없는 경우, 클래스의 수를 줄이고 싶을 때
 
+### 구조 및 구현
 ```ts
+interface Prototype {
+    clone(): Prototype
+}
+
+class ConcretePrototype implements Prototype {
+    private state = 0
+    constructor(origin?: ConcretePrototype) {
+        if (origin) {
+            this.state = origin.state
+        }
+    }
+    clone() {
+        return new ConcretePrototype(this)
+    }
+    addState (state: number) {
+        this.state += state
+    }
+    log() {
+        console.log(this.state)
+    }
+}
+```
+
+#### 사용자측 코드
+```ts
+const product1 = new ConcretePrototype()
+product1.log() // 0
+
+const product2 = product1.clone()
+product2.addState(10)
+product2.log() // 10
+
+const product3 = product2.clone()
+product3.addState(10)
+product3.log() // 20
 ```
 
 ## 싱글턴(Singleton)
