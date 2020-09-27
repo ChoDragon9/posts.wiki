@@ -236,6 +236,18 @@ creator.anOperation(1)
 creator.anOperation(2)
 ```
 
+## 원형(Prototype)
+### 의도
+원형이 되는 인스턴스를 사용하여 생성할 객체의 종류를 명시하고, 이렇게 만든 견본을 복사해서 새로운 객체를 생성합니다.
+
+### 활용성
+- 제품의 생성, 복합, 표현 방법에 독립적인 제품을 만들고자 할 때
+- 제품 클래스 계통과 병렬적으로 만드는 팩토리 클래스를 피하고 싶을 때
+- 클래스로 꼭 정의 할 필요없는 경우, 클래스의 수를 줄이고 싶을 때
+
+```ts
+```
+
 ## 싱글턴(Singleton)
 오직 한 개의 클래스 인스턴스만을 갖도록 보장하고, 이에 대한 전역적인 접근점을 제공합니다.
 
@@ -300,52 +312,4 @@ import instance1 from './singleton-module'
 import instance2 from './singleton-module'
 
 console.log(instance1 === instance2); // true
-```
-
-## 원형(Prototype)
-
-원형이 되는 인스턴스를 사용하여 생성할 객체의 종류를 명시하고, 이렇게 만든 견본을 복사해서 새로운 객체를 생성합니다.
-
-![](../img/design-pattern/38410249-0e4a4f66-39bf-11e8-8cfd-092ce4782562.jpg)
-
-원형 패턴은 제품의 생성, 복합, 표현 방법에 독립적인 제품을 만들고자 할 때 씁니다.
-- 인스턴스화할 클래스를 런타임에 지정할 때
-- 제품 클래스 계통과 병렬적으로 만드는 팩토리 클래스를 피하고 싶을 때
-- 클래스의 인스턴스들이 서로 다른 상태 조합 중에 어느 하나일 때 원형 패턴을 씁니다. 이들을 미리 원현으로 초기화해 두고,
-나중에 복제해서 사용하는 것이 매번 필요한 상태 조합의 값들을 수동적으로 초기화하는 것보다 더 편리할 수도 있습니다.
-
-```js
-class CustomerPrototype {
-  constructor (proto) {
-    this.proto = proto
-  }
-  clone () {
-    const {first, last, status} = this.proto
-    return new Customer(first, last, status)
-  }
-}
-
-class Customer {
-  constructor (first, last, status) {
-    Object.assign(this, {first, last, status})
-  }
-  say () {
-    const {first, last, status} = this
-    console.log(`name: ${first} ${last}, status: ${status}`)
-  }
-}
-```
-```js
-const customer = new Customer('n/a', 'n/a', 'pending')
-const prototype = new CustomerPrototype(customer)
-
-const clonedCustomer = prototype.clone()
-clonedCustomer.first = 'Peter'
-clonedCustomer.last = 'Cho'
-clonedCustomer.status = 'closed'
-
-customer.say()
-clonedCustomer.say()
-// name: n/a n/a, status: pending
-// name: Peter Cho, status: closed
 ```
