@@ -75,7 +75,27 @@ adapter.request()
 
 ### 구조 및 구현
 ```ts
+interface Implementor {
+    operationImp(): void
+}
 
+class ConcreteImplementor implements Implementor {
+    operationImp() {}
+}
+
+class Abstraction {
+    private imp: Implementor
+    constructor() {
+        this.imp = new ConcreteImplementor()
+    }
+    operation() {
+        this.imp.operationImp()
+    }
+}
+
+// 사용자측 코드
+const abstraction = new Abstraction()
+abstraction.operation()
 ```
 
 ## 프록시(Proxy)
