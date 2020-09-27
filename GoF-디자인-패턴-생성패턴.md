@@ -162,6 +162,28 @@ builder.getResult()
 
 #### 추상 클래스
 ```ts
+abstract class Creator {
+    private product!: Product
+    anOperation() {
+        this.product = this.factoryMethod()
+    }
+    abstract factoryMethod(): Product
+}
+
+interface Product {}
+class ConcreteProduct1 implements Product {}
+class ConcreteProduct2 implements Product {}
+
+class ConcreteCreator1 extends Creator {
+    factoryMethod() {
+        return new ConcreteProduct1()
+    }
+}
+class ConcreteCreator2 extends Creator {
+    factoryMethod() {
+        return new ConcreteProduct2()
+    }
+}
 ```
 
 #### 매개변수
