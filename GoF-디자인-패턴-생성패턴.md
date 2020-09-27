@@ -86,7 +86,59 @@ factory.createProductB()
 - 합성할 객체들의 표현이 서로 다르더라도 생성 절차에서 이를 지원해야 할 때
 - 복합 객체의 생성 알고리즘이 이를 합성하는 요소 객체들이 무엇인지 이들의 조립 방법에 독립적일 때
 
+### 구조 및 구현
 ```ts
+interface Builder {
+    buildPart1(): void
+    buildPart2(): void
+}
+
+class ConcreteBuilder implements Builder {
+    private product = new Product()
+
+    buildPart1() {
+        this.product.setState1(10)
+    }
+    buildPart2() {
+        this.product.setState2(20)
+    }
+    getResult() {
+        return this.product
+    }
+}
+
+class Product {
+    private state1: number = 0
+    private state2: number = 0
+
+    setState1(state1: number) {
+        this.state1 = state1
+    }
+    setState2(state2: number) {
+        this.state2 = state2
+    }
+}
+
+class Director {
+    private builder: Builder
+
+    constructor (builder: Builder) {
+        this.builder = builder
+    }
+    construct() {
+        this.builder.buildPart1()
+        this.builder.buildPart2()
+    }
+}
+```
+
+#### 사용자측 코드
+```ts
+const builder = new ConcreteBuilder()
+const director = new Director(builder)
+
+director.construct()
+builder.getResult()
 ```
 
 ## 싱글턴(Singleton)
