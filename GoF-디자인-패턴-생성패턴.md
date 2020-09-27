@@ -16,7 +16,7 @@ sidebar: auto
 - 생성패턴은 시스템이 어떤 구체 클래스를 사용하는 지에 대한 정보를 캡슐화한다.
 - 생성패턴은 이들 클래스의 인스턴스들이 어떻게 만들고 서로 맞붙는지에 대한 부분을 완전히 가려준다.
 
-## 추상 팩토리
+## 추상 팩토리(Abstract Factory)
 ### 의도
 구체적인 클래스를 지정하지 않고 관련성을 갖는 객체들의 집합을 생성하거나 서로 독립적인 객체들의 집합을 생성할 수 있는 인터페이스를 제공하는 패턴
 
@@ -147,6 +147,27 @@ director.construct()
 builder.getResult()
 ```
 
+## 팩토리 메서드(Factory Method)
+### 의도
+객체를 생성하기 위해 인터페이스를 정의하지만, 어떤 클래스의 인스턴스를 생성할지에 대한 결정은 서브클래스가 내리도록 합니다.
+
+### 활용성
+- 어떤 클래스가 자신이 생성해야 하는 객체의 클래스를 예측할 수 없을 때
+- 생성할 객체를 기술하는 책임을 자신의 서브클래스가 지정했으면 할 때
+
+### 구조 및 구현
+1. 구현 방법은 크게 두가지다. 추상 클래스 또는 구체 클래스.
+2. 팩토리 메서드를 매개변수화 한다.
+   - 매개변수를 받아 어떤 종류의 제품을 생성할 지 식별한다.
+
+#### 추상 클래스
+```ts
+```
+
+#### 매개변수
+```ts
+```
+
 ## 싱글턴(Singleton)
 오직 한 개의 클래스 인스턴스만을 갖도록 보장하고, 이에 대한 전역적인 접근점을 제공합니다.
 
@@ -211,131 +232,6 @@ import instance1 from './singleton-module'
 import instance2 from './singleton-module'
 
 console.log(instance1 === instance2); // true
-```
-
-## 팩토리 메서드
-객체를 생성하기 위해 인터페이스를 정의하지만, 어떤 클래스의 인스턴스를 생성할지에 대한 결정은 서브클래스가 내리도록 합니다.
-
-(MVC에서 View가 Controller의 인스턴스 생성할 때와 동일함)
-
-![](../img/design-pattern/38173590-b5d92d46-35fb-11e8-9d9f-304821417cd5.jpg)
-
-- 어떤 클래스가 자신이 생성해야 하는 객체의 클래스를 예측할 수 없을 때
-- 생성할 객체를 기술하는 책임을 자신의 서브클래스가 지정했으면 할 때
-- 객체 생성의 책임을 몇 개의 보조 서브클래스 가운데 하나에게 위임하고, 어떤 서브클래서가 위임자인지에 대한 정보를 국소화시키고 싶을 때
-
-### TypeScript
-```ts
-enum EmployeeEnum {
-  FULL_TIME = 'FULL_TIME',
-  PART_TIME = 'PART_TIME',
-  TEMPORARY = 'TEMPORARY',
-}
-
-interface EmployeeInterface {
-  hourly: string
-}
-
-class FullTime implements EmployeeInterface {
-  hourly: string;
-  constructor () {
-    this.hourly = '$12';
-  }
-}
-
-class PartTime implements EmployeeInterface {
-  hourly: string;
-  constructor () {
-    this.hourly = '$11';
-  }
-}
-
-class Temporary implements EmployeeInterface {
-  hourly: string;
-  constructor () {
-    this.hourly = '$10';
-  }
-}
-
-class Employee {
-  static create (type: EmployeeEnum): EmployeeInterface {
-    switch (type) {
-      case EmployeeEnum.FULL_TIME:
-        return new FullTime()
-      case EmployeeEnum.PART_TIME:
-        return new PartTime()
-      case EmployeeEnum.TEMPORARY:
-        return new Temporary()
-    }
-  }
-}
-```
-```ts
-const employees: EmployeeInterface[] = [];
-
-employees.push(Employee.create(EmployeeEnum.FULL_TIME))
-employees.push(Employee.create(EmployeeEnum.PART_TIME))
-employees.push(Employee.create(EmployeeEnum.TEMPORARY))
-
-employees.forEach(employee => console.log(employee.hourly))
-// $12
-// $11
-// $10
-```
-
-### ES6 Class
-```js
-class FullTime {
-  constructor () {
-    this.hourly = "$12";
-  }
-}
-
-class PartTime {
-  constructor () {
-    this.hourly = "$11";
-  }
-}
-
-class Temporary {
-  constructor () {
-    this.hourly = "$10";
-  }
-}
-
-class Employee {
-  static create (type) {
-    switch (type) {
-      case Employee.FULL_TIME:
-        return new FullTime()
-      case Employee.PART_TIME:
-        return new PartTime()
-      case Employee.TEMPORARY:
-        return new Temporary()
-    }
-  }
-  static get FULL_TIME () {
-    return 'FULL_TIME'
-  }
-  static get PART_TIME () {
-    return 'PART_TIME'
-  }
-  static get TEMPORARY () {
-    return 'TEMPORARY'
-  }
-}
-```
-```js
-const employees = []
-
-employees.push(Employee.create(Employee.FULL_TIME))
-employees.push(Employee.create(Employee.PART_TIME))
-employees.push(Employee.create(Employee.TEMPORARY))
-
-employees.forEach(employee => console.log(employee.hourly))
-// $12
-// $11
-// $10
 ```
 
 ## 원형(Prototype)
