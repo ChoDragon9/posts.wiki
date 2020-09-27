@@ -250,6 +250,39 @@ Flyweight 패턴에서 중요한 개념은 본질적 상태와 부가적 상태�
 
 ### 구조 및 구현
 ```ts
+interface Flyweight {
+    state: string
+    operation(state: string): void
+}
+
+class ConcreteFlyweight implements Flyweight {
+    state!: string
+    operation(state: string) {
+        this.state = state
+    }
+}
+
+class UnshareConcreteFlyweight implements Flyweight {
+    state!: string
+    operation(state: string) {
+        this.state = state
+    }
+}
+
+class FlyweightFactory {
+    flyweights: Map<string, Flyweight> = new Map()
+
+    getFlyweight(key: string): Flyweight {
+        const flyweight = this.flyweights.get(key)
+        if (flyweight) {
+            return flyweight
+        } else {
+            const newFlyweight = new ConcreteFlyweight()
+            this.flyweights.set(key, newFlyweight)
+            return newFlyweight
+        }
+    }
+}
 ```
 
 #### 협력 방법
@@ -259,6 +292,17 @@ Flyweight 패턴에서 중요한 개념은 본질적 상태와 부가적 상태�
   - 사용자는 연산을 호출할 때 자신에게만 필요한 부가적 상태를 `Flyweight` 객체에 매개변수로 전달한다.
 - 사용자는 `ConcreteFlyweight`의 인스턴스를 직접 만들 수 없다.
   - 사용자는 `ConcreteFlyweight`객체를 `FlyweightFactory`객체에서 언어야 한다. 이렇게 해야 `Flyweight`객체가 공유될 수 있다.
+
+#### 사용자측 코드
+```ts
+const flyweightFactory = new FlyweightFactory()
+const unsharedFlyweight = new UnshareConcreteFlyweight()
+const concreteFlyweight1 = flyweightFactory.getFlyweight('something')
+const concreteFlyweight2 = flyweightFactory.getFlyweight('something')
+
+concreteFlyweight1.operation('sharedState')
+console.log(concreteFlyweight1.state === concreteFlyweight2.state) // true
+```
 
 ## 프록시(Proxy)
 ### 의도
