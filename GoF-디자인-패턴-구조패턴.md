@@ -315,11 +315,11 @@ console.log(concreteFlyweight1.state === concreteFlyweight2.state) // true
 객체 생성과 초기화에 들어가는 비용 및 시간을 묻지 않겠다는 것이다.
 
 ### 활용성
-- Remote Proxy는 서로 다른 주소 공간에 존재하는 객체를 가리키는 대표 객체로, 로컬 환경에 위치한다.
-- Virtual Proxy는 요청이 있을 때만 필요한 고비용 객체를 생성한다.
-- Protection Proxy는 원래 객체에 대한 실제 접근을 제어한다.
+- **Remote Proxy**는 서로 다른 주소 공간에 존재하는 객체를 가리키는 대표 객체로, 로컬 환경에 위치한다.
+- **Virtual Proxy**는 요청이 있을 때만 필요한 고비용 객체를 생성한다.
+- **Protection Proxy**는 원래 객체에 대한 실제 접근을 제어한다.
   - 이는 객체 별로 접근 제어 권한이 다를 때 유용하게 사용할 수 있다.
-- Smart Reference는 원시 포인터의 대채용 객체로, 실제 객체에 접근이 일어날 때 추가적인 행동을 수행한다.
+- **Smart Reference**는 원시 포인터의 대채용 객체로, 실제 객체에 접근이 일어날 때 추가적인 행동을 수행한다.
 
 ### 구조 및 구현
 `Proxy`클래스는 자신이 받을 요청을 `RealSubject`객체에 전달한다.
