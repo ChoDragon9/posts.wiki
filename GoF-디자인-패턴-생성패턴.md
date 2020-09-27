@@ -185,6 +185,13 @@ class ConcreteCreator2 extends Creator {
     }
 }
 ```
+```ts
+const creator1 = new ConcreteCreator1()
+creator1.anOperation()
+
+const creator2 = new ConcreteCreator2()
+creator2.anOperation()
+```
 
 #### 매개변수
 ```ts
