@@ -166,13 +166,20 @@ abstract class Creator {
     private product!: Product
     anOperation() {
         this.product = this.factoryMethod()
+        this.product.doSomething()
     }
     abstract factoryMethod(): Product
 }
 
-interface Product {}
-class ConcreteProduct1 implements Product {}
-class ConcreteProduct2 implements Product {}
+interface Product {
+    doSomething(): void
+}
+class ConcreteProduct1 implements Product {
+    doSomething() {}
+}
+class ConcreteProduct2 implements Product {
+    doSomething() {}
+}
 
 class ConcreteCreator1 extends Creator {
     factoryMethod() {
@@ -195,6 +202,38 @@ creator2.anOperation()
 
 #### 매개변수
 ```ts
+type CreatorType = 1 | 2
+
+class Creator {
+    private product!: Product
+    anOperation(type: CreatorType) {
+        this.product = this.factoryMethod(type)
+        this.product.doSomething()
+    }
+    factoryMethod(type: CreatorType): Product {
+        switch (type) {
+            case 1:
+                return new ConcreteProduct1()
+            case 2:
+                return new ConcreteProduct2()
+        }
+    }
+}
+
+interface Product {
+    doSomething(): void
+}
+class ConcreteProduct1 implements Product {
+    doSomething() {}
+}
+class ConcreteProduct2 implements Product {
+    doSomething() {}
+}
+```
+```ts
+const creator = new Creator()
+creator.anOperation(1)
+creator.anOperation(2)
 ```
 
 ## 싱글턴(Singleton)
