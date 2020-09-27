@@ -20,11 +20,49 @@ sidebar: auto
 #### 클래스 적응자
 다중 상속을 활용해서 한 인터페이스를 다른 인터페이스로 적응시킵니다.
 ```ts
+interface Target {
+    request(): void
+}
+
+class Adaptee {
+    specificRequest() {}
+}
+
+class Adapter extends Adaptee implements Target {
+    request() {
+        this.specificRequest()
+    }
+}
+
+// 사용자측 코드
+const adapter = new Adapter()
+adapter.request()
 ```
 
 #### 객체 적응자
 객체 합성을 써서 이루어져 있습니다.
 ```ts
+interface Target {
+    request(): void
+}
+
+class Adaptee {
+    specificRequest() {}
+}
+
+class Adapter implements Target {
+    private adaptee!: Adaptee
+    constructor () {
+        this.adaptee = new Adaptee()
+    }
+    request() {
+        this.adaptee.specificRequest()
+    }
+}
+
+// 사용자측 코드
+const adapter = new Adapter()
+adapter.request()
 ```
 
 ## 프록시(Proxy)
