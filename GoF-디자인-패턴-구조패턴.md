@@ -237,14 +237,26 @@ class ConcreteDecorator extends Decorator {
 
 #### 사용자측 코드
 ```ts
-const component = new ConcreteComponent()
-component.operation()
-// ConcreteComponent.operation
+class Main {
+    component: Component
+    constructor() {
+        this.component = new ConcreteComponent()
+        this.component.operation()
+        // ConcreteComponent.operation
+    }
+}
 
-const decorator = new ConcreteDecorator(component)
-decorator.operation()
-// ConcreteComponent.operation
-// ConcreteDecorator.addedBehavior
+// Decorator 사용
+class Main {
+    component: Component
+    constructor() {
+        const concreteComponent = new ConcreteComponent()
+        this.component = new ConcreteDecorator(component)
+        this.component.operation()
+        // ConcreteComponent.operation
+        // ConcreteDecorator.addedBehavior
+    }
+}
 ```
 
 ## 퍼사드(Facade)
