@@ -71,8 +71,13 @@ class Adapter implements Target {
 ```
 #### 사용자측 코드
 ```ts
-const adapter = new Adapter()
-adapter.request()
+class Main {
+    target: Target
+    constructor () {
+        this.target = new Adapter()
+        this.target.request()
+    }
+}
 ```
 
 ## 브릿지(Bridge)
