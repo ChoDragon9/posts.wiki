@@ -111,8 +111,13 @@ class Abstraction {
 
 #### 사용자측 코드
 ```ts
-const abstraction = new Abstraction()
-abstraction.operation()
+class Main {
+    abstraction: Abstraction
+    constructor () {
+        this.abstraction = new Abstraction()
+        this.abstraction.operation()
+    }
+}
 ```
 
 ## 컴포지트(Composite)
@@ -150,6 +155,31 @@ class Composite implements Component {
     }
     getChild (num: number) {
         return this.children[num]
+    }
+}
+```
+
+#### 사용자측 코드
+```ts
+class Main {
+    constructor () {
+        const root = new Composite()
+        const parent = new Composite()
+
+        root.add(new Leaf())
+        root.add(new Leaf())
+        root.add(parent)
+
+        parent.add(new Leaf())
+
+        console.log(root)
+        // Composite
+        //     children: Array(3)
+        //         0: Leaf
+        //         1: Leaf
+        //         2: Composite
+        //             children: Array(1)
+        //                 0: Leaf
     }
 }
 ```
