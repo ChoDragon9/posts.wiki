@@ -290,6 +290,17 @@ class SubClass2 {
 }
 ```
 
+#### 사용자측 코드
+```ts
+class Main {
+    constructor() {
+        const facade = new Facade()
+        facade.operation()
+        facade.request()
+    }
+}
+```
+
 ## 플라이웨이트(Flyweight)
 ### 의도
 공유를 통해 많은 수의 소립 객체들을 효과적으로 지원한다.
