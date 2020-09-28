@@ -63,15 +63,24 @@ class ProductB2 implements AbstractProductB {}
 
 #### 사용자측 코드
 ```ts
-// 제품을 사용할 때
-const factory: AbstractFactory = new ConcreteFactory1()
-factory.createProductA()
-factory.createProductB()
+class Main {
+    factory: AbstractFactory
+    constructor() {
+        this.factory = new ConcreteFactory1()
+        this.factory.createProductA()
+        this.factory.createProductB()
+    }
+}
 
 // 다른 제품을 사용할 때
-const factory: AbstractFactory = new ConcreteFactory2()
-factory.createProductA()
-factory.createProductB()
+class Main {
+    factory: AbstractFactory
+    constructor() {
+        this.factory = new ConcreteFactory2()
+        this.factory.createProductA()
+        this.factory.createProductB()
+    }
+}
 ```
 
 #### 협력 방법
