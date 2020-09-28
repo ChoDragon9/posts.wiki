@@ -355,13 +355,16 @@ class FlyweightFactory {
 
 #### 사용자측 코드
 ```ts
-const flyweightFactory = new FlyweightFactory()
-const unsharedFlyweight = new UnshareConcreteFlyweight()
-const concreteFlyweight1 = flyweightFactory.getFlyweight('something')
-const concreteFlyweight2 = flyweightFactory.getFlyweight('something')
+class Main {
+    constructor() {
+        const flyweightFactory = new FlyweightFactory()
+        const unsharedFlyweight = new UnshareConcreteFlyweight()
+        const concreteFlyweight1 = flyweightFactory.getFlyweight('something')
+        const concreteFlyweight2 = flyweightFactory.getFlyweight('something')
 
-concreteFlyweight1.operation('sharedState')
-console.log(concreteFlyweight1.state === concreteFlyweight2.state) // true
+        console.log(concreteFlyweight1 === concreteFlyweight2) // true
+    }
+}
 ```
 
 #### 협력 방법
@@ -411,7 +414,21 @@ class ProxySubject implements Subject {
 
 #### 사용자측 코드
 ```ts
-const realSubject = new RealSubject()
-const proxySubject = new ProxySubject(realSubject)
-proxySubject.request()
+class Main {
+    subject: Subject
+    constructor() {
+        this.subject = new RealSubject()
+        this.subject.request()
+    }
+}
+
+// Proxy 사용
+class Main {
+    subject: Subject
+    constructor() {
+        const realSubject = new RealSubject()
+        this.subject = new ProxySubject(realSubject)
+        this.subject.request()
+    }
+}
 ```
