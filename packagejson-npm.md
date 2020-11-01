@@ -102,3 +102,42 @@ Node.js에서 사용할 수 없는 모듈임을 알릴 수 있다.
   "directory": "packages/react-dom"
 }
 ```
+
+### scripts
+> https://docs.npmjs.com/cli/v7/configuring-npm/package-json#scripts
+
+### config
+> https://docs.npmjs.com/cli/v7/configuring-npm/package-json#config
+
+### dependencies
+> https://docs.npmjs.com/cli/v7/configuring-npm/package-json#dependencies
+
+### devDependencies
+> https://docs.npmjs.com/cli/v7/configuring-npm/package-json#devdependencies
+
+### peerDependencies
+> https://docs.npmjs.com/cli/v7/configuring-npm/package-json#peerdependencies
+
+### bundledDependencies
+> https://docs.npmjs.com/cli/v7/configuring-npm/package-json#bundleddependencies
+
+### optionalDependencies
+> https://docs.npmjs.com/cli/v7/configuring-npm/package-json#optionaldependencies
+
+### engines
+> https://docs.npmjs.com/cli/v7/configuring-npm/package-json#engines
+
+### os
+> https://docs.npmjs.com/cli/v7/configuring-npm/package-json#os
+
+### cpu
+> https://docs.npmjs.com/cli/v7/configuring-npm/package-json#cpu
+
+### private
+> https://docs.npmjs.com/cli/v7/configuring-npm/package-json#private
+
+### publishConfig
+> https://docs.npmjs.com/cli/v7/configuring-npm/package-json#publishconfig
+
+### workspaces
+> https://docs.npmjs.com/cli/v7/configuring-npm/package-json#workspaces
