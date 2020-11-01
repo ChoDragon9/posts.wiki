@@ -50,6 +50,7 @@ URL만 작성 가능하다. URL이 제공되면 `npm bugs` 명령어로 URL로 �
 패키지 개발 자금 지원 방법에 대한 최신 정보를 제공한다.
 
 ### files
+> https://docs.npmjs.com/cli/v7/configuring-npm/package-json#files
 
 ### main
 사용자가 해당 패키지를 `require("foo")`과 같이 사용할 때 진입하는 모듈 정보다.
@@ -73,3 +74,31 @@ Node.js에서 사용할 수 없는 모듈임을 알릴 수 있다.
 
 ### man
 [man 프로그램](https://ko.wikipedia.org/wiki/Man_page)이 찾을 수 있도록 단일 파일 또는 배열로 지정한다.
+
+### directories
+> https://docs.npmjs.com/cli/v7/configuring-npm/package-json#directories
+
+### repository
+패키지의 저장소를 작성할 수 있게한다.
+
+```json
+"repository": {
+  "type" : "git",
+  "url" : "https://github.com/npm/cli.git"
+}
+
+"repository": {
+  "type" : "svn",
+  "url" : "https://v8.googlecode.com/svn/trunk/"
+}
+```
+
+`package.json`이 패키지 루트에 없으면 `directory`를 지정한다.
+
+```json
+"repository": {
+  "type" : "git",
+  "url" : "https://github.com/facebook/react.git",
+  "directory": "packages/react-dom"
+}
+```
