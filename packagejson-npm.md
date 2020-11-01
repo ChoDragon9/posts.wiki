@@ -61,7 +61,7 @@ Node.js에서 사용할 수 없는 모듈임을 알릴 수 있다.
 
 ### bin
 패키지에 PATH에 설치해서 실행하고 싶은 파일이 있을 것이다. npm은 쉽게 만들 수 있도록 제공한다.
-`bin`에 이름과 파일을 매핑하면 패키지가 설치될 때, `prefix/bin` 또는 `./node_modules/.bin/`에 **symlink**를 한다.
+`bin`에 이름과 파일을 매핑하면 패키지가 설치될 때, `prefix/bin` 또는 `./node_modules/.bin/`에 [symlink](https://ko.wikipedia.org/wiki/%EC%8B%AC%EB%B3%BC%EB%A6%AD_%EB%A7%81%ED%81%AC)를 한다.
 
 ```json
 {
@@ -70,3 +70,6 @@ Node.js에서 사용할 수 없는 모듈임을 알릴 수 있다.
   }
 }
 ```
+
+### man
+[man 프로그램](https://ko.wikipedia.org/wiki/Man_page)이 찾을 수 있도록 단일 파일 또는 배열로 지정한다.
