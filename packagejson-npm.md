@@ -22,6 +22,8 @@
 ### bugs
 프로젝트의 이슈 트래커에 대한 URL 및 이슈를 보고해야 하는 이메일 주소를 작성한다.
 
+URL만 작성 가능하다. URL이 제공되면 `npm bugs` 명령어로 URL로 이동할 수 있다.
+
 ```json
 {
   "url" : "https://github.com/owner/project/issues",
