@@ -30,3 +30,18 @@ URL만 작성 가능하다. URL이 제공되면 `npm bugs` 명령어로 URL로 �
   "email" : "project@hostname.com"
 }
 ``` 
+
+### license
+패키지에 대한 라이센스를 지정한다. 이상적으로는 [OSI](https://opensource.org/licenses/alphabetical 승인을 받은 것을 선택해야 한다.
+
+### author, contributors
+`author`은 한명만 작성한다. `contributors`는 배열로 여려명을 작성한다.
+정보는 `name`, `email`, `url`을 작성한다.
+
+```json
+{
+  "name" : "Barney Rubble",
+  "email" : "b@rubble.com",
+  "url" : "http://barnyrubble.tumblr.com/"
+}
+```
