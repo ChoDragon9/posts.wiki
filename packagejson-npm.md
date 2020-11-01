@@ -58,3 +58,15 @@ URL만 작성 가능하다. URL이 제공되면 `npm bugs` 명령어로 URL로 �
 ### browser
 모듈이 클라이언트측에서만 사용되도록 의도한 경우 main 대신 browser를 사용해야 한다.
 Node.js에서 사용할 수 없는 모듈임을 알릴 수 있다.
+
+### bin
+패키지에 PATH에 설치해서 실행하고 싶은 파일이 있을 것이다. npm은 쉽게 만들 수 있도록 제공한다.
+`bin`에 이름과 파일을 매핑하면 패키지가 설치될 때, `prefix/bin` 또는 `./node_modules/.bin/`에 **symlink**를 한다.
+
+```json
+{
+  "bin": {
+    "myapp": "./cli.js"
+  }
+}
+```
