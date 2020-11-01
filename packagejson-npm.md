@@ -9,3 +9,22 @@
 
 ### version
 버전은 npm과 함께 번들로 제공되는 [node-semver](https://github.com/npm/node-semver)로 구문 분석할 수 있어야 한다.
+
+### description
+프로젝트의 설명을 문자열로 작성한다. `npm search`로 패키지를 찾을 수 있다.
+
+### keyword
+프로젝트의 키워드를 문자열의 배열로 작성한다. `npm search`로 패키지를 찾을 수 있다.
+
+### homepage
+프로젝트의 URL을 작성한다.
+
+### bugs
+프로젝트의 이슈 트래커에 대한 URL 및 이슈를 보고해야 하는 이메일 주소를 작성한다.
+
+```json
+{
+  "url" : "https://github.com/owner/project/issues",
+  "email" : "project@hostname.com"
+}
+``` 
