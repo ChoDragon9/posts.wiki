@@ -45,3 +45,16 @@ URL만 작성 가능하다. URL이 제공되면 `npm bugs` 명령어로 URL로 �
   "url" : "http://barnyrubble.tumblr.com/"
 }
 ```
+
+### funding
+패키지 개발 자금 지원 방법에 대한 최신 정보를 제공한다.
+
+### files
+
+### main
+사용자가 해당 패키지를 `require("foo")`과 같이 사용할 때 진입하는 모듈 정보다.
+패키지 폴터의 루트에서 상대경로로 모듈을 지정한다.
+
+### browser
+모듈이 클라이언트측에서만 사용되도록 의도한 경우 main 대신 browser를 사용해야 한다.
+Node.js에서 사용할 수 없는 모듈임을 알릴 수 있다.
