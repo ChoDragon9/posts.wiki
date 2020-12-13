@@ -4,7 +4,7 @@ let isDone: boolean = false;
 ```
 
 #### Floating point numbers
-> 부동 소수점
+> [부동 소수점](https://ko.wikipedia.org/wiki/%EB%B6%80%EB%8F%99%EC%86%8C%EC%88%98%EC%A0%90)
 
 ```ts
 let decimal: number = 6;
