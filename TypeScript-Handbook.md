@@ -16,6 +16,8 @@ let octal: number = 0o744;
 ```
 
 #### BigIntegers
+> [bigint](https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/BigInt)
+
 ```ts
 let big: bigint = 100n;
 ```
