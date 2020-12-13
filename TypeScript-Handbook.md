@@ -4,6 +4,8 @@ let isDone: boolean = false;
 ```
 
 #### Floating point numbers
+> 부동 소수점
+
 ```ts
 let decimal: number = 6;
 let hex: number = 0xf00d;
