@@ -1,3 +1,5 @@
+> https://www.typescriptlang.org/docs/handbook/basic-types.html
+
 #### Boolean
 ```ts
 let isDone: boolean = false;
