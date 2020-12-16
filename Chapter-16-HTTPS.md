@@ -5,7 +5,7 @@
 ```
 7. 응용 계층(Application layer)
    - 네트워크 소프트웨어 UI 부분. 사용자의 입출력(I/O) 부분.
-   - HTTP, FTP
+   - HTTP, HTTPS, FTP
 6. 표현 계층(Presentation layer)
    - 압축, 암호화
    - XDR
