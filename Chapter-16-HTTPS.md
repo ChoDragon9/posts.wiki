@@ -3,11 +3,11 @@
 일반적으로 OSI 계층이라고 한다.
 
 ```
-7. 응용 계층(Application layer):
-6. 표현 계층(Presentation layer):
-5. 세션 계층(Session layer): 
-4. 전송 계층(Transport layer):
-3. 네트워크 계층(Network Layer):
+7. 응용 계층(Application layer): 네트워크 소프트웨어 UI 부분. 사용자의 입출력(I/O) 부분.
+6. 표현 계층(Presentation layer): 압축, 암호화
+5. 세션 계층(Session layer): TCP/IP 세션을 만들고 없애는 책임. 운영체제가 담당.
+4. 전송 계층(Transport layer): 패킷 생성. TCP.
+3. 네트워크 계층(Network Layer): 주소부여(IP), 경로설정(Route)
 2. 데이터 링크 계층(Data link layer): MAC 주소부여. 물리계층의 에러검출/재전송/흐름제어
 1. 물리 계층(Physical Layer): 네트워크의 기본 네트워크 하드웨어 전송 기술을 이룬다.
 ```
