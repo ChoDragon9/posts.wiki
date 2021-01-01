@@ -45,3 +45,6 @@ Kernighhan과 Plauger는 1974년 저서 The Elements of Programming Style에서 
 전문 프로그래머를 대상으로 한 최근의 책에서 [Andrew Hunt](https://en.wikipedia.org/wiki/Andy_Hunt_(author)), [David Thomas](https://en.wikipedia.org/wiki/Dave_Thomas_(programmer)), [Kent Beck](https://en.wikipedia.org/wiki/Kent_Beck) 및 [Robert Martin](https://en.wikipedia.org/wiki/Robert_C._Martin)은 다양한 방식으로 스타일을 다루고 있습니다. Pragmatic Programmers에서 Hunt와 Thomas는 프로그래머가 자신의 기술을 습득하는 데 도움이 되는 도구, 프로세스 및 트릭을 조사합니다 [7]. Clean Code에서 Robert Martin은 개발자가 더 나은 프로그래머가 되는 데 도움이 되는 기술을 다룹니다 [8]. Implementation Patterns에서 Kent Beck은 좋은 소프트웨어 개발 디자인 패턴을 다룹니다 [9]. 한마디로 말하면, 그들은 평생의 경험을 모범 사례로 추출하고 그중 일부는 코드 가독성을 다룹니다.
 
 최근 연구에서 연구원들은 다양한 접근 방식에서 코드 가독성을 조사합니다: 자동화된 개선 기술, 식별자 이름 지정, 구문 및 자동화된 메트릭. 여러 연구에서 코드 가독성을 높이기 위해 기술을 자동화하려고 합니다. Wang은 가독성을 높이기 위해 코드에 빈 줄이 자동으로 삽입되는 것을 조사하고 [10] Sasaki는 사용직전에 변수를 선언하여 가독성을 높이기 위해 프로그래밍 문을 재정렬합니다 [11]. 몇몇 연구자들은 식별자의 이름을 조사합니다 [12], [13], [14], [15]. Relf의 도구는 개발자가 변수 및 메서드 이름을 개선하도록 권장합니다 [15]. Binkley는 camel case가 underscore 변수보다 읽기 쉽다는 것을 관찰합니다 [16]. Jones는 코드 가독성에서 연산자 우선 순위 문제를 조사합니다 [17].  
+
+인간 평가는 코드 가독성의 표준으로 남아 있지만 자동화된 메트릭은 종종 프록시 역할을 합니다. 몇몇 연구는 컴퓨터 프로그램이 가독성을 결정할 수 있도록 코드 가독성 메트릭을 만들기 위해 노력하고 있습니다 [18], [19], [20].
+
