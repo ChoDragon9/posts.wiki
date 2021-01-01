@@ -1,4 +1,3 @@
-# Code Readability Testing, an Empirical Study
 > https://www.researchgate.net/publication/299412540_Code_Readability_Testing_an_Empirical_Study
 
 ## 요약
