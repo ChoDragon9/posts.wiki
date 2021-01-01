@@ -51,6 +51,15 @@ Kernighhan과 Plauger는 1974년 저서 The Elements of Programming Style에서 
 이러한 메트릭을 정적 분석 도구, 개발 환경 및 IDE에 통합하면 비용이 많이 드는 평가가 제공됩니다. 컴퓨터를 사람으로 대체하면 문제가 발생합니다. 문자수 또는 사전 단어를 사용하는 측정 항목은 "정확히 내가 의미하는 바"인 변수와 동일하게 읽을 수 있는 "뭔가 혼란 스러움" 또는 "모호함"이라는 변수에 점수를 매길 수 있습니다. 가독성 측정 항목에 대한 통계적 접근 방식이 도움이 되지만 이러한 측정 값은 프로그래머의 의도를 드러내지 않습니다.
 
 ### A. 다른 기술과의 비교
+#### 표 I
+```
+| Technique                 | Code Readability | Code Review                   | Fagan Inspection                                            | Pair Programming  |
+|---------------------------|------------------|-------------------------------|-------------------------------------------------------------|-------------------|
+| Purpose                   | Understand code  | Find defects, Understand code | Find defects                                                | High quality code |
+| Roles                     | Author Reader    | Author Reviewer               | Author Moderator Inspector (2+) Recoder Reader / Timekeeper | Author Author     |
+| Feedback to the author is | Synchronous      | Asyncronous                   | Asyncronous                                                 | N/A               |
+```
+
 Fagan Inspections, Code Reviews 및 Pair Programming은 표 I에 요약된 대로 코드 품질을 향상시키는 다른 기술입니다. Fagan Inspections은 개발자 위원회가 코드를 검토하는 결함을 찾기 위한 입증된 시간 집약적인 프로세스입니다 [21]. 검사에는 종종 프로그래밍 스타일 가이드와 코딩 표준이 포함됩니다. 작성자가 참석하는 동안 강조점을 결함 식별에 있으며 리뷰어가 코드로 인해 혼동 될 수 있는 이유를 밝히지 않습니다. Code Reviews 영역은 한 개발자가 소스 코드 관리 시스템의 마스터 브랜치 또는 트렁크에 커밋되기 전에 코드를 검토하는 인기있고 가벼운 프로세스입니다 [22]. 저자는 수정을 위해 제안된 변경 사항 또는 문제 목록을 받습니다. 작성자가 없기 때문에 작성자는 검토자가 코드를 이해하기 위해 거치는 프로세스를 볼 수 없습니다. 개발자는 개발자가 읽을 수 있는 코드를 작성하는 방법을 교육하는 것이 아니라 주로 버그 감지 [22], [23]에 코드 리뷰를 사용합니다. Pair Programming은 두 개발자가 동시에 코드를 작성할 때 발생합니다. Pair Programming을 사용하면 코드를 지속적으로 검토 할 수 있지만 작성자가 관찰 할 수 없는 문제를 드러 낼 수 있는 새로운 관점을 제공하지는 않습니다. 채택에 대한 저항은 Solo Programming 보다 더 비싸다고 생각하는 경영진이나 그 과정의 사회적 의미를 좋아하지 않는 프로그래머에게서 나옵니다.
 
 노트: Bacchelli와 Bird는 실제로 프로그래머가 코드에 대한 이해를 높이고 있을 때 프로그래머가 Code Review의 목적이 결함을 찾는 것이라고 생각했다고 보고합니다 [23]. 이것이 Code Review의 주요 이점이라면 Code Review 기술보다도 코드 이해 능력을 더 효율적으로 높이기 위해 다른 메커니즘을 설계 할 수 있습니다.
