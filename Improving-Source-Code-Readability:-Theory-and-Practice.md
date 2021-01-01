@@ -1,0 +1,1 @@
+> https://sarahfakhoury.com/2019-icpc-readability.pdf
