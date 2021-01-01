@@ -44,3 +44,4 @@ Kernighhan과 Plauger는 1974년 저서 The Elements of Programming Style에서 
 
 전문 프로그래머를 대상으로 한 최근의 책에서 [Andrew Hunt](https://en.wikipedia.org/wiki/Andy_Hunt_(author)), [David Thomas](https://en.wikipedia.org/wiki/Dave_Thomas_(programmer)), [Kent Beck](https://en.wikipedia.org/wiki/Kent_Beck) 및 [Robert Martin](https://en.wikipedia.org/wiki/Robert_C._Martin)은 다양한 방식으로 스타일을 다루고 있습니다. Pragmatic Programmers에서 Hunt와 Thomas는 프로그래머가 자신의 기술을 습득하는 데 도움이 되는 도구, 프로세스 및 트릭을 조사합니다 [7]. Clean Code에서 Robert Martin은 개발자가 더 나은 프로그래머가 되는 데 도움이 되는 기술을 다룹니다 [8]. Implementation Patterns에서 Kent Beck은 좋은 소프트웨어 개발 디자인 패턴을 다룹니다 [9]. 한마디로 말하면, 그들은 평생의 경험을 모범 사례로 추출하고 그중 일부는 코드 가독성을 다룹니다.
 
+최근 연구에서 연구원들은 다양한 접근 방식에서 코드 가독성을 조사합니다: 자동화된 개선 기술, 식별자 이름 지정, 구문 및 자동화된 메트릭. 여러 연구에서 코드 가독성을 높이기 위해 기술을 자동화하려고 합니다.
