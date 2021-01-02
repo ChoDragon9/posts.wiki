@@ -96,8 +96,8 @@ Human Computer Interaction의 사용성 테스트 기법[27]은 이 프로세스
 이 문서에서는 코드를 이해하는 데 필요한 정신적 노력의 양으로 코드 가독성을 정의합니다. 코드를 조사한 후 연구원은 이 척도에 따라 가독성 점수를 할당했습니다.
 
 ```
-4) 읽기 쉬운
-3) 상당히 읽기 쉬운
-2) 중간 난이도
+4) Easy to read
+3) Pretty easy to read
+2) Medium difficulty
 1) Very challenging
 ```
