@@ -104,3 +104,4 @@ Human Computer Interaction의 사용성 테스트 기법[27]은 이 프로세스
 
 기존 연구 [10], [11], [20], [28], [29]에는 표준 가독성 정의나 점수가 없습니다. Buse와 Dorn 연구 모두에서 참가자는 Likert 척도로 코드를 "very unreadable" 1에서 "very readable" 5, "unreadable"에서 
 readable"를 평가했습니다 [18], [19]. 참가자는 읽을 수 있도록 자신의 의미를 정의합니다.
+
