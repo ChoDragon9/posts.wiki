@@ -110,3 +110,5 @@ readable"를 평가했습니다 [18], [19]. 참가자는 읽을 수 있도록 �
 일반적으로 "easy to read" 코드는 독자에게 간단한 설명을 제공하여 단기 기억에 몇 가지 항목을 유지합니다. "very challenging" 코드는 프로그래머의 의도를 흐리게 합니다. 독자가 한 장의 종이를 잡고 프로그램 로직을 이해하기 위해 변수값을 적어 컴퓨터 프로그램을 수동으로 실행하면 코드는 읽기가 "very challenging" 합니다.
 
 많은 프로그래밍 문제에 대한 일반적인 해결책이 있습니다. "very challenging" 코드는 솔루션에대한 일반적인 솔루션이나 일반적인 구성을 피할 수 있습니다. 코드의 솔루션이 솔루션에 대한 독자의 기대와 다르면 독자는 코드가 "very challenging" 임을 알게됩니다.
+
+데이터를 검토 한 후 데이터가 "readable" 코드와 "unreadable" 코드의 두 그룹으로 축소 될 수 있다는 것이 분명해졌습니다. 연구원은 "easy to read" 코드와 "Pretty easy to read" 코드 샘플을 "readable" 코드로 분류하고 "very challenging" 및 "medium difficulty" 코드 샘플을 "unreadable" 코드로 분류했습니다. unreadable 코드의 경우 프로젝트에 제출하기 전에 코드를 재작업해야 했습니다. 이 두 그룹을 비교할 때 코드 샘플은 실제로 밤낮이었습니다.
