@@ -33,6 +33,7 @@
 - [폴더 구조 설계](폴더-구조-설계)
 
 #### TypeScript
+- [TypeScript Covariant](TypeScript-Covariant)
 - [TypeScript Handbook](TypeScript-Handbook)
 - [TypeScript 타입 선언 파일](TypeScript-타입-선언-파일)
 - [TypeScript infer](TypeScript-infer)
