@@ -17,6 +17,8 @@
 타입 시스템에서는 변성이라는 개념이 있다. `List<String>`와 `List<Any>`와 같이 기저 타입(`List`)가 같고, 타입 인자(`String`, `Any`)가 다른 여러 타입이 어떤 관계가 있는지 설명하는 개념이다.
 
 ### 기호 표기법
+> [출처](https://www.stephanboyer.com/post/132/what-are-covariance-and-contravariance)
+
 - `A ≼ B`: A는 B의 서브타입
 - `A → B`: A타입의 인자를 받아서 B타입을 반환하는 함수 타입
 - `x : A`: x는 A 타입을 가짐
