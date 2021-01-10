@@ -32,3 +32,5 @@
 - 함수 인수인 반공변성 위치에서는 인터섹션 타입으로 추론
 
 함수의 인수가 반공변성이라는 증명은 있는 데, infer는 왜 인터섹션 타입으로 추론하는가??
+
+- [Type inference in conditional types #21496](https://github.com/microsoft/TypeScript/pull/21496)
