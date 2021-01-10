@@ -34,3 +34,6 @@
 함수의 인수가 반공변성이라는 증명은 있는 데, infer는 왜 인터섹션 타입으로 추론하는가??
 
 - [Type inference in conditional types #21496](https://github.com/microsoft/TypeScript/pull/21496)
+
+### Covariant와 Union type, Contravariant와 Intersaction type
+> https://arxiv.org/pdf/1809.01427.pdf
