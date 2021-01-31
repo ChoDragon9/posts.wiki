@@ -8,24 +8,24 @@ Effective connection type를 파악한다.
 `navigator.connection.effectiveType`로 조회할 수 있다.
 
 ### 네트워크 성능 결과는 어떤 항목들이 있나?
-#### slow-2g
+#### slow-2g는 어떤 기준으로 성능을 측정할까?
 - 최소 RTT: 2000ms
-- 최대 downlink: 50Kbps
+- 최대 Downlink: 50Kbps
 - 텍스트 전용 페이지와 같은 소규모 전송에 적합하다.
 
-#### 2g
+#### 2g는 어떤 기준으로 성능을 측정할까?
 - 최소 RTT: 1400ms
-- 최대 downlink: 70Kbps
+- 최대 Downlink: 70Kbps
 - 작은 이미지 전송에 적합하다.
 
-#### 3g
+#### 3g는 어떤 기준으로 성능을 측정할까?
 - 최소 RTT: 270ms
-- 최대 downlink: 700Kbps
+- 최대 Downlink: 700Kbps
 - 고해상도 이미지, 오디오 및 SD 비디오와 같은 큰 리소스 전송에 적합하다.
 
-#### 4g
+#### 4g는 어떤 기준으로 성능을 측정할까?
 - 최소 RTT: 0ms
-- 최대 downlik: ∞
+- 최대 Downlink: ∞
 - HD 비디오, 실시간 비디오에 적합하다.
 
 ### RTT란 무엇인가?
