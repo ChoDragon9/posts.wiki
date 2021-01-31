@@ -8,6 +8,8 @@ Effective connection type을 파악하고, 네트워크 성능 기준을 파악�
 `navigator.connection.effectiveType`로 조회할 수 있다.
 
 ### 네트워크 성능 결과는 어떤 항목들이 있나?
+slow-2g, 2g, 3g, 4g와 같은 항목들이 있다.
+
 #### slow-2g는 어떤 기준으로 성능을 측정할까?
 - 최소 RTT: 2000ms
 - 최대 Downlink: 50Kbps
