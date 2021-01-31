@@ -1,5 +1,5 @@
 ## 글의 목적
-Effective connection type를 파악한다.
+Effective connection type을 파악하고, 네트워크 성능 기준을 파악한다.
 
 ## Effective connection type이 무엇인가?
 측정된 네트워크 성능을 나타낸다. WiFi나 유선 연결을 해도 네트워크 성능을 측정해 3G와 같은 성능 결과를 표시한다.
