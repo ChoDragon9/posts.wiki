@@ -62,3 +62,6 @@ web.dev에 소개된 RAIL을 이해하고, 기억에 담는 것이 목적이다.
 
 #### 어떤것을 애니메이션이라 할까?
 비주얼 애니메이션, 로딩, 스크롤, 드래그과 같은 것을 의미한다.
+
+#### 애니메이션이 60fps가 안되면 어떻게 할까?
+[렌더링 성능](https://developers.google.com/web/fundamentals/performance/rendering)을 참조해서 해결한다.
