@@ -9,3 +9,10 @@
 
 ### RAIL은 무슨 근거로 정의했을까?
 [사용자가 지연을 인식하는 방식에 대한 컨텍스트 및 UX 연구](https://www.nngroup.com/articles/response-times-3-important-limits/)를 기반으로 정의한다.
+
+### 사용자가 성능 지연에 따라서 어떻게 느낄까?
+#### 0 ~ 16ms
+#### 0 ~ 100ms
+#### 1000 ~ 1000ms
+#### 1000ms 이상
+#### 10000ms 이상
