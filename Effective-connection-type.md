@@ -4,7 +4,7 @@ Effective connection type를 파악한다.
 ## Effective connection type이 무엇인가?
 측정된 네트워크 성능을 나타낸다. WiFi나 유선 연결을 해도 네트워크 성능을 측정해 3G와 같은 성능 결과를 표시한다.
 
-### 어떻게 얻을 수 있나?
+### 이 값을 어떻게 조회할 수 있을까?
 `navigator.connection.effectiveType`로 조회할 수 있다.
 
 ### 네트워크 성능 결과는 어떤 항목들이 있나?
