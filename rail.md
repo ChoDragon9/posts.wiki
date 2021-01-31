@@ -48,3 +48,8 @@ web.dev에 소개된 RAIL을 이해하고, 기억에 담는 것이 목적이다.
 
 #### 50ms이내에 처리못하는 것 어떻게 하나?
 해당 사용자 입력 이벤트가 완료하는 데 50ms 이상 걸리면 사용자에게 다른 피드백을 먼저 제공한다.
+
+#### 100ms 이내 반응해야 하는 데, 처리시간이 왜 50ms 밖에 안될까?
+> [1] [Idle Time Garbage Collection Scheduling > 4. Idle Task Scheduling](https://static.googleusercontent.com/media/research.google.com/ko//pubs/archive/45361.pdf)
+
+크롬 브라우저에서는 유휴 시간을 50ms[1]로 제한한다. 사용자가 발생하는 입력은 최대 50ms 동안 대기할 수 있다. 그렇기 때문에 입력 처리 시간은 최대 50ms 동안 사용할 수 있다고 가정하는 것이다.
