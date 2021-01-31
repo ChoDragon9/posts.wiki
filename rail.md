@@ -1,8 +1,8 @@
-### 글의 목적
+## 글의 목적
 web.dev에 소개된 RAIL을 이해하고, 기억에 담는 것이 목적이다.
 
 #### 참고자료
-- https://web.dev/rail/
+- [https://web.dev/rail/](https://web.dev/rail/)
 
 ## RAIL
 ### RAIL이 뭐지?
