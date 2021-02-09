@@ -47,3 +47,39 @@ function createDoubler (value) {
   })
 }
 ```
+
+### Updating state using actions
+#### makeObservable
+```js
+import {action, makeObservable, observable} from 'mobx';
+
+class Doubler {
+  value = 0;
+  constructor(value) {
+    makeObservable(this, {
+      value: observable,
+      increment: action
+    })
+  }
+  increment() {
+    this.value++;
+    this.value++
+  }
+}
+```
+
+#### makeAutoObservable
+```js
+import {makeAutoObservable} from 'mobx';
+
+class Doubler {
+  value = 0;
+  constructor(value) {
+    makeAutoObservable(this)
+  }
+  increment() {
+    this.value++;
+    this.value++
+  }
+}
+```
