@@ -123,5 +123,34 @@ const listItems = numbers.map((number) => (
 ))
 ```
 
+#### 제어 컴포넌트
+- React state로 폼과 결합할 수 있다.
+- 꼭 onChange 이벤트로 변경된 상태를 받아 state를 변경해줘야 한다.
+
+```jsx
+class NameForm extends React.Component {
+  constructor(props) {
+    super(props)
+    this.state = {value: ''}
+    this.handleBlur = this.handleBlur.bind(this)
+    this.handleChange = this.handleChange.bind(this)
+  }
+  handleBlur () {
+    console.log(this.state.value)
+  }
+  handleChange(event) {
+    this.setState({value: event.target.value})
+  }
+  render() {
+    return (<input
+      type="text"
+      value={this.state.value}
+      onBlur={this.handleBlur}
+      onChange={this.handleChange}
+    />)
+  }
+}
+```
+
 #### propTypes?
 #### react-router-dom은 무엇?
