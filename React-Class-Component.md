@@ -21,6 +21,9 @@ class Welcome extends React.Component {
 ```
 
 #### 상태
+- 상태 변경은 `setState()`를 사용한다.
+- `this.state`은 `constructor`에서만 지정해야 한다.
+
 ```jsx
 import React from 'react';
 import ReactDOM from 'react-dom';
