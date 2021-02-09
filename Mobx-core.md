@@ -83,3 +83,16 @@ class Doubler {
   }
 }
 ```
+
+#### action()
+```js
+import {action, observable} from 'mobx';
+
+const state = observable({ value: 0});
+const increment = action(state => {
+  state.value++;
+  state.value++
+});
+
+increment(state);
+```
