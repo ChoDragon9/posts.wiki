@@ -38,3 +38,13 @@ const TimerView = observer(() => (
 
 ReactDOM.render(<TimerView />, document.body);
 ```
+
+#### useState
+```jsx
+const TimerView = observer(() => {
+  const [timer] = React.useState(() => myTimer);
+  return <span>Seconds passed: {timer.secondsPassed}</span>
+});
+
+ReactDOM.render(<TimerView />, document.body);
+```
