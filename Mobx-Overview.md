@@ -135,3 +135,65 @@ render(
 );
 
 ```
+
+#### Autorun
+```jsx
+import {autorun, makeAutoObservable} from 'mobx';
+
+class Animal {
+  name;
+  energyLevel;
+
+  constructor(name) {
+    this.name = name;
+    this.energyLevel = 100;
+    makeAutoObservable(this)
+  }
+
+  reduceEnergy() {
+    this.energyLevel -= 10
+  }
+
+  get isHungry() {
+    return this.energyLevel < 50
+  }
+}
+
+const giraffe = new Animal("Gary");
+
+autorun(() => {
+  console.log(`Energy level: ${giraffe.energyLevel}`)
+});
+
+autorun(() => {
+  if (giraffe.isHungry) {
+    console.log(`Now I'm hungry!`)
+  } else {
+    console.log(`I'm not hungry!`)
+  }
+});
+
+console.log(`Now let's change state!`);
+
+Array
+  .from({length: 10}, () => {
+    giraffe.reduceEnergy()
+  });
+```
+
+```
+Energy level: 100
+I'm not hungry!
+Now let's change state!
+Energy level: 90
+Energy level: 80
+Energy level: 70
+Energy level: 60
+Energy level: 50
+Energy level: 40
+Now I'm hungry!
+Energy level: 30
+Energy level: 20
+Energy level: 10
+Energy level: 0
+```
