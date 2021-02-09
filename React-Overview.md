@@ -67,5 +67,12 @@ ReactDOM.render(
 );
 ```
 
+#### 이벤트
+```jsx
+function onClickButton(e) {}
+
+<button onClick={onClickButton}></button>
+```
+
 #### propTypes?
 #### react-router-dom은 무엇?
