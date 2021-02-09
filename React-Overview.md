@@ -115,5 +115,13 @@ function Counter (props) {
 }
 ```
 
+#### 리스트 컴포넌트 렌더링
+```jsx
+const numbers = [1, 2, 3, 4, 5];
+const listItems = numbers.map((number) => (
+  <li key={number.toString()}>{number}</li>
+))
+```
+
 #### propTypes?
 #### react-router-dom은 무엇?
