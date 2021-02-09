@@ -1,4 +1,5 @@
-- [React Overview](React-Overview)
+- 스터디
+  - [React Overview](React-Overview)
 - [React 컨벤션](React-컨벤션)
 - [Context API 변경 감지](https://ko.reactjs.org/docs/context.html#contextprovider)
 - [Recoil](Recoil)
