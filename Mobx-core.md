@@ -1,7 +1,7 @@
 ### Creating observable state
 #### class + makeObservable
 ```js
-import {action, computed, flow, makeObservable, observable} from 'mobx';
+import {action, computed, makeObservable, observable} from 'mobx';
 
 class Doubler {
   value;
