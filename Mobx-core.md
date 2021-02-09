@@ -10,8 +10,7 @@ class Doubler {
     makeObservable(this, {
       value: observable,
       double: computed,
-      increment: action,
-      fetch: flow
+      increment: action
     });
     this.value = value
   }
@@ -22,11 +21,6 @@ class Doubler {
 
   increment() {
     this.value++
-  }
-
-  *fetch() {
-    const response = yield fetch("/api/value");
-    this.value = response.json()
   }
 }
 ```
@@ -46,6 +40,21 @@ function createDoubler (value) {
     }
   })
 }
+```
+
+#### observable
+```jsx
+import {action, observable} from 'mobx';
+
+const state = observable({
+  value: 0,
+  get double() {
+    return this.value * 2
+  }
+});
+const increment = action(state => {
+  state.value++
+});
 ```
 
 ### Updating state using actions
