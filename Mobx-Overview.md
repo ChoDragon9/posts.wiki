@@ -44,3 +44,12 @@ ReactDOM.render(
   document.getElementById('root')
 );
 ```
+
+#### MobX on older JavaScript environments
+제품이 `Proxy`를 미지원하는 환경에서 실행될 경우 `useProxies`를 `never`로 설정한다.
+
+```jsx
+import { configure } from "mobx"
+
+configure({ useProxies: "never" }) // Or "ifavailable".
+```
