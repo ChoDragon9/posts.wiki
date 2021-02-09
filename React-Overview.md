@@ -78,5 +78,42 @@ function onClickButton(event) {}
 <button onClick={(e) => this.deleteRow(id, e)}></button>
 ```
 
+#### 조건부 렌더링
+```jsx
+function UserGreeting (props) {
+  return <h1>Welcome back!</h1>
+}
+
+function GuestGreeting (props) {
+  return <h1>Please sign up.</h1>
+}
+
+function Greeting (props) {
+  return props.isLoggedIn ? <UserGreeting /> : <GuestGreeting />
+}
+```
+
+컴포넌트를 변수에 담을 수 있다!
+```jsx
+function Greeting (props) {
+  let button;
+  if (props.isLoggedIn) {
+    button = <UserGreeting />
+  } else {
+    button = <GuestGreeting />
+  }
+  return button
+}
+```
+
+#### 논리 `&&` 연산자로 `if`를 인라인으로 표현하기
+```jsx
+function Counter (props) {
+  return (
+    <div> { props.count && <h1>Message: {props.count}</h1>} </div>
+  )
+}
+```
+
 #### propTypes?
 #### react-router-dom은 무엇?
