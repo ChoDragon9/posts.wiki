@@ -68,8 +68,10 @@ ReactDOM.render(
 ```
 
 #### 이벤트
+- event는 브라우저 고유 이벤트가 아닌 [합성 이벤트](https://ko.reactjs.org/docs/events.html)다.
+
 ```jsx
-function onClickButton(e) {}
+function onClickButton(event) {}
 
 <button onClick={onClickButton}></button>
 ```
