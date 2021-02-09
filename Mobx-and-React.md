@@ -52,8 +52,8 @@ ReactDOM.render(<TimerView />, document.body);
 
 ### React Optimization
 #### Render lists in dedicated components
+Bad
 ```jsx
-// Bad
 const MyComponent = observer(({todos, user}) => (
   <div>
     {user.name}
@@ -64,8 +64,9 @@ const MyComponent = observer(({todos, user}) => (
     </ul>
   </div>
 ));
-
-// Good
+```
+Good
+```jsx
 const MyComponent = observer(({todos, user}) => (
   <div>
     {user.name}
