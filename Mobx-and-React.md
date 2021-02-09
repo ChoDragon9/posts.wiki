@@ -1,3 +1,4 @@
+### React Integration
 #### State
 ```jsx
 import { makeAutoObservable } from "mobx"
@@ -47,4 +48,36 @@ const TimerView = observer(() => {
 });
 
 ReactDOM.render(<TimerView />, document.body);
+```
+
+### React Optimization
+#### Render lists in dedicated components
+```jsx
+// Bad
+const MyComponent = observer(({todos, user}) => (
+  <div>
+    {user.name}
+    <ul>
+      {todos.map(todo => (
+        <TodoView todo={todo} key={todo.id} />
+      ))}
+    </ul>
+  </div>
+));
+
+// Good
+const MyComponent = observer(({todos, user}) => (
+  <div>
+    {user.name}
+    <TodosView todos={todos} />
+  </div>
+));
+
+const TodosView = observer(({todos}) => (
+  <ul>
+    {todos.map(todo => (
+      <TodoView todo={todo} key={todo.id} />
+    ))}
+  </ul>
+));
 ```
