@@ -5,6 +5,8 @@ JavaScript 함수이기 때문에 말 그래도 "함수 컴포넌트"라고 명�
 function Welcome(props) {
   return <h1>Hello, {props.name}</h1>;
 }
+
+<Welcome name="Sara" />
 ```
 
 #### 클래스 컴포넌트
@@ -14,6 +16,8 @@ class Welcome extends React.Component {
     return <h1>Hello, {this.props.name}</h1>;
   }
 }
+
+<Welcome name="Sara" />
 ```
 
 #### React.Component
