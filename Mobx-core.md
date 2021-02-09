@@ -1,4 +1,25 @@
 ### Creating observable state
+#### decorator
+```js
+import {action, computed, observable} from 'mobx';
+
+class Doubler {
+  @observable value;
+
+  constructor(value) {
+    this.value = value
+  }
+
+  @computed get double() {
+    return this.value * 2
+  }
+
+  @action increment() {
+    this.value++
+  }
+}
+```
+
 #### class + makeObservable
 ```js
 import {action, computed, makeObservable, observable} from 'mobx';
