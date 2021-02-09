@@ -29,5 +29,21 @@ class Doubler {
     this.value = response.json()
   }
 }
+```
 
+#### factory function + makeAutoObservable
+```jsx
+import {makeAutoObservable} from 'mobx';
+
+function createDoubler (value) {
+  return makeAutoObservable({
+    value,
+    get double() {
+      return this.value * 2
+    },
+    increment() {
+      this.value++
+    }
+  })
+}
 ```
