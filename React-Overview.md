@@ -74,6 +74,8 @@ ReactDOM.render(
 function onClickButton(event) {}
 
 <button onClick={onClickButton}></button>
+
+<button onClick={(e) => this.deleteRow(id, e)}></button>
 ```
 
 #### propTypes?
