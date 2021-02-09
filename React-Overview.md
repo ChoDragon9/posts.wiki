@@ -169,8 +169,8 @@ Greeting.propTypes = {
 ```jsx
 import PropTypes from 'prop-types';
 
-function Greeting () {
-  return (<h1>Hello, {this.props.name}</h1>)
+function Greeting (props) {
+  return (<h1>Hello, {props.name}</h1>)
 }
 
 Greeting.propTypes = {
