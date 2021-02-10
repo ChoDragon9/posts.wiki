@@ -16,7 +16,7 @@ Web Vitals는 좋은 UX를 제공하기 위해 Google에서 제안하는 성능 
 - Largest Contentful Paint (LCP)
 
 #### 로딩 시간에 따라 사용자에게 어떤 영향을 미칠까?
-페이지 로드 시간이 빠르게 될 수록 좋은 UX를 제공할 수 있다.
+로딩 시간이 빠르게 될 수록 좋은 UX를 제공할 수 있다. 왜냐하면 [리서치 결과](https://www.nngroup.com/articles/response-times-3-important-limits/)를 봤을 때, 로딩 시간이 느릴 수록 사용자가 이탈할 수 있다는 결과가 있기 때문이다.
 
 ### 상호작용 시간 측정은 구체적으로 어떤 항목을 측정할까?
 - Total Blocking Time (TBT)
