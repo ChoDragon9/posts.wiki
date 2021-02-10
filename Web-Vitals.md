@@ -11,23 +11,23 @@ Web Vitals는 좋은 UX를 제공하기 위해 Google에서 제안하는 성능 
 로딩 시간, 상호작용 시간, 시각적 변화량 항목에 대한 좋음/나쁨을 판단할 수 있는 숫자 범위를 가이드한다.
 
 ### 로딩 시간 측정은 구체적으로 어떤 항목을 측정할까?
-- Time to First Byte (TTFB)
-- First Contentful Paint (FCP)
-- Largest Contentful Paint (LCP)
+- [Time to First Byte (TTFB)](https://web.dev/time-to-first-byte/)
+- [First Contentful Paint (FCP)](https://web.dev/fcp/)
+- [Largest Contentful Paint (LCP)](https://web.dev/lcp/)
 
 #### 로딩 시간에 따라 사용자에게 어떤 영향을 미칠까?
 로딩 시간이 빠르게 될 수록 좋은 UX를 제공할 수 있다. 왜냐하면 [리서치 결과](https://www.nngroup.com/articles/response-times-3-important-limits/)를 봤을 때, 로딩 시간이 느릴 수록 사용자가 이탈할 수 있다는 결과가 있기 때문이다.
 
 ### 상호작용 시간 측정은 구체적으로 어떤 항목을 측정할까?
-- Total Blocking Time (TBT)
-- Time to Interactive (TTI)
-- First Input Delay (FID)
+- [Total Blocking Time (TBT)](https://web.dev/tbt/)
+- [Time to Interactive (TTI)](https://web.dev/tti/)
+- [First Input Delay (FID)](https://web.dev/fid/)
 
 #### 상호작용 시간에 따라 사용자에게 어떤 영향을 미칠까?
 상호작용 시간이 빠를 수록 사용자에게 좋은 UX를 제공할 수 있다. 왜냐하면 [리서치 결과](https://www.nngroup.com/articles/response-times-3-important-limits/)를 봤을 때, 상호작용 시간이 느릴 수록 사용자는 직접 상호작용한다는 느낌을 잃게된다는 결과가 있기 때문이다.
 
 ### 시각정 변화량 측정은 구체적으로 어떤 항목을 측정할까?
-- Cumulative Layout Shift (CLS)
+- [Cumulative Layout Shift (CLS)](https://web.dev/cls/)
 
 #### 시각적 변화량에 따라 사용자에게 어떤 영향을 미칠까?
 시각적 변화량이 적을 수록 좋은 UX를 제공할 수 있다. 왜냐하면 상호작용을 할 때, 시각적 변화량이 높으면 의도하지 않은 위치를 클릭과 페이지 이동과 같은 부정적인 영향을 미칠 수 있기 때문이다.
