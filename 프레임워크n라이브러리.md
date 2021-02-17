@@ -4,6 +4,9 @@
 
 #### React
 - [React](React)
+- React+TypeScript
+  - Class 컴포넌트에서 props를 사용할 때, 타입 에러 발생 하는 경우는 React.Component의 Generic를 선언한다.
+    - 예를 들면 `React.PureComponent` => `React.PureComponent<Readonly<any>>`
 
 #### Nuxt
 - [Nuxt](Nuxt)
