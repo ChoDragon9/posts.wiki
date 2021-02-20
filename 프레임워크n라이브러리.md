@@ -55,6 +55,9 @@
 - type predicate
   - https://www.typescriptlang.org/docs/handbook/advanced-types.html#user-defined-type-guards
 
+#### Vite
+- [vite](vite)
+
 #### Vue
 - [Vue 공통 컴포넌트 개발 팀](Vue-공통-컴포넌트-개발-팁)
 - [provide inject](https://vuejs.org/v2/api/#provide-inject)
