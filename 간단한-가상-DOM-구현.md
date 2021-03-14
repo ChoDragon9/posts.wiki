@@ -28,6 +28,8 @@
 ```
 
 ## index.js
+렌더링 엔진은 `requestAnimationFrame`을 기반으로 한다. 모든 DOM 조작이나 애니메이션은 이 DOM API를 기반으로 해야 한다. 이 콜백 내에서 DOM 작업을 수행하면 더 효율적이 된다. 이 API는 메인 스레드를 차단하지 않으며 다음 Repaint가 이벤트 루프에서 스케줄링되기 직전에 실행된다.
+
 ```js
 import fetchMockTodos from './mockup/fetchMockTodos.js';
 import createApp from './core/createApp.js'
