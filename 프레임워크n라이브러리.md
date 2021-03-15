@@ -45,6 +45,7 @@
 - [TypeScript Handbook](TypeScript-Handbook)
 - [TypeScript 타입 선언 파일](TypeScript-타입-선언-파일)
 - [TypeScript infer](TypeScript-infer)
+- [TypeScript Parameters](TypeScript-Parameters)
 - [TypeScript Basic](TypeScript-Basic)
 - [Advanced Type](TypeScript-Advanced-Type)
 - [Union Type](TypeScript-Union-Type)
