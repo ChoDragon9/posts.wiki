@@ -19,3 +19,20 @@ req("1");
 req(1);
 
 ```
+
+```ts
+const DEBOUNCE_TIME_MS = 100;
+
+type Callback = (...param: unknown[]) => unknown;
+
+export default <Func extends Callback> (callback: Func, debounceTimeMs = DEBOUNCE_TIME_MS) => {
+  let timer;
+  return (...args: Parameters<Func>) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      callback(...args);
+    }, debounceTimeMs);
+  };
+};
+
+```
