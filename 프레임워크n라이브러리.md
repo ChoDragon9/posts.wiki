@@ -23,6 +23,9 @@
 - [Angular + RxJs](Angular-RxJs)
 
 #### Angular
+- Angular 10의 OnInit 내에 async/await 동작안되는 현상
+  - TS target을 es2015로 해야함.
+  - Angular 11로 업그레이드 필요
 - [Angular 철학](Angular)
 - [Angular 최적화](Angular-최적화)
 - [도서] Angular Development with TypeScript
