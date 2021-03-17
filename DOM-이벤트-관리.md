@@ -57,3 +57,6 @@ button.addEventListener(EVENT_NAME, (e) => {
   console.log(e);
 })
 ```
+
+## 템플릿 엘리먼트
+`template` 태그는 이름에 알 수 있듯이 렌더링 엔진의 스탬프로 사용할 수 있는 보이지 않는 태그다.
