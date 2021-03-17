@@ -36,3 +36,24 @@
 [Bubble] Button
 [Bubble] Div
 ```
+
+## 사용자 이번트 정의
+`detail` 객체를 사용해 추가 데이터를 핸들러에 전달할 수 있다.
+
+```js
+const EVENT_NAME = 'FiveCharInputValue'
+const button = document.querySelector('button')
+
+button.addEventListener('click', () => {
+  const event = new CustomEvent(EVENT_NAME, {
+    detail: {
+      date: Date.now()
+    }
+  });
+  button.dispatchEvent(event);
+});
+
+button.addEventListener(EVENT_NAME, (e) => {
+  console.log(e);
+})
+```
