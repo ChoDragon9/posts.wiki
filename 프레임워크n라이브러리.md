@@ -23,6 +23,8 @@
 - [Angular + RxJs](Angular-RxJs)
 
 #### Angular
+- webpack-bundle-analyzer
+  - `ng build --stats-json` & `webpack-bundle-analyzer dist/stat.json`
 - Angular 10의 OnInit 내에 async/await 동작안되는 현상
   - TS target을 es2015로 해야함.
   - Angular 11로 업그레이드 필요
