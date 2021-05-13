@@ -38,6 +38,9 @@
   - 조회: `git config --get-regexp --global alias`
   - 설정: `git config --global alias.co checkout`
 - pull upstream: `git config --global alias.puc "pull upstream develop"`
+- sparse-checkout
+  - 모노레포에서 특정 폴더만 가져오기
+  - https://github.blog/2020-01-17-bring-your-monorepo-down-to-size-with-sparse-checkout/
 
 #### IDE
 - Intellij 단축키
