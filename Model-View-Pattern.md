@@ -1,7 +1,9 @@
 - [멘탈 모델](멘탈-모델)
 - [MVC MVP MVVM 정리](MVC-MVP-MVVM-정리)
 - https://www.wikiwand.com/en/Model%E2%80%93view%E2%80%93controller
-- https://addyosmani.com/resources/essentialjsdesignpatterns/book/#detailmvcmvp
+- JavaScript MV* Patterns
+ 
+ -  https://addyosmani.com/resources/essentialjsdesignpatterns/book/#detailmvcmvp
 
 #### MVC
 - [MVC 용어정의 1979 12 10](MVC-용어정의-1979-12-10)
