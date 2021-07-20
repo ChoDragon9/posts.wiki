@@ -10,6 +10,7 @@
 - [MVC XEROX PARC](MVC-XEROX-PARC)
 - [Dolen MVC PATTERN](https://imcts.github.io/MVC-PATTERN/)
 - http://peter.michaux.ca/maria/quick-start-tutorial-for-the-impatient.html
+  - [MVC 정리 - 210720](MVC-정리-210720)
 
 #### MVP
 - [MVP The Taligent Programming Model](MVP-The-Taligent-Programming-Model)
