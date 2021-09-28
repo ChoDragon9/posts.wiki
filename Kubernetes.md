@@ -5,6 +5,9 @@
 > 정리 필요
 > - [오브젝트 명세](https://kubernetes.io/ko/docs/concepts/overview/working-with-objects/kubernetes-objects/#%EC%98%A4%EB%B8%8C%EC%A0%9D%ED%8A%B8-%EB%AA%85%EC%84%B8-spec-%EC%99%80-%EC%83%81%ED%83%9C-status)
 > - [파드 템플릿](https://kubernetes.io/ko/docs/concepts/workloads/pods/#%ED%8C%8C%EB%93%9C-%ED%85%9C%ED%94%8C%EB%A6%BF)
+> - 실행 최적화
+>   - [파드 토폴로지 분배 제약 조건 | 쿠버네티스 문서](https://kubernetes.io/ko/docs/concepts/workloads/pods/pod-topology-spread-constraints/)
+>   - [노드에 파드 할당하기 | 쿠버네티스 문서](https://kubernetes.io/ko/docs/concepts/scheduling-eviction/assign-pod-node/)
 
 ### 쿠버네티스란?
 쿠버네티스는 컨테이너를 쉽고 빠르게 배포/확장하고 관리를 자동화해주는 오픈소스 플랫폼이다. 쿠버네티스가 너무 길어서 흔히 케이츠(k8s) 또는 큐브(kube)라고 줄여서 부른다.
