@@ -1,6 +1,8 @@
 - lerna version
 - lerna publish from-package
 - lerna bootstrap
+  - `package`의 `npm install`을 실행.
+  - `lerna clean`으로 모든 `package`의 `node_modules`을 삭제할 수 있음.
 - lerna run
   - --scope
   - --parallel
