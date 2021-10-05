@@ -6,6 +6,7 @@
 ### 명령어
 - lerna version
   - 현재 버전에서 다음 버전으로 변경하기 위한 명령어.
+  - 실행 시, 버전 선택지가 주어짐.
 - lerna publish from-package
   - `package`의 버전과 npm registry에 있는 `package`의 버전을 비교하고 차이점이 있는 `package`만 업데이트 후 배포
 - lerna bootstrap
