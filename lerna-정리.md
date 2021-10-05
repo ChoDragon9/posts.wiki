@@ -1,0 +1,6 @@
+- lerna verion
+- lerna publish from-package
+- lerna bootstrap
+- lerna run
+  - --scope
+  - --parallel
