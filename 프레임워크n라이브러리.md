@@ -75,6 +75,9 @@
       }
     }
     ```
+  - ```js
+    window.tinymce.init();
+    ```
    
 
 #### Vite
