@@ -66,6 +66,15 @@
 - type predicate
   - https://www.typescriptlang.org/docs/handbook/advanced-types.html#user-defined-type-guards
 - 글로벌 변수 선언 방법: https://www.typescriptlang.org/docs/handbook/declaration-merging.html#global-augmentation
+  - ```js
+    import {Editor} from 'tinymce';
+
+    declare global {
+      interface Window {
+        tinymce: Editor;
+      }
+    }
+    ```
    
 
 #### Vite
