@@ -4,8 +4,8 @@
 
 #### React
 - [React](React)
-- [React - Basic Theoretical Concepts](react-basic-theoretical-concepts)
-- [Reconciliation](https://ko.reactjs.org/docs/reconciliation.html)
+  - [React - Basic Theoretical Concepts](https://github.com/reactjs/react-basic)
+  - [Reconciliation](https://ko.reactjs.org/docs/reconciliation.html)
 - [How to Solve the Infinite Loop of React.useEffect()](https://dmitripavlutin.com/react-useeffect-infinite-loop/)
 - React+Scss
   - 컴포넌트 파일에서 scss 파일을 읽으려면 `*.module.scss` 형태로 사용해야 함
