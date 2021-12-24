@@ -1,6 +1,7 @@
 > 참고 사이트: https://www.44bits.io/ko
 
 - [Docker](Docker)
+  - 미사용 공간 제거: https://www.lainyzine.com/ko/article/docker-prune-usage-remove-unused-docker-objects/
 - [Kubernetes](Kubernetes)
   - [Service](Kubernetes-Service)
   - 공식 한글 문서
