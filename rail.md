@@ -1,21 +1,6 @@
-## 글의 목적
-web.dev에 소개된 RAIL을 이해하고, 기억에 담는 것이 목적이다.
+> [https://web.dev/rail/](https://web.dev/rail/)
 
-#### 참고자료
-- [https://web.dev/rail/](https://web.dev/rail/)
-
-## RAIL
-### RAIL이 뭐지?
-사용자 중심 성능 모델이다.
-
-#### 성능 목표 항목들은 어떤 게 있을까?
-웹 앱의 주요 작업인 응답, 애니메이션, 유휴, 로드가 있다.
-
-#### RAIL로 얻을 수 있는 게 뭐지?
-사용자의 경험을 주요 작업으로 나누고 각각의 성능 목표를 정의하는 데 도움이 된다.
-
-#### 성능 목표는 어떤 기준인가?
-[사용자가 지연을 인식하는 방식에 대한 컨텍스트 및 UX 연구](https://www.nngroup.com/articles/response-times-3-important-limits/)를 기반으로 정의한다.
+RAIL은 웹 앱의 주요 작업인 Response, Animation, Idle, Load의 약자다. 사용자의 경험을 주요 작업으로 나누고 각각의 성능 목표를 정의하는 데 도움이 된다. 성능 목표는 [사용자가 지연을 인식하는 방식에 대한 컨텍스트 및 UX 연구](https://www.nngroup.com/articles/response-times-3-important-limits/)를 기반으로 정의되었다.
 
 ## 사용자가 느끼는 것
 ### 사용자가 성능 지연 시간에 따라서 어떻게 느낄까?
