@@ -8,7 +8,7 @@ Synthetic Monitoring은 일관된 환경에서 자동화 도구를 사용해서 
 Synthetic Monitoring은 사용자가 성능 이슈를 감지하기 전에 인지할 수 있고, 경쟁사 벤치마킹할 때 활용할 수 있다.
 
 # Real User Monitoring(RUM)
-> RUM은 직접 구축하기는 힘들고, 솔루션을 사용하는 게 적합하다. 국내에는 [IMQA MPM](https://imqa.io/mpm)라는 제품도 있다.
+> RUM은 직접 구축하기는 힘들고, 솔루션을 사용하는 게 적합하다. 국내에는 [IMQA MPM](https://imqa.io/mpm)라는 솔루션이 있는 데, 기술 블로그에 인상적인 글이 많다.
 
 RUM은 실제 사용자의 웹 앱 성능을 측정한다. 페이지에 스크립트를 삽입해서 페이지 로드 데이터를 측정하고 리포트한다. Synthetic Monitoring과 다르게 디바이스, 브라우저, 네트워크 성능, 지리적 위치가 고정되지 않고, 실제 사용자의 성능 경험을 측정한다.
 
