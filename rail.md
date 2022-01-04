@@ -29,7 +29,7 @@ RAIL은 웹 앱의 주요 작업인 Response, Animation, Idle, Load의 약자다
 사용자 입력이 시작하고 상호작용이 즉각적인 것처럼 느끼도록 하려면 100ms 이내에 반응해야 한다.
 버튼 클릭, 애니메이션 시작과 같은 대부분의 입력을 의미하고, 터치 드래그와 스크롤을 해당되지 않는다.
 
-이벤트 처리 시간은 50ms 이내에 처리해야 한다. 만약에 50ms 이상 걸리면 사용자에게 다른 반응을 먼제 제공해야 한다.
+이벤트 처리 시간은 50ms 이내에 처리해야 한다. 만약에 50ms 이상 걸리면 사용자에게 다른 반응을 먼저 제공해야 한다.
 
 #### 100ms 이내 반응해야 하는 데, 처리시간이 50ms밖에 안되는 이유
 > [1] [Idle Time Garbage Collection Scheduling > 4. Idle Task Scheduling](https://static.googleusercontent.com/media/research.google.com/ko//pubs/archive/45361.pdf)
