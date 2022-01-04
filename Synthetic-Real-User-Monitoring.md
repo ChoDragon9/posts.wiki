@@ -1,7 +1,7 @@
 Synthetic Monitoring과 Real User Monitoring(RUM)은 웹 성능 모니터링 접근 방식이다. RUM은 장기 추세를 이해하는 데 적합하고, Synthetic Monitoring은 회귀 테스트 및 개발 중에 매우 적합하다.
 
 # Synthetic Monitoring
-> Synthetic Monitoring은 [WebPageTest.org](https://webpagetest.org/), [Google Lighthouse](https://developers.google.com/web/tools/lighthouse)를 통해서 측정 가능하다.
+> Synthetic Monitoring은 [WebPageTest.org](https://webpagetest.org/), [PageSpeed Insights](https://pagespeed.web.dev/)를 통해서 측정 가능하다.
 
 Synthetic Monitoring은 일관된 환경에서 자동화 도구를 사용해서 성능을 모니터링하는 방법이다. 사용자가 웹 앱을 통해 이동할 수 있는 경로를 시뮬레이션하고 시뮬레이터가 측정한 성능을 모니터링하는 것도 Synthetic Monitoring에 포함된다.  
 
