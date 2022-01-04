@@ -5,7 +5,7 @@ Synthetic Monitoring과 Real User Monitoring(RUM)은 웹 성능 모니터링 접
 
 Synthetic Monitoring은 일관된 환경에서 자동화 도구를 사용해서 성능을 모니터링하는 방법이다. 사용자가 웹 앱을 통해 이동할 수 있는 경로를 시뮬레이션하고 시뮬레이터가 측정한 성능을 모니터링하는 것도 Synthetic Monitoring에 포함된다.  
 
-Synthetic Monitoring은
+Synthetic Monitoring은 사용자가 성능 이슈를 감지하기 전에 인지할 수 있고, 경쟁사 벤치마킹할 때 활용할 수 있다.
 
 # Real User Monitoring(RUM)
 RUM은 실제 사용자의 웹 앱 성능을 측정한다. 페이지에 스크립트를 삽입해서 페이지 로드 데이터를 측정하고 리포트한다. Synthetic Monitoring과 다르게 디바이스, 브라우저, 네트워크 성능, 지리적 위치가 고정되지 않고, 실제 사용자의 성능을 측정한다.
