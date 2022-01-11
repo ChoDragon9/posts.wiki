@@ -1,0 +1,1 @@
+> https://developer.chrome.com/ko/docs/privacy-sandbox/overview/
