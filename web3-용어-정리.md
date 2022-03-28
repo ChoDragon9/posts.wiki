@@ -1,3 +1,5 @@
+> http://wiki.hash.kr/
+
 - Keccak-256
   - Keccak 알고리즘군 중 하나
   - SHA-1, SHA-2의 보안 취약점을 개선하고자 개발 된 암호화 해시 알고리즘
