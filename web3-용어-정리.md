@@ -5,7 +5,7 @@
 - Keccak-256
   - Keccak 알고리즘군 중 하나
   - SHA-1, SHA-2의 보안 취약점을 개선하고자 개발 된 암호화 해시 알고리즘
-- SHA: Secure Hash Algorithm)
+- SHA: Secure Hash Algorithm
 - Pragma(from pragmatic)
   - 컴파일러에서 인풋을 어떻게 컴파일할지 정의하는 부분
 - 트랜잭션
