@@ -9,6 +9,7 @@
 ## web3
 - [web3 용어 정리](web3-용어-정리)
 - [web3js](web3js)
+- [NFT School](NFT-School)
 
 ## web2
 - [기본기](기본기)
