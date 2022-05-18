@@ -49,7 +49,7 @@
 
 #### IDE
 - VSCode 단축키
-  - 단축키 설정: command + S
+  - 단축키 설정: command + K
 - Intellij 단축키
   - 코드 정리 : option + command + L
   - multi cursor : shift + option(alt) + click
