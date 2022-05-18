@@ -48,6 +48,8 @@
   - https://github.blog/2020-01-17-bring-your-monorepo-down-to-size-with-sparse-checkout/
 
 #### IDE
+- VSCode 단축키
+  - 단축키 설정: command + S
 - Intellij 단축키
   - 코드 정리 : option + command + L
   - multi cursor : shift + option(alt) + click
