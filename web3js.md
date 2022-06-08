@@ -1,6 +1,0 @@
-- Provider에 통신할 노드를 설정한다.
-- contract를 컴파일하면 ABI가 생성됨
-- `call()`은 view / pure, 가스비X
-- `send()`는 view / pure X, 가스비O
-  - from 에 주소 설정 필요함
-- solidity에서 indexed로 이벤트의 인자를 선언하면 구독하는 쪽에서 자동으로 필터링을 할 수 있음
