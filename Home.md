@@ -7,9 +7,7 @@
 
 > 기본철학과 용어에 대한 이해와 사용법이 중요함
 ## web3
-- [web3 용어 정리](web3-용어-정리)
-- [web3js](web3js)
-- [NFT School](NFT-School)
+- [web3 용어 정리](web3-용어-정리
 
 ## web2
 - [기본기](기본기)
