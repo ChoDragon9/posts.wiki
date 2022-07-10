@@ -24,11 +24,15 @@
 ```
 // flex 박스의 기본 크기 설정
 - flex-basis: auto | 단위(0 | 50% | 300px | 10rem) | content
+
 // flex-basis 보다 커질 수 있는지 설정
 - flex-grow: 0 | 숫자
+
 // flex-basic 보다 작아질 수 있는지 설정
 - flex-shrink: 1 | 숫자
+
 - flex: <flex-grow> <flex-shrink> <flex-basis>
+
 // 수직축 정렬
 - align-self: auto | stretch | flex-start | flex-end | center | baseline
 - order: 숫자
