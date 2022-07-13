@@ -75,6 +75,7 @@ System.config({
      - [double] => [single] 로 변경
 
 #### 소소한팁
+- 맥북에서 알림 발생 안될 때: 알림 센터에서 "디스플레이를 미러링하거나 공유할 때" 옵션 활성화
 - `upsert`: Update와 Insert
 - `npm ci`: `npm install` 과 비슷
 - PR Template: 저장소에 `pull_request_template.md` 파일 포함
