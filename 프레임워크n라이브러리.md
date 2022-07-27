@@ -82,6 +82,7 @@
   - ```js
     window.tinymce.init();
     ```
+- `const Something = <T extends Foo>(props: Props<T>) => {};` 형태로 사용하면 Foo를 구현해서 전달하는 props은 모두 대응됨
    
 
 #### Vite
