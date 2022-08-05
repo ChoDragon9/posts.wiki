@@ -83,6 +83,46 @@
     window.tinymce.init();
     ```
 - `const Something = <T extends Foo>(props: Props<T>) => {};` 형태로 사용하면 Foo를 구현해서 전달하는 props은 모두 대응됨
+- key 추론해서 토큰 만들기
+```ts
+const semanticTokens = {
+  colors: {
+    'tds-canvas-bg': {
+      _light: 'white',
+      _dark: 'white',
+    },
+    'tds-canvas-text': {
+      _light: 'gray.800',
+      _dark: 'gray.800',
+    }
+  },
+  colors2: {
+    'tds-canvas-bg2': {
+      _light: 'white',
+      _dark: 'white',
+    },
+    'tds-canvas-text2': {
+      _light: 'gray.800',
+      _dark: 'gray.800',
+    }
+  },
+};
+
+type SemanticTokens = typeof semanticTokens;
+type Keys = keyof SemanticTokens;
+type ColorKeys<T extends Keys> = keyof SemanticTokens[T];
+type Tokens = {
+    [key in Keys]: `${key}.${string & ColorKeys<key>}`
+}[Keys];
+
+const colors: Tokens[] = [
+    'colors.tds-canvas-bg',
+    'colors.tds-canvas-text',
+    'colors2.tds-canvas-bg2',
+    'colors2.tds-canvas-text2'
+];
+
+```
    
 
 #### Vite
