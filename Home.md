@@ -73,6 +73,7 @@ System.config({
 - [Webstorm] Auto import 시, single quote로 읽기
    - Preferences > Editor > Code Style > JavaScript > Punctuation
      - [double] => [single] 로 변경
+- [Webstorm] 커밋창 모달로 변경하기: 커밋 대화상자로 전환해서 사용
 
 #### 소소한팁
 - 맥북에서 알림 발생 안될 때: 알림 센터에서 "디스플레이를 미러링하거나 공유할 때" 옵션 활성화
