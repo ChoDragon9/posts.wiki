@@ -1,6 +1,7 @@
 #### 사전 지식
 - 시그널링
 - ICE
+- NAT 계층
 
 #### 참고사이트
 - https://webrtc.org/getting-started/overview
