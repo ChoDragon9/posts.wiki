@@ -2,6 +2,7 @@
 - 시그널링
 - ICE
 - NAT 계층
+- P2P
 
 #### 참고사이트
 - https://webrtc.org/getting-started/overview
