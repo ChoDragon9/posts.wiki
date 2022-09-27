@@ -4,3 +4,5 @@
 
 > [2] `stale-while-revalidate`
 > - https://cloud.google.com/cdn/docs/serving-stale-content?hl=ko
+
+> [3] https://web.dev/stale-while-revalidate/
