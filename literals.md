@@ -1,6 +1,11 @@
 ## undefined는 global object에 정의되었는데, null은 literal에 정의한 이유가 무엇일까
 > https://2ality.com/2021/01/undefined-null-revisited.html
 
+- null은 Java의 null literal 스펙을 가져왔으므로 null이 literal에 정의되었음
+- 고민을 다시 생각해보면 undefined를 global object에 정의한 이유가 필요하다
+
+## null은 literal에 정의되었는데, undefined는 global object에 정의한 이유가 무엇일까?
+
 #### null 스펙
 > https://tc39.es/ecma262/multipage/ecmascript-language-expressions.html#prod-Literal
 
