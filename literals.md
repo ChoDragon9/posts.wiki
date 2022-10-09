@@ -6,6 +6,8 @@
 
 ## null은 literal에 정의되었는데, undefined는 global object에 정의한 이유가 무엇일까?
 
+> https://www.ecma-international.org/publications-and-standards/standards/ecma-262/
+
 ## 스펙 문서
 
 #### null 스펙
