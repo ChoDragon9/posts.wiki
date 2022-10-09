@@ -10,6 +10,8 @@
 
 - ES3부터 Value properties of the Global Object 스펙에 undefined 추가됨
 
+> 일단 질문 남겨봄 : https://es.discourse.group/t/why-undefined-is-not-literals/1489
+
 ## 스펙 문서
 
 #### null 스펙
