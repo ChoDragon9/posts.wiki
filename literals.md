@@ -6,6 +6,8 @@
 
 ## null은 literal에 정의되었는데, undefined는 global object에 정의한 이유가 무엇일까?
 
+## 스펙 문서
+
 #### null 스펙
 > https://tc39.es/ecma262/multipage/ecmascript-language-expressions.html#prod-Literal
 
