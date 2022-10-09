@@ -8,6 +8,8 @@
 
 > https://www.ecma-international.org/publications-and-standards/standards/ecma-262/
 
+- ES3부터 Value properties of the Global Object 스펙에 undefined 추가됨
+
 ## 스펙 문서
 
 #### null 스펙
