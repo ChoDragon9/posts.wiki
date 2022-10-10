@@ -19,6 +19,9 @@ If you mean that undefined is not a keyword, and null is - I'm not sure why this
 
 This was already asked on discourse: https://es.discourse.group/t/why-undefined-is-not-literals/1489/3 and that's the only proper place to ask.
 
+## global object
+> https://exploringjs.com/deep-js/ch_global-scope.html#conclusion-why-does-javascript-have-both-normal-global-variables-and-the-global-object
+
 ## 스펙 문서
 
 #### null 스펙
