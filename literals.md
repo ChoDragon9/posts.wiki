@@ -13,9 +13,7 @@
 ### TC39 질문 후 답변
 > https://es.discourse.group/t/why-undefined-is-not-literals/1489
 
-```
 If you mean that undefined is not a keyword, and null is - I'm not sure why this was originally the case, but changing it now (or likely even back in ES3) would break the web.
-```
 
 > https://github.com/tc39/ecma262/issues/2932
 
