@@ -1,3 +1,9 @@
+## 결론
+v8에서는 이미 undefined를 literal로 취급함
+
+- https://github.com/v8/v8/blob/main/src/ast/ast.cc#L1054
+- https://github.com/v8/v8/blob/main/src/init/bootstrapper.cc#L2004
+
 ## undefined는 global object에 정의되었는데, null은 literal에 정의한 이유가 무엇일까
 > https://2ality.com/2021/01/undefined-null-revisited.html
 
