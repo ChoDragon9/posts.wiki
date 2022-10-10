@@ -17,6 +17,8 @@ If you mean that undefined is not a keyword, and null is - I'm not sure why this
 
 > https://github.com/tc39/ecma262/issues/2932
 
+This was already asked on discourse: https://es.discourse.group/t/why-undefined-is-not-literals/1489/3 and that's the only proper place to ask.
+
 ## 스펙 문서
 
 #### null 스펙
