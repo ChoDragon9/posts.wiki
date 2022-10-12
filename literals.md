@@ -1,5 +1,6 @@
 ## undefined에 대해서
-> https://en.m.wikipedia.org/wiki/Undefined_value
+> - https://en.m.wikipedia.org/wiki/Undefined_value
+> - https://en.m.wikipedia.org/wiki/IEEE_754
 
 ## 결론
 v8에서는 이미 undefined를 literal로 취급함
