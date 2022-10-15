@@ -1,12 +1,11 @@
+# 결론
+> https://twitter.com/BrendanEich/status/1339614885953511424?t=7lujMcxc5d3nENAyYdx2Mg&s=19
+
+개발자들이 `var undefined = void 0;` 을 사용 중이라 하위 호환성을 위해 undefined를 global object에 추가했음.
+
 ## undefined에 대해서
 > - https://en.m.wikipedia.org/wiki/Undefined_value
 > - https://en.m.wikipedia.org/wiki/IEEE_754
-
-## 결론
-v8에서는 이미 undefined를 literal로 취급함
-
-- https://github.com/v8/v8/blob/main/src/ast/ast.cc#L1054
-- https://github.com/v8/v8/blob/main/src/init/bootstrapper.cc#L2004
 
 ## undefined는 global object에 정의되었는데, null은 literal에 정의한 이유가 무엇일까
 > https://2ality.com/2021/01/undefined-null-revisited.html
