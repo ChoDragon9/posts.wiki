@@ -123,3 +123,34 @@ function* flatten(arr){
 }
 let t = flatten([1, 2, [3, 4]])
 ```
+
+### cursor 예시
+```js
+const log = txt => {
+  console.log(`[cursor] ${txt}`)
+}
+
+function* genFour () {
+  log(`getFour: 1`)
+  yield 1
+  log(`getFour: 2`)
+  yield 2
+  log(`getFour: 3`)
+  yield 3
+  log(`getFour: 4`)
+  yield 4
+}
+
+for (const num of genFour()) {
+  log(`num: ${num}`)
+}
+
+// "[cursor] getFour: 1"
+// "[cursor] num: 1"
+// "[cursor] getFour: 2"
+// "[cursor] num: 2"
+// "[cursor] getFour: 3"
+// "[cursor] num: 3"
+// "[cursor] getFour: 4"
+// "[cursor] num: 4"
+```
