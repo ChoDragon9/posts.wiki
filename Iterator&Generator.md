@@ -130,7 +130,7 @@ const log = txt => {
   console.log(`[cursor] ${txt}`)
 }
 
-function* genFour () {
+function* getFour () {
   log(`getFour: 1`)
   yield 1
   log(`getFour: 2`)
@@ -141,7 +141,7 @@ function* genFour () {
   yield 4
 }
 
-for (const num of genFour()) {
+for (const num of getFour()) {
   log(`num: ${num}`)
 }
 
