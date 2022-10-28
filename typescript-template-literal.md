@@ -1,4 +1,8 @@
-#### TailWind ClassName Prefix Filter
+#### Tailwind ClassName `fill-*` 대신 `text-` 사용하도록 처리
+```ts
+T extends `${infer U}fill${infer V}` ? `${U}text${V}` : T
+```
+#### Tailwind ClassName Prefix Filter
 ```ts
 type FilterString<
   S extends string,
