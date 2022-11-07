@@ -2,6 +2,44 @@
 ```ts
 T extends `${infer U}fill${infer V}` ? `${U}text${V}` : T
 ```
+
+#### Pair ClassName
+```ts
+type SizeClass<
+  U extends string,
+  V extends string,
+  Size extends string,
+  Left extends string,
+  Right extends string,
+> = `${U}${Left}${Size} ${Right}${Size}${V}`;
+
+type CheckPair<
+  T,
+  U extends string,
+  V extends string,
+  Size extends string,
+  Left extends string,
+  Right extends string,
+> = T extends `${infer U}${Left}${Size} ${Right}${Size}${infer V}`
+  ? SizeClass<U, V, Size, Left, Right>
+  : SizeClass<U, ` ${V}`, Size, Left, Right>;
+
+export type RequirePair<
+  T,
+  Left extends string,
+  Right extends string,
+> = T extends `${infer U}${Left}${infer Size} ${infer V}`
+  ? CheckPair<T, U, V, Size, Left, Right>
+  : T extends `${infer U}${Right}${infer Size} ${infer V}`
+  ? CheckPair<T, U, V, Size, Left, Right>
+  : T extends `${infer U}${Left}${infer Size}`
+  ? SizeClass<U, "", Size, Left, Right>
+  : T extends `${infer U}${Right}${infer Size}`
+  ? SizeClass<U, "", Size, Left, Right>
+  : T;
+
+```
+
 #### Tailwind ClassName Prefix Filter
 ```ts
 type FilterString<
