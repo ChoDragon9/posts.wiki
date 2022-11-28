@@ -1,6 +1,6 @@
-1. `useObserver`를 생성
-1. 상태 전파가 필요한 부분에서는 `notify`로 전파
-1. 상태 전파 받을 부분은 `observer` 등록 후 내부 상태 변경
+1. `useState` 대신 `useObserver`를 생성
+1. `setState`했던 부분은 `notify`로 전파
+1. `state`를 사용했던 부분은 `observe`로 상태 전파 받은 뒤 내부의 `useState`를 변경
 
 #### useObserver
 ```ts
