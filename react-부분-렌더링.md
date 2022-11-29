@@ -28,3 +28,50 @@ export const useObserver = <T>() => {
   };
 };
 ```
+
+#### 상태전파 우선순위 조정 기능 추가
+- Context API 단점을 보완하기 위해 만듬
+```ts
+import { useCallback, useMemo, startTransition } from "react";
+
+export type Observer<T> = (payload: T) => void;
+export type Observe<T> = (observer: Observer<T>) => () => void;
+
+export const useObserver = <T>() => {
+  const observers: Set<Observer<T>> = useMemo(() => new Set(), []);
+  const priorityObservers: Set<Observer<T>> = useMemo(() => new Set(), []);
+
+  const observe = useCallback((observer: Observer<T>) => {
+    observers.add(observer);
+
+    return () => {
+      observers.delete(observer);
+    };
+  }, []);
+  const observePriority = useCallback((observer: Observer<T>) => {
+    priorityObservers.add(observer);
+
+    return () => {
+      priorityObservers.delete(observer);
+    };
+  }, []);
+
+  const notify = useCallback((payload: T) => {
+    priorityObservers.forEach((observer) => {
+      observer(payload);
+    });
+
+    observers.forEach((observer) => {
+      startTransition(() => {
+        observer(payload);
+      });
+    });
+  }, []);
+
+  return {
+    observe,
+    observePriority,
+    notify,
+  };
+};
+```
