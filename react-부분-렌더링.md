@@ -75,3 +75,20 @@ export const useObserver = <T>() => {
   };
 };
 ```
+
+#### useObserverState
+```ts
+const useObserverState = (mapper, observe) => {
+  const [state, setState] = useState()
+  
+  useLayoutEffect(() => {
+    return observe(state => {
+      setState(mapper(state))
+    })
+  }, []);
+
+  return state;
+};
+
+const posts = useObserverState(state => state.posts, observe)
+```
