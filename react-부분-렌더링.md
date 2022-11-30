@@ -78,17 +78,29 @@ export const useObserver = <T>() => {
 
 #### useObserverState
 ```ts
-const useObserverState = (mapper, observe) => {
-  const [state, setState] = useState()
-  
+type UseObserverStateProps<T, U> = {
+  observe: Observe<T>;
+  mapper: (state: T) => U;
+  deps?: unknown[];
+  initState?: T;
+};
+export const useObserverState = <T, U>({
+  observe,
+  mapper,
+  deps,
+  initState,
+}: UseObserverStateProps<T, U>) => {
+  const [state, setState] = useState<U>();
+
   useLayoutEffect(() => {
-    return observe(state => {
-      setState(mapper(state))
-    })
-  }, []);
+    if (initState) {
+      setState(mapper(initState));
+    }
+    return observe((state) => {
+      setState(mapper(state));
+    });
+  }, deps);
 
   return state;
 };
-
-const posts = useObserverState(state => state.posts, observe)
 ```
