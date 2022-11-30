@@ -104,3 +104,62 @@ export const useObserverState = <T, U>({
   return state;
 };
 ```
+
+### 사용 코드
+#### Context API 정의 부분
+```ts
+export type TMyContext = {
+  initState: State;
+  dispatch: React.Dispatch<Action>;
+  observe: Observe<State>;
+  observePriority: Observe<State>;
+};
+
+const MyContext = createContext<TMyContext | null>(null);
+
+function MyContextProvider(
+  params: Partial<Pick<TMyContext, "initState">> & {
+    children: React.ReactNode;
+  },
+) {
+  const { observe, observePriority, notify } = useObserver<State>();
+  const stateRef = useRef(initialState);
+  const dispatch = (action: Action) => {
+    stateRef.current = reducer(stateRef.current, action);
+    notify(stateRef.current);
+  };
+
+  return (
+    <MyContext.Provider
+      value={{
+        initState: stateRef.current,
+        dispatch,
+        observe,
+        observePriority,
+      }}
+    >
+      {params.children}
+    </MyContext.Provider>
+  );
+}
+```
+
+#### Context API 사용 부분
+```ts
+const Posts = () => {
+  const { initState, observe } = useMyContext();
+  const posts = useObserverState({
+    initState,
+    observe,
+    mapper: (state) => {
+      return state.posts;
+    }
+  });
+  
+  return (
+    <div>
+      {posts.map((post) => <div>{post}</div>)}
+    </div>
+  )
+};
+```
