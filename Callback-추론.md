@@ -1,18 +1,18 @@
 ```ts
-export const debounceWithProps = <
-  Props,
-  Callback extends PropsCallback | VoidCallback,
+export const debounce = <
+  Prop,
+  Callback extends PropCallback | VoidCallback,
   VoidCallback = () => void,
-  PropsCallback = (props: Props) => void,
+  PropCallback = (prop: Prop) => void,
 >(
-  callback: Callback extends (props: Props) => void
-    ? (props: Props) => void
+  callback: Callback extends (prop: Prop) => void
+    ? (prop: Prop) => void
     : () => void,
   ms = 0,
 ) => {
   let timer: null | ReturnType<typeof setTimeout> = null;
 
-  return (...props: Props[]) => {
+  return (...props: Prop[]) => {
     timer && clearTimeout(timer);
 
     timer = setTimeout(() => {
@@ -20,6 +20,7 @@ export const debounceWithProps = <
     }, ms);
   };
 };
+
 
 debounce(() => {
   console.log("empty");
@@ -34,4 +35,5 @@ debounce(({ num, str }: { num: number; str: string }) => {
 // TS2345: Argument of type '(num: number, str: string) => void' is not assignable to parameter of type '(props: number) => void'
 debounce((num: number, str: string) => {
   console.log(num, str);
-}, 100);```
+}, 100);
+```
