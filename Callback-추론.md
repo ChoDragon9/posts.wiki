@@ -21,18 +21,17 @@ export const debounceWithProps = <
   };
 };
 
-debounceWithProps(() => {
+debounce(() => {
   console.log("empty");
 }, 100);
-debounceWithProps((num: number) => {
+debounce((num: number) => {
   console.log(num);
 }, 100);
-debounceWithProps(({ num, str }: { num: number; str: string }) => {
+debounce(({ num, str }: { num: number; str: string }) => {
   console.log(num, str);
 }, 100);
 
 // TS2345: Argument of type '(num: number, str: string) => void' is not assignable to parameter of type '(props: number) => void'
-debounceWithProps((num: number, str: string) => {
+debounce((num: number, str: string) => {
   console.log(num, str);
-}, 100);
-```
+}, 100);```
