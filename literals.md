@@ -1,7 +1,7 @@
 # 결론
 > https://twitter.com/BrendanEich/status/1339614885953511424?t=7lujMcxc5d3nENAyYdx2Mg&s=19
 
-> [var undefinded = void 0 사례](https://github.com/pdxmholmes/combobuilder/blob/7c7de6e9c58004425f2f775b96799ec8ba9fff2d/app/assets/javascripts/harmony.js#L9)
+> [var undefined = void 0 사례](https://github.com/pdxmholmes/combobuilder/blob/7c7de6e9c58004425f2f775b96799ec8ba9fff2d/app/assets/javascripts/harmony.js#L9)
 
 > 이후 undefined에 값을 할당할 수 있으므로 void 0을 사용하라는 답변도 있었음 ([링크](https://stackoverflow.com/questions/19369023/should-i-use-void-0-or-undefined-in-javascript#:~:text=If%20you%20are%20using%20a%20modern%20browser%2C%20%28which,1.8.5%29%20It%20is%20better%20to%20use%20void%200.))
 
