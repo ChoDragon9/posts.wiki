@@ -19,6 +19,7 @@
 
 - 값(Value)
   - 색상의 밝기를 나타내는 값입니다. 0%는 완전한 검정색, 100%는 완전한 흰색을 의미합니다.
+  - Value 값은 색상의 밝기만을 나타내며, 휘색(Hue)와 채도(Saturation)에 따른 색상의 변화에는 영향을 미치지 않습니다. Value 값은 특정 색상의 밝기를 조절하거나 흐릿한 색상을 만드는 데 사용됩니다.
 
 ### HSL vs HSV Color Model
 HSL(Hue, Saturation, Lightness)와 HSV(Hue, Saturation, Value)는 컴퓨터 그래픽스와 디지털 영상 처리에서 사용되는 색상 모델입니다.
