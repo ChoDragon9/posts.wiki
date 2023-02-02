@@ -45,3 +45,6 @@ LCH 공간은 채도(Chroma)를 직접적으로 나타내기 때문에 RGB, CMYK
 
 #### 참고자료
 - [chatGPT](https://chat.openai.com/chat)
+- [LCH is the best color space! - ATMOS](https://atmos.style/blog/lch-color-space)
+- [LCH colors in CSS: what, why, and how?](https://lea.verou.me/2020/04/lch-colors-in-css-what-why-and-how/)
+- [Perceptually uniform color spaces](https://programmingdesignsystems.com/color/perceptually-uniform-color-spaces/)
