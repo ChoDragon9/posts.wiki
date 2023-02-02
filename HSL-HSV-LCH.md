@@ -32,6 +32,8 @@ HSV에서 휘색은 색상판에서의 각도이고, 채도는 색상의 순수�
 
 결국, HSL과 HSV의 차이점은 색상의 휘색, 채도, 그리고 밝기 간의 관계를 표현하는 방식의 차이입니다. 하지만, 두 것 모두 비슷한 목적으로 사용됩니다.
 
+## perceptually uniform color space
+
 ### LCH
 LCH (Lightness, Chroma, Hue)는 색상 공간의 일종입니다. LCH 공간에서는 밝기(Lightness)는 큐브의 수직축으로 표현되며, 채도(Chroma)와 휘색(Hue)는 큐브의 수평축으로 표현됩니다.
 
