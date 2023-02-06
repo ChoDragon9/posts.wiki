@@ -1,6 +1,7 @@
-### HSL
+> https://programmingdesignsystems.com/color/color-models-and-color-spaces/index.html
 > https://github.com/hsluv/hsluv
 
+### HSL
 - 휘색(Hue)
   - HSL 모델에서 휘색은 색상의 종류를 나타내는 각도로 표현됩니다. 각도는 0°부터 360°까지의 값을 가집니다.
   - 색상판의 각도로 표현되며, 휘색은 빨강, 노랑, 초록, 파랑, 남색, 보라 등의 기본적인 색상을 나타냅니다.
