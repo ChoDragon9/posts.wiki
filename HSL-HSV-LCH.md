@@ -40,7 +40,8 @@ HSV에서 휘색은 색상판에서의 각도이고, 채도는 색상의 순수�
 > https://github.com/hsluv/hsluv
 
 ### LCH
-> https://css.land/lch/
+> - https://css.land/lch/
+> - https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/lch
 
 LCH (Lightness, Chroma, Hue)는 색상 공간의 일종입니다. LCH 공간에서는 밝기(Lightness)는 큐브의 수직축으로 표현되며, 채도(Chroma)와 휘색(Hue)는 큐브의 수평축으로 표현됩니다.
 
