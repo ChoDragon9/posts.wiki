@@ -53,6 +53,8 @@ LCH 공간은 채도(Chroma)를 직접적으로 나타내기 때문에 RGB, CMYK
 - Hue (H): Hue는 색상의 위치를 나타낸다. Hue 값이 0도에 가까울수록 빨간색, 120도에 가까울수록 녹색, 240도에 가까울수록 파란색을 의미한다.
 
 ### LAB
+> https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/lab
+
 LAB (CIELAB) color space는 1976년에 CIELAB 공간으로 개발된 perceptually uniform color space입니다. LAB 공간은 L (Lightness)와 a, b (색조) 두 개의 축으로 구성되어 있습니다.
 
 L 축은 밝기를 나타냅니다. a 축은 초록에서 빨강의 색상을 나타냅니다. b 축은 파랑에서 노랑의 색상을 나타냅니다.
