@@ -5,4 +5,3 @@
 ## OAuth
 - https://oauth.net/2/
 - [OAuth - wiki](https://ko.m.wikipedia.org/wiki/OAuth)
-- https://d2.naver.com/helloworld/24942
