@@ -1,3 +1,14 @@
+## Authentication와 Authorization
+### Authentication: 인증
+- Authentication
+  - Authentic : 인증된
+  - Auto(스스로) + hen(무언가를 해서) + tic(확실한 상태)
+
+### Authorization: 인가
+- Authorization
+  - authorize : 권위를 부여하다, 위임하다
+  - author + ize
+
 ## JWT
 - [JSON 웹 토큰 - wiki](https://ko.m.wikipedia.org/wiki/JSON_%EC%9B%B9_%ED%86%A0%ED%81%B0)
 - https://jwt.io/introduction
