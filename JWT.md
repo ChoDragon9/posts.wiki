@@ -1,4 +1,4 @@
-## Authentication와 Authorization
+## Authentication와 Authorization 차이
 ### Authentication: 인증
 - Authentication
   - Authentic : 인증된
