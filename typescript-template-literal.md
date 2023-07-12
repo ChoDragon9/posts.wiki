@@ -4,6 +4,8 @@ T extends `${infer U}fill${infer V}` ? `${U}text${V}` : T
 ```
 
 #### Pair ClassName
+w-*와 h-*가 항상 같은 사이즈를 사용해야 할 때 사용한 타입이다.
+
 ```ts
 type SizeClass<
   U extends string,
