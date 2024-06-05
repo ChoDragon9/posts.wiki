@@ -19,7 +19,7 @@
 - 선 그리기(lineto): `L x y` 혹은 `l dx dy`
 - 가로선 그리기(horizontal lineto): `H x` 혹은 `h dx`
 - 세로선 그리기(vertical lineto): `V y` 혹은 `v dy`
-- 닫기(closepath): `Z` 혹은 `z`. 현 위치에서 시작점ㅁ으로 직선을 그림
+- 닫기(closepath): `Z` 혹은 `z`. 현 위치에서 시작점으로 직선을 그림
   - https://svgwg.org/svg2-draft/paths.html#PathDataClosePathCommand
 
 #### 곡선 명령어
