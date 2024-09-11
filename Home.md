@@ -15,6 +15,9 @@
 ***
 - 문지열 깨짐, 깨진 문자열 관련, 사이어티에서 해결한 문제도 여기 후반에 있음
   - https://youtu.be/RAOIUP4BJog?si=ORiDEJ2TcfyP6PH3
+- 브라우저에서 앱 설치 유도 기능
+  - [Chrome](https://developer.chrome.com/blog/app-install-banners-native?hl=ko)
+  - [iOS](https://developer.apple.com/documentation/webkit/promoting_apps_with_smart_app_banners)
 
 ***
 
