@@ -4,8 +4,7 @@
 
 #### 해결 방법
 - ECMA-376 표준 암호화를 구현한 officecrypto-tool을 활용
- 
-- https://github.com/zurmokeeper/officecrypto-tool/tree/main 
+  - https://github.com/zurmokeeper/officecrypto-tool/tree/main 
  - ECMA-376 암호화 키 생성 알고리즘
    - 문서: https://learn.microsoft.com/en-us/openspecs/office_file_formats/ms-offcrypto/84f1cce1-1e82-4e05-bc8e-91456ad44823 
    - 구현: https://github.com/zurmokeeper/officecrypto-tool/blob/main/src/crypto/ecma376_standard.js#L7 
