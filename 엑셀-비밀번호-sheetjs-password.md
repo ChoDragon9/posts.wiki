@@ -1,3 +1,5 @@
+> 구현 코드: https://the-next-web-research-lab.github.io/fe-dev/code-snippets/OpenSources/sheetjs.html
+
 #### 문제
 - SheetJs 오픈 소스 버전은 엑셀 파일의 패스워드 암호화 기능을 미제공
   - https://github.com/SheetJS/sheetjs/issues/791
