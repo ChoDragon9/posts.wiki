@@ -1,0 +1,10 @@
+- Express Log - morgan
+  -  https://github.com/expressjs/morgan?tab=readme-ov-file#log-file-rotation 
+- axios log - axios-logger
+  - https://www.npmjs.com/package/axios-logger 
+- 로그 파일 관리
+  - https://www.npmjs.com/package/rotating-file-stream 
+- 콘솔 로그 색상
+  - https://github.com/chalk/chalk
+- chalk 색상 제거
+  - https://github.com/chalk/strip-ansi
